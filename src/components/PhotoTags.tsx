@@ -6,14 +6,18 @@ import { Text } from './Text';
 import { useTemp } from '../lib/prefs';
 
 type Size = 'L' | 'XL';
-// XL = 28 high (padding 5 12 5 9, gap 5, icon 18, Body/S Strong) · L = 24 (padding 4 9 4 7, gap 4, icon 16, Caption Strong).
+/** Weather Tag only — Acorn Tag has no XXL in Figma. */
+type WeatherSize = Size | 'XXL';
+// XXL = 33 high (padding 6 14 6 11, gap 6, icon 20, Body/M Strong) · XL = 28 (padding 5 12 5 9, gap 5, icon 18, Body/S Strong) ·
+// L = 24 (padding 4 9 4 7, gap 4, icon 16, Caption Strong).
 const SIZE = {
+  XXL: { pt: 6, pr: 14, pl: 11, gap: 6, icon: 20 as const, text: 'Body/M Strong' as const },
   XL: { pt: 5, pr: 12, pl: 9, gap: 5, icon: 18 as const, text: 'Body/S Strong' as const },
   L: { pt: 4, pr: 9, pl: 7, gap: 4, icon: 16 as const, text: 'Caption Strong' as const },
 };
 
 /** Weather Tag 362:332 — icon colour is always fg/on-photo. `condition` shows the state name (Feed Post only). */
-export function WeatherTag({ mood, tempC, size = 'XL', condition }: { mood: WeatherMood; tempC: number; size?: Size; condition?: string }) {
+export function WeatherTag({ mood, tempC, size = 'XL', condition }: { mood: WeatherMood; tempC: number; size?: WeatherSize; condition?: string }) {
   const { color } = useTheme();
   const s = SIZE[size];
   const temp = useTemp();

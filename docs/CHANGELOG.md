@@ -4,6 +4,7 @@
 
 ## v1.8.7 — 2026-11-28 (냉장고 메모)
 
+- **Weather Tag Size = XXL 추가**([362:332](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=362-332)): 높이 33, padding 6 14 6 11, gap 6, 아이콘 20, Body/M Strong(L 24 · XL 28에서 한 단계 위). 코드 `WeatherTag size="XXL"`(Acorn Tag는 L · XL 그대로)
 - **대기질 막대 양끝 잘림 수정 · 문구 상자**: 선 · 빛을 양끝에서 6 안쪽으로, 빛 블러가 막대 밖까지 퍼지도록(Skia 캔버스 16 여유) — 전: 끝에서 빛이 각지게 잘림. 문구 상자 Body/S → **Body/M**, padding 아래 6 → **8**(Figma 7.2 → space/8), 글자는 상자 폭을 채움(Figma에서 고정 폭 296이 상자 안쪽 284보다 넓어 넘치던 것 수정). 네 등급 예시 문구 복구
 - **Figma Weather Mood · Time 추가**([1299:1006](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=1299-1006), Components › 10 Weather mood): Family × Time 12개 variant(기존 Weather Mood 카드 모양) + 페인트 스타일 `Mood/sunny_day` … `Mood/snow_night` 12개(코드 `BACKDROPS`와 같은 값)
 - **Weather Mood 배경 = 계열 × 낮 · 노을 · 밤**([01-foundations §2.4b](01-foundations.md)): 맑음 · 흐림 · 비 · 눈 × 3 = 12개 배경(`sunny_day` … `snow_night`, 색은 표 그대로). 시간대 = 일출 · 일몰 앞뒤 1시간 노을 · 그 사이 낮 · 그 외 밤(OpenWeather 일출 · 일몰, 없으면 06:00 / 18:00 — 전: 21–5시만 밤, 배경 색은 낮밤 같음). 바뀔 때 1초 페이드. 헤더 날짜 · 제목 글자를 배경 대비로(밤 = 흰색 — 전: fg/default 고정), 제목 둘째 단어 유리 틴트도 대비에 맞춰 한 단계 진하게. 개발 미리보기에 12칸 + Day · Sunset · Night
