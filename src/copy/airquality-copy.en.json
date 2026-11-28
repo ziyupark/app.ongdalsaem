@@ -1,10 +1,310 @@
 {
   "version": 1,
+  "placeholder": "{menu}",
+  "timeSlots": {
+    "morning": {
+      "label": "Morning",
+      "from": "05:00",
+      "to": "10:00"
+    },
+    "lunch": {
+      "label": "Lunch",
+      "from": "10:00",
+      "to": "16:00"
+    },
+    "dinner": {
+      "label": "Dinner",
+      "from": "16:00",
+      "to": "21:00"
+    },
+    "night": {
+      "label": "Night",
+      "from": "21:00",
+      "to": "05:00"
+    }
+  },
   "grades": {
-    "good":    { "label": "Good",           "status": "The air is clear." },
-    "normal":  { "label": "Moderate",       "status": "The air is okay." },
-    "bad":     { "label": "Unhealthy",      "status": "Fine dust is high." },
-    "veryBad": { "label": "Very Unhealthy", "status": "Fine dust is very high." }
+    "good": {
+      "label": "Good",
+      "status": "The air is clear.",
+      "allowedMethods": [
+        "Grill",
+        "Stir-fry",
+        "Pan-fry"
+      ],
+      "templates": {
+        "morning": [
+          {
+            "id": "good_morning_1",
+            "text": "Clear air this morning. Open the window and make {menu}?"
+          },
+          {
+            "id": "good_morning_2",
+            "text": "A good morning to air out the kitchen. {menu} for breakfast?"
+          },
+          {
+            "id": "good_morning_3",
+            "text": "The air is clear. Walk to the market and make {menu} when you're back?"
+          }
+        ],
+        "lunch": [
+          {
+            "id": "good_lunch_1",
+            "text": "A good day to air out the kitchen. Time for the {menu} you've been putting off?"
+          },
+          {
+            "id": "good_lunch_2",
+            "text": "Clear air at lunch. Open the window and cook {menu}?"
+          },
+          {
+            "id": "good_lunch_3",
+            "text": "No worries about cooking smells today. {menu} for lunch?"
+          }
+        ],
+        "dinner": [
+          {
+            "id": "good_dinner_1",
+            "text": "Clear air this evening. Open the window and make {menu}?"
+          },
+          {
+            "id": "good_dinner_2",
+            "text": "A good evening to air out the kitchen. {menu} at home tonight?"
+          },
+          {
+            "id": "good_dinner_3",
+            "text": "A nice evening for a walk to the market. Pick up what you need for {menu}?"
+          }
+        ],
+        "night": [
+          {
+            "id": "good_night_1",
+            "text": "Clear air tonight. Open the window and make {menu}?"
+          },
+          {
+            "id": "good_night_2",
+            "text": "A good night to air out the kitchen. Peckish? How about {menu}?"
+          },
+          {
+            "id": "good_night_3",
+            "text": "A fresh night. Prep the ingredients for tomorrow's {menu} now?"
+          }
+        ]
+      },
+      "fallback": {
+        "id": "good_fallback",
+        "text": "A good day to cook with the window open."
+      }
+    },
+    "normal": {
+      "label": "Moderate",
+      "status": "The air is okay.",
+      "allowedMethods": [
+        "*"
+      ],
+      "templates": {
+        "morning": [
+          {
+            "id": "normal_morning_1",
+            "text": "An easy morning. How about a simple {menu}?"
+          },
+          {
+            "id": "normal_morning_2",
+            "text": "The air is okay. A light {menu}, maybe?"
+          },
+          {
+            "id": "normal_morning_3",
+            "text": "An ordinary morning. {menu} with what's left in the fridge?"
+          }
+        ],
+        "lunch": [
+          {
+            "id": "normal_lunch_1",
+            "text": "The air is okay. {menu} with the side dishes in your fridge?"
+          },
+          {
+            "id": "normal_lunch_2",
+            "text": "An easy lunch. Make {menu} today?"
+          },
+          {
+            "id": "normal_lunch_3",
+            "text": "Keep it easy as usual. {menu}, maybe?"
+          }
+        ],
+        "dinner": [
+          {
+            "id": "normal_dinner_1",
+            "text": "An ordinary evening. {menu} for dinner?"
+          },
+          {
+            "id": "normal_dinner_2",
+            "text": "The air is okay this evening. Make {menu}?"
+          },
+          {
+            "id": "normal_dinner_3",
+            "text": "An easy evening. See what your neighbors cooked at home today?"
+          }
+        ],
+        "night": [
+          {
+            "id": "normal_night_1",
+            "text": "A peckish night. Make {menu}?"
+          },
+          {
+            "id": "normal_night_2",
+            "text": "An ordinary night. A simple {menu}, maybe?"
+          },
+          {
+            "id": "normal_night_3",
+            "text": "An easy night. Make {menu} ahead for tomorrow?"
+          }
+        ]
+      },
+      "fallback": {
+        "id": "normal_fallback",
+        "text": "How about an easy home-cooked meal today?"
+      }
+    },
+    "bad": {
+      "label": "Unhealthy",
+      "status": "Fine dust is high.",
+      "allowedMethods": [
+        "Simmer",
+        "Steam",
+        "Boil"
+      ],
+      "templates": {
+        "morning": [
+          {
+            "id": "bad_morning_1",
+            "text": "Fine dust is high. Keep the windows shut and have a warm {menu}?"
+          },
+          {
+            "id": "bad_morning_2",
+            "text": "Hazy air this morning. A simple {menu}, maybe?"
+          },
+          {
+            "id": "bad_morning_3",
+            "text": "Windows shut, and {menu} for breakfast?"
+          }
+        ],
+        "lunch": [
+          {
+            "id": "bad_lunch_1",
+            "text": "Hazy air today. {menu} instead of something grilled?"
+          },
+          {
+            "id": "bad_lunch_2",
+            "text": "Fine dust is high. Turn on the hood and make {menu}?"
+          },
+          {
+            "id": "bad_lunch_3",
+            "text": "Windows shut and one pot. {menu}, maybe?"
+          }
+        ],
+        "dinner": [
+          {
+            "id": "bad_dinner_1",
+            "text": "Windows shut, hood on. {menu} tonight?"
+          },
+          {
+            "id": "bad_dinner_2",
+            "text": "Hazy air this evening. {menu} instead of grilling?"
+          },
+          {
+            "id": "bad_dinner_3",
+            "text": "Fine dust is high today. See the soups your neighbors simmered."
+          }
+        ],
+        "night": [
+          {
+            "id": "bad_night_1",
+            "text": "Keep the windows shut. A hot {menu} tonight?"
+          },
+          {
+            "id": "bad_night_2",
+            "text": "Hazy air tonight. {menu} instead of pancakes?"
+          },
+          {
+            "id": "bad_night_3",
+            "text": "Fine dust is high. End the day with a warm {menu}."
+          }
+        ]
+      },
+      "fallback": {
+        "id": "bad_fallback",
+        "text": "How about something simmered today?"
+      }
+    },
+    "veryBad": {
+      "label": "Very Unhealthy",
+      "status": "Fine dust is very high.",
+      "allowedMethods": [
+        "Simmer",
+        "Quick & easy"
+      ],
+      "templates": {
+        "morning": [
+          {
+            "id": "verybad_morning_1",
+            "text": "It's fine to stay in today. Make {menu} with what you have?"
+          },
+          {
+            "id": "verybad_morning_2",
+            "text": "Fine dust is very high. {menu} without going shopping?"
+          },
+          {
+            "id": "verybad_morning_3",
+            "text": "A breakfast that doesn't need a trip outside today."
+          }
+        ],
+        "lunch": [
+          {
+            "id": "verybad_lunch_1",
+            "text": "No need to go shopping today. Cook with what's in your fridge."
+          },
+          {
+            "id": "verybad_lunch_2",
+            "text": "Fine dust is very high. {menu} with your leftovers?"
+          },
+          {
+            "id": "verybad_lunch_3",
+            "text": "Take it easy at home today. A simple {menu}, maybe?"
+          }
+        ],
+        "dinner": [
+          {
+            "id": "verybad_dinner_1",
+            "text": "Forget the outside for a while. {menu} in one pot?"
+          },
+          {
+            "id": "verybad_dinner_2",
+            "text": "Fine dust is very high. Cook from what's in your fridge tonight."
+          },
+          {
+            "id": "verybad_dinner_3",
+            "text": "A stay-home day. See what your neighbors made from their fridges."
+          }
+        ],
+        "night": [
+          {
+            "id": "verybad_night_1",
+            "text": "Rest at home tonight. A warm {menu} is all you need."
+          },
+          {
+            "id": "verybad_night_2",
+            "text": "Fine dust is very high. {menu} with what you have?"
+          },
+          {
+            "id": "verybad_night_3",
+            "text": "Write a shopping list now for when the air clears?"
+          }
+        ]
+      },
+      "fallback": {
+        "id": "verybad_fallback",
+        "text": "Cook with what you have at home today."
+      }
+    }
   },
   "compare": {
     "better": "Cleaner than this time yesterday.",
@@ -12,8 +312,14 @@
     "same": "About the same as yesterday."
   },
   "states": {
-    "locationDenied": { "text": "Turn on location to see the air in your neighborhood.", "button": "Turn on location" },
-    "noData": { "text": "Air quality can't be loaded right now. Please check again in a moment.", "button": "Try again" }
+    "locationDenied": {
+      "text": "Turn on location to see the air in your neighborhood.",
+      "button": "Turn on location"
+    },
+    "noData": {
+      "text": "Air quality can't be loaded right now. Please check again in a moment.",
+      "button": "Try again"
+    }
   },
   "labels": {
     "title": "Air quality",
@@ -22,5 +328,14 @@
     "value": "{value} µg/m³",
     "basedAt": "As of {time}",
     "loading": "Checking the air in your neighborhood…"
+  },
+  "methods": {
+    "grill": "Grill",
+    "stirfry": "Stir-fry",
+    "panfry": "Pan-fry",
+    "simmer": "Simmer",
+    "steam": "Steam",
+    "boil": "Boil",
+    "quick": "Quick & easy"
   }
 }

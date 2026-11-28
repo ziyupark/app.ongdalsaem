@@ -3,7 +3,7 @@ import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { airGrade, barPosition, compareGrades, format, type AirCopy, type AirGrade } from '../../lib/airQuality';
+import { airGrade, barPosition, compareGrades, format, type AirCopy, type AirGrade, type AirLine } from '../../lib/airQuality';
 import { loadAirBarGlow } from '../../lib/optionalNative';
 import type { AirState } from '../../lib/useAir';
 import { elevation, gradients, radius, space, useTheme } from '../../theme';
@@ -18,6 +18,8 @@ type Props = {
   /** Language of `copy` — its Text uses that language's font. */
   lang: string;
   air: AirState;
+  /** The sentence for this grade · time slot (lib/useAirLine); null for the few seconds the dish pool is loading. */
+  line: AirLine | null;
   onAllowLocation: () => void;
   allowing?: boolean;
   onRetry: () => void;
@@ -51,7 +53,7 @@ const FACE: Record<AirGrade, number> = {
  * PM2.5] → gradient bar with a haloed knob at the reading → one line (status + yesterday) in a bg/default box.
  * No AQI number, no fixed heights, no line limits: text wraps at any size. Every state shows text — never an empty card.
  */
-export function AirQualityCard({ copy, lang, air, onAllowLocation, allowing, onRetry }: Props) {
+export function AirQualityCard({ copy, lang, air, line, onAllowLocation, allowing, onRetry }: Props) {
   const { color } = useTheme();
   const [barW, setBarW] = useState(0);
   const Glow = glowBar();
@@ -92,7 +94,8 @@ export function AirQualityCard({ copy, lang, air, onAllowLocation, allowing, onR
 
     const g = copy.grades[grade];
     const yGrade = reading.yesterday ? airGrade(reading.yesterday) : null;
-    const writing = [g.status, yGrade ? copy.compare[compareGrades(grade, yGrade)] : null].filter(Boolean).join(' ');
+    // The home-cooking sentence; until it is chosen (dish pool still loading, ≤ 6 s) the grade status + yesterday.
+    const writing = line?.text ?? [g.status, yGrade ? copy.compare[compareGrades(grade, yGrade)] : null].filter(Boolean).join(' ');
     const value = (v: number | null) => (v == null ? '—' : format(copy.labels.value, { value: Math.round(v) }));
     const p = barPosition(reading) ?? 0;
 

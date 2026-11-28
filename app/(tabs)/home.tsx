@@ -10,7 +10,9 @@ import { goTab, TabBar, useTabBarScroll, useTabFocusEffect } from '../../src/com
 import { LocationCard } from '../../src/components/home/Cards';
 import { AirQualityCard } from '../../src/components/home/AirQualityCard';
 import { airCopyFor } from '../../src/copy';
+import { airGrade, allowedMethodKeys, rankMenus, timeSlotAt } from '../../src/lib/airQuality';
 import { useAir } from '../../src/lib/useAir';
+import { useAirLine } from '../../src/lib/useAirLine';
 import { FeedLoader } from '../../src/components/home/FeedLoader';
 import { FeedPost, type FeedPostData } from '../../src/components/home/FeedPost';
 import { HomeSkeleton } from '../../src/components/home/HomeSkeleton';
@@ -49,10 +51,14 @@ export default function HomeScreen() {
   usePrefs(); // re-render on °C / °F change
   const [realPosts, setRealPosts] = useState<FeedPostData[]>([]);
   const [pool, setPool] = useState<PoolDish[]>([]);
+  // The pool answered at least once (or failed) — the air quality sentence waits for it (at most a few seconds).
+  const [poolReady, setPoolReady] = useState(false);
   // Feed (and the picks pool) failed — offline / server error. With no posts on screen, the feed shows Try again.
   const [feedFailed, setFeedFailed] = useState(false);
   const [feedAttempt, setFeedAttempt] = useState(0);
-  useTabFocusEffect(useCallback(() => { fetchPool().then(setPool).catch((e) => console.warn('[home] pool', e)); }, [feedAttempt]));
+  useTabFocusEffect(useCallback(() => {
+    fetchPool().then(setPool).catch((e) => console.warn('[home] pool', e)).finally(() => setPoolReady(true));
+  }, [feedAttempt]));
   useTabFocusEffect(
     useCallback(() => {
       let alive = true;
@@ -172,9 +178,19 @@ export default function HomeScreen() {
     router.push('/share/pick');
   };
 
-  // Air quality card (§6.11): grade from PM10 / PM2.5 + the copy file's status and yesterday line. English / Korean copy.
+  // Air quality card (§6.11): grade from PM10 / PM2.5 → a sentence from the copy file for this grade · time slot, naming
+  // the most popular dish nearby whose cooking methods fit the grade (text only — no button). English / Korean copy.
   const { copy: airCopy, lang: airLang } = airCopyFor(i18n.language);
   const { air, retry: retryAir } = useAir(here);
+  const grade = air.status === 'ready' ? airGrade(air.reading) : null;
+  const airSlot = timeSlotAt(now, airCopy.timeSlots);
+  const menus = useMemo(
+    () => (grade
+      ? rankMenus(pool.map((d) => ({ id: d.id, name: d.name, methods: d.methods, acorns: d.acorns, neighborhood: d.neighborhood, city: d.city, createdAt: +d.createdAt })), allowedMethodKeys(airCopy, grade), place)
+      : []),
+    [pool, grade, airCopy, ready?.city, ready?.district], // eslint-disable-line react-hooks/exhaustive-deps
+  );
+  const airLine = useAirLine(airCopy, grade, airSlot, menus, poolReady);
 
   // Feed (Block · feed 123:3261 — no title / chips): posts from today's weather. Same weather family only
   // (rain · snow · clear · grey); closest first — same weather → nearer temperature → newer. Without weather: newest.
@@ -255,6 +271,7 @@ export default function HomeScreen() {
                 copy={airCopy}
                 lang={airLang}
                 air={air}
+                line={airLine}
                 onAllowLocation={allowLocation}
                 allowing={allowing}
                 onRetry={retryAir}

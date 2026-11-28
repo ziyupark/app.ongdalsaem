@@ -1,17 +1,33 @@
-// Air quality → grade (docs/05-behavior.md §6.11). Pure logic, no React Native imports, so tests/airQuality.test.ts
+// Air quality → grade → home-cooking sentence (docs/05-behavior.md §6.11). Pure logic, no React Native imports, so tests/airQuality.test.ts
 // runs it in plain Node. All words come from src/copy/airquality-copy.<lang>.json.
 
 export const AIR_GRADES = ['good', 'normal', 'bad', 'veryBad'] as const;
 export type AirGrade = (typeof AIR_GRADES)[number];
 export type AirCompare = 'better' | 'worse' | 'same';
 
-/** What the card reads from src/copy/airquality-copy.<lang>.json (the Korean file also keeps older, unused sections). */
+export type AirTimeSlot = 'morning' | 'lunch' | 'dinner' | 'night';
+/** `action` is kept from the copy file but unused: the card is text only. */
+export type AirTemplate = { id: string; text: string; action?: string };
+
+/** What the card reads from src/copy/airquality-copy.<lang>.json (the Korean file also keeps `rules` and `actions`, unused). */
 export type AirCopy = {
   version: number;
-  grades: Record<AirGrade, { label: string; status: string }>;
+  /** "{menu}" — replaced by a dish name. */
+  placeholder: string;
+  timeSlots: Record<AirTimeSlot, { label: string; from: string; to: string }>;
+  grades: Record<AirGrade, {
+    label: string;
+    status: string;
+    /** Cooking method labels (values of `methods`), or ["*"] for any dish. */
+    allowedMethods: string[];
+    templates: Record<AirTimeSlot, AirTemplate[]>;
+    fallback: AirTemplate;
+  }>;
   compare: Record<AirCompare, string>;
   states: Record<'locationDenied' | 'noData', { text: string; button: string | null }>;
   labels: Record<'title' | 'pm10' | 'pm25' | 'value' | 'basedAt' | 'loading', string>;
+  /** Cooking method key (foods.cooking_methods) → its label in this language. */
+  methods: Record<string, string>;
 };
 
 // ------------------------------------------------------------------------------------------- grade
@@ -70,6 +86,80 @@ export function barPosition(r: { pm10?: number | null; pm25?: number | null; aqi
   const p = [valid(r.pm10) ? along(r.pm10, SCALE.pm10) : null, valid(r.pm25) ? along(r.pm25, SCALE.pm25) : null].filter((x): x is number => x != null);
   if (p.length) return Math.max(...p);
   return valid(r.aqi) ? along(r.aqi, SCALE.aqi) : null;
+}
+
+// ------------------------------------------------------------------------------------------- time slot
+
+const minutes = (hhmm: string) => {
+  const [h, m] = hhmm.split(':').map(Number);
+  return h * 60 + (m || 0);
+};
+
+/** The copy's time slot for a local time — `from` inclusive, `to` exclusive; a slot may wrap past midnight (night). */
+export function timeSlotAt(date: Date, slots: AirCopy['timeSlots']): AirTimeSlot {
+  const t = date.getHours() * 60 + date.getMinutes();
+  for (const [key, s] of Object.entries(slots) as [AirTimeSlot, AirCopy['timeSlots'][AirTimeSlot]][]) {
+    const from = minutes(s.from);
+    const to = minutes(s.to);
+    if (from <= to ? t >= from && t < to : t >= from || t < to) return key;
+  }
+  return 'night';
+}
+
+// ------------------------------------------------------------------------------------------- menus
+
+/** Cooking method keys a grade allows, or 'any' (["*"]). Labels are mapped back to keys through `copy.methods`. */
+export function allowedMethodKeys(copy: AirCopy, grade: AirGrade): string[] | 'any' {
+  const labels = copy.grades[grade].allowedMethods;
+  if (labels.includes('*')) return 'any';
+  const byLabel = new Map(Object.entries(copy.methods).map(([k, label]) => [label, k]));
+  return labels.map((l) => byLabel.get(l)).filter((k): k is string => !!k);
+}
+
+export type MenuDish = { id: string; name: string; methods: string[]; acorns: number; neighborhood: string | null; city: string | null; createdAt: number };
+export type MenuPick = { id: string; name: string };
+
+/**
+ * Dishes whose cooking methods fit the grade, most popular in my neighborhood first: same ward → same city → elsewhere,
+ * then acorns, then newer. One entry per dish name (the most popular one).
+ */
+export function rankMenus(dishes: MenuDish[], allowed: string[] | 'any', place?: { city?: string | null; neighborhood?: string | null }): MenuPick[] {
+  const fits = (d: MenuDish) => (allowed === 'any' ? true : d.methods.some((m) => allowed.includes(m)));
+  const near = (d: MenuDish) => (place?.neighborhood && d.neighborhood === place.neighborhood ? 0 : place?.city && d.city === place.city ? 1 : 2);
+  const sorted = dishes.filter((d) => fits(d) && d.name.trim()).sort((a, b) => near(a) - near(b) || b.acorns - a.acorns || b.createdAt - a.createdAt);
+  const seen = new Set<string>();
+  const out: MenuPick[] = [];
+  for (const d of sorted) {
+    const key = d.name.trim().toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({ id: d.id, name: d.name.trim() });
+  }
+  return out;
+}
+
+// ------------------------------------------------------------------------------------------- line
+
+export type AirLast = { templateId: string; menu: string | null };
+/** The card's sentence (text only — no button). `dish` = the dish it names, null when it names none (fallback …). */
+export type AirLine = { templateId: string; text: string; dish: MenuPick | null };
+
+const fill = (s: string, placeholder: string, menu: string | null) => (menu == null ? s : s.split(placeholder).join(menu));
+
+/**
+ * One sentence for this grade and time slot (copy.rules): the template and the menu shown last time for the same grade ·
+ * slot are not picked again; no menu fitting allowedMethods (after that) → the grade's fallback sentence.
+ * The menu = the top of `menus` (already ranked by rankMenus); the template = random among the rest of the slot's 3.
+ */
+export function chooseLine(copy: AirCopy, grade: AirGrade, slot: AirTimeSlot, menus: MenuPick[], last: AirLast | null, random: () => number = Math.random): AirLine {
+  const g = copy.grades[grade];
+  const lastMenu = last?.menu?.trim().toLowerCase() ?? null;
+  const dish = menus.find((m) => m.name.trim().toLowerCase() !== lastMenu) ?? null;
+  const pool = g.templates[slot].filter((tpl) => tpl.id !== last?.templateId);
+  const tpl = dish && pool.length ? pool[Math.min(pool.length - 1, Math.floor(random() * pool.length))] : g.fallback;
+  // A template that never names the menu (e.g. "이웃들이 오늘 만든 집밥 구경해 볼까요?") doesn't count as showing it.
+  const menu = tpl !== g.fallback && tpl.text.includes(copy.placeholder) ? dish!.name : null;
+  return { templateId: tpl.id, text: fill(tpl.text, copy.placeholder, menu), dish: menu ? dish : null };
 }
 
 /** "{hours}" · "{time}" · "{value}" style fills for labels and states. */
