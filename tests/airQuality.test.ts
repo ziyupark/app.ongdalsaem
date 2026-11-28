@@ -12,7 +12,7 @@ const COPY_DIR = join(import.meta.dirname, '..', 'src', 'copy');
 const copies = readdirSync(COPY_DIR)
   .filter((f) => /^airquality-copy\..+\.json$/.test(f))
   .map((f) => ({ file: f, copy: JSON.parse(readFileSync(join(COPY_DIR, f), 'utf8')) as AirCopy & Record<string, unknown> }));
-const ko = copies.find((c) => c.file === 'airquality-copy.ko.json')!.copy;
+const en = copies.find((c) => c.file === 'airquality-copy.en.json')!.copy;
 const SLOTS: AirTimeSlot[] = ['morning', 'lunch', 'dinner', 'night'];
 
 // ------------------------------------------------------------------------------------------- grade boundaries
@@ -106,16 +106,6 @@ for (const { file, copy } of copies) {
     assert.ok(copy.labels.basedAt.includes('{time}'), 'labels.basedAt has {time}');
   });
 
-  test(`${file}: no particle right after {menu} (rules.josa)`, () => {
-    const texts: { id: string; text: string }[] = [];
-    for (const g of AIR_GRADES) {
-      for (const sl of SLOTS) texts.push(...copy.grades[g].templates[sl]);
-      texts.push(copy.grades[g].fallback);
-    }
-    const bad = texts.filter((x) => /\{menu\}(으로|을|를|이|가|은|는|로)/.test(x.text)).map((x) => `${x.id}: ${x.text}`);
-    assert.deepEqual(bad, []);
-  });
-
   test(`${file}: 3 templates per grade · slot, unique ids, fallbacks name no menu, methods resolve`, () => {
     const ids = new Set<string>();
     for (const g of AIR_GRADES) {
@@ -132,25 +122,17 @@ for (const { file, copy } of copies) {
   });
 }
 
-test('the en and ko files use the same template ids, slots and methods', () => {
-  const [a, b] = copies.map((c) => c.copy);
-  const idsOf = (c: AirCopy) => AIR_GRADES.flatMap((g) => [...SLOTS.flatMap((sl) => c.grades[g].templates[sl].map((t) => t.id)), c.grades[g].fallback.id]);
-  assert.deepEqual(idsOf(a), idsOf(b));
-  for (const g of AIR_GRADES) assert.deepEqual(allowedMethodKeys(a, g), allowedMethodKeys(b, g), g);
-  assert.deepEqual(a.timeSlots.night.from, b.timeSlots.night.from);
-});
-
 // ------------------------------------------------------------------------------------------- choosing a sentence
 
 test('time slots: from inclusive, to exclusive, night wraps midnight', () => {
   const at = (h: number, m = 0) => new Date(2026, 10, 28, h, m);
-  assert.equal(timeSlotAt(at(4, 59), ko.timeSlots), 'night');
-  assert.equal(timeSlotAt(at(5), ko.timeSlots), 'morning');
-  assert.equal(timeSlotAt(at(9, 59), ko.timeSlots), 'morning');
-  assert.equal(timeSlotAt(at(10), ko.timeSlots), 'lunch');
-  assert.equal(timeSlotAt(at(16), ko.timeSlots), 'dinner');
-  assert.equal(timeSlotAt(at(21), ko.timeSlots), 'night');
-  assert.equal(timeSlotAt(at(0), ko.timeSlots), 'night');
+  assert.equal(timeSlotAt(at(4, 59), en.timeSlots), 'night');
+  assert.equal(timeSlotAt(at(5), en.timeSlots), 'morning');
+  assert.equal(timeSlotAt(at(9, 59), en.timeSlots), 'morning');
+  assert.equal(timeSlotAt(at(10), en.timeSlots), 'lunch');
+  assert.equal(timeSlotAt(at(16), en.timeSlots), 'dinner');
+  assert.equal(timeSlotAt(at(21), en.timeSlots), 'night');
+  assert.equal(timeSlotAt(at(0), en.timeSlots), 'night');
 });
 
 const dish = (id: string, name: string, methods: string[], extra: Partial<MenuDish> = {}): MenuDish => ({
@@ -166,8 +148,8 @@ test('menus: only allowed methods, my neighborhood first, then acorns; one per n
     dish('e', '김치찌개', ['simmer'], { acorns: 1 }),
     dish('f', '샐러드', [], { acorns: 70 }),
   ];
-  assert.deepEqual(rankMenus(list, allowedMethodKeys(ko, 'bad'), { city: 'Seoul', neighborhood: 'Mapo-gu' }).map((p) => p.id), ['c', 'a', 'd']);
-  assert.deepEqual(rankMenus(list, allowedMethodKeys(ko, 'normal')).map((p) => p.name), ['삼겹살', '샐러드', '김치찌개', '계란찜', '된장찌개']);
+  assert.deepEqual(rankMenus(list, allowedMethodKeys(en, 'bad'), { city: 'Seoul', neighborhood: 'Mapo-gu' }).map((p) => p.id), ['c', 'a', 'd']);
+  assert.deepEqual(rankMenus(list, allowedMethodKeys(en, 'normal')).map((p) => p.name), ['삼겹살', '샐러드', '김치찌개', '계란찜', '된장찌개']);
 });
 
 for (const { file, copy } of copies) {
@@ -202,18 +184,18 @@ for (const { file, copy } of copies) {
 }
 
 test('the only menu was shown last time → fallback instead of repeating it', () => {
-  assert.equal(chooseLine(ko, 'good', 'lunch', [{ id: 'x', name: '부추전' }], { templateId: 'good_lunch_1', menu: '부추전' }).templateId, 'good_fallback');
+  assert.equal(chooseLine(en, 'good', 'lunch', [{ id: 'x', name: '부추전' }], { templateId: 'good_lunch_1', menu: '부추전' }).templateId, 'good_fallback');
 });
 
 test('{menu} is filled with the top menu', () => {
-  const line = chooseLine(ko, 'bad', 'night', [{ id: 'x', name: '어묵탕' }], null, () => 0);
+  const line = chooseLine(en, 'bad', 'night', [{ id: 'x', name: '어묵탕' }], null, () => 0);
   assert.equal(line.templateId, 'bad_night_1');
-  assert.equal(line.text, '창문은 닫아 두고, 오늘 밤은 따끈한 어묵탕 어때요?');
+  assert.equal(line.text, 'Keep the windows shut. A hot 어묵탕 tonight?');
   assert.deepEqual(line.dish, { id: 'x', name: '어묵탕' });
 });
 
 test('a template that never names the menu does not count it as shown', () => {
-  const line = chooseLine(ko, 'normal', 'dinner', [{ id: '1', name: '카레' }], { templateId: 'normal_dinner_1', menu: null }, () => 0.99);
+  const line = chooseLine(en, 'normal', 'dinner', [{ id: '1', name: '카레' }], { templateId: 'normal_dinner_1', menu: null }, () => 0.99);
   assert.equal(line.templateId, 'normal_dinner_3');
   assert.equal(line.dish, null);
 });

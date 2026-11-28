@@ -6,10 +6,9 @@ export type AirGrade = (typeof AIR_GRADES)[number];
 export type AirCompare = 'better' | 'worse' | 'same';
 
 export type AirTimeSlot = 'morning' | 'lunch' | 'dinner' | 'night';
-/** `action` is kept from the copy file but unused: the card is text only. */
 export type AirTemplate = { id: string; text: string; action?: string };
 
-/** What the card reads from src/copy/airquality-copy.<lang>.json (the Korean file also keeps `rules` and `actions`, unused). */
+/** What the card reads from src/copy/airquality-copy.<lang>.json (English only for now). */
 export type AirCopy = {
   version: number;
   /** "{menu}" — replaced by a dish name. */
@@ -157,7 +156,7 @@ export function chooseLine(copy: AirCopy, grade: AirGrade, slot: AirTimeSlot, me
   const dish = menus.find((m) => m.name.trim().toLowerCase() !== lastMenu) ?? null;
   const pool = g.templates[slot].filter((tpl) => tpl.id !== last?.templateId);
   const tpl = dish && pool.length ? pool[Math.min(pool.length - 1, Math.floor(random() * pool.length))] : g.fallback;
-  // A template that never names the menu (e.g. "이웃들이 오늘 만든 집밥 구경해 볼까요?") doesn't count as showing it.
+  // A template that never names the menu (e.g. "See what your neighbors cooked at home today?") doesn't count as showing it.
   const menu = tpl !== g.fallback && tpl.text.includes(copy.placeholder) ? dish!.name : null;
   return { templateId: tpl.id, text: fill(tpl.text, copy.placeholder, menu), dish: menu ? dish : null };
 }
