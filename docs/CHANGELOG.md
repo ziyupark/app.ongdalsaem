@@ -4,6 +4,7 @@
 
 ## v1.8.7 — 2026-11-28 (냉장고 메모)
 
+- **Home Mood wash를 Air quality card까지**: Home wash 높이 420 → **880**(위 420은 그대로, 55 % 지점 색 → 바탕색 페이드만 길게 — `MoodGradient extend`). Air Quality Card 면을 Weather Card와 같게(Figma: glass/surface 88 % + **Surface/Glass card** 스타일 연결 — 전: 임의 효과) — 뒤 날씨 색이 비친다. Figma 2.1c 예시 wash 880 · 카드 인스턴스 최신으로 교체
 - **Weather Tag Size = XXL 추가**([362:332](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=362-332)): 높이 33, padding 6 14 6 11, gap 6, 아이콘 20, Body/M Strong(L 24 · XL 28에서 한 단계 위). 코드 `WeatherTag size="XXL"`(Acorn Tag는 L · XL 그대로)
 - **대기질 막대 양끝 잘림 수정 · 문구 상자**: 선 · 빛을 양끝에서 6 안쪽으로, 빛 블러가 막대 밖까지 퍼지도록(Skia 캔버스 16 여유) — 전: 끝에서 빛이 각지게 잘림. 문구 상자 Body/S → **Body/M**, padding 아래 6 → **8**(Figma 7.2 → space/8), 글자는 상자 폭을 채움(Figma에서 고정 폭 296이 상자 안쪽 284보다 넓어 넘치던 것 수정). 네 등급 예시 문구 복구
 - **Figma Weather Mood · Time 추가**([1299:1006](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=1299-1006), Components › 10 Weather mood): Family × Time 12개 variant(기존 Weather Mood 카드 모양) + 페인트 스타일 `Mood/sunny_day` … `Mood/snow_night` 12개(코드 `BACKDROPS`와 같은 값)

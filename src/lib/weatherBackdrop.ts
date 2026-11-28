@@ -15,8 +15,9 @@ import { makeMutable } from 'react-native-reanimated';
 export const WASH_BASE_HEIGHT = 420;
 
 export const WEATHER_BG_ROUTES: Record<string, { washHeight: number }> = {
-  // Home: the same 420 wash with a longer fade, so the mood colour still reaches the Air quality card (y ≈ 532–755).
-  '(tabs)/home': { washHeight: 820 },
+  // Home: the same 420 wash with a longer fade (to 880), so the mood colour reaches past the Air quality card
+  // (Figma 2.1c: card y 551–772) and shows through its glass like under the Weather card.
+  '(tabs)/home': { washHeight: 880 },
   '(tabs)/community': { washHeight: 420 },
   '(tabs)/timer': { washHeight: 420 },
   '(tabs)/profile': { washHeight: 420 },
