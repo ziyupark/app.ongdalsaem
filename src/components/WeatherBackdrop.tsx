@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { AppState, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { Extrapolation, interpolate, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
-import { WASH_FADE_BY, washScrollY, WEATHER_BG_MAX_HEIGHT, WEATHER_BG_TIMING, WEATHER_FX_HEIGHT, weatherBgFor } from '../lib/weatherBackdrop';
+import { WASH_BASE_HEIGHT, WASH_FADE_BY, washScrollY, WEATHER_BG_MAX_HEIGHT, WEATHER_BG_TIMING, WEATHER_FX_HEIGHT, weatherBgFor } from '../lib/weatherBackdrop';
 import { FX_TIMING, useTheme } from '../theme';
 import { FadingMoodGradient } from './MoodGradient';
 import { timeOfDayFor, useScreenWeather, useWashLook } from './ScreenHeader';
@@ -88,7 +88,7 @@ export function WeatherBackdrop() {
         <>
           <Animated.View style={[styles.wash, washStyle]}>
             {/* mood family × day / sunset / night — cross-fades over 1 s when either changes */}
-            <FadingMoodGradient id={bgKey} spec={backdrop} opacity={look.opacity} base={look.base} />
+            <FadingMoodGradient id={bgKey} spec={backdrop} opacity={look.opacity} base={look.base} extend={(route?.washHeight ?? WASH_BASE_HEIGHT) / WASH_BASE_HEIGHT} />
           </Animated.View>
           <Animated.View style={[styles.wash, { height: WEATHER_FX_HEIGHT }, fxStyle]}>
             <WeatherMoodLayer

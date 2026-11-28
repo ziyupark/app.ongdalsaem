@@ -11,8 +11,12 @@ import { makeMutable } from 'react-native-reanimated';
  *
  * Key = expo-router segments joined with '/'. Add or remove a route here only.
  */
+/** The standard wash (Figma Mood wash 420 high) — header inks are measured against it. */
+export const WASH_BASE_HEIGHT = 420;
+
 export const WEATHER_BG_ROUTES: Record<string, { washHeight: number }> = {
-  '(tabs)/home': { washHeight: 420 },
+  // Home: the same 420 wash with a longer fade, so the mood colour still reaches the Air quality card (y ≈ 532–755).
+  '(tabs)/home': { washHeight: 820 },
   '(tabs)/community': { washHeight: 420 },
   '(tabs)/timer': { washHeight: 420 },
   '(tabs)/profile': { washHeight: 420 },
