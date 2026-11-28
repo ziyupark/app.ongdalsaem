@@ -12,25 +12,29 @@ const POSITIONS = STOPS.map((s) => s.offset);
  */
 export default function AirBarGlow({ width, position }: { width: number; position: number }) {
   const { color } = useTheme();
-  const { height, lineY, line, glow, knob, halo } = AIR_BAR;
-  // Round caps reach half the stroke past each end, so the line ends exactly at the bar's edges.
-  const g0 = glow / 2;
-  const l0 = line / 2;
-  const cx = knobX(width, position);
+  const { height, lineY, line, glow, knob, halo, inset, bleed } = AIR_BAR;
+  // The canvas reaches `bleed` past both sides of the bar (and above / below it), so the blurred glow and the halo
+  // fade out instead of being clipped at the bar's edge. Everything below is drawn in bar coordinates + bleed.
+  const x0 = bleed + inset;
+  const x1 = bleed + width - inset;
+  const y = bleed + lineY;
+  const cx = bleed + knobX(width, position);
+  // Round caps reach half the stroke past each end, so the stroke runs between the cap centres.
+  const grad = <LinearGradient start={vec(x0, y)} end={vec(x1, y)} colors={COLORS} positions={POSITIONS} />;
   return (
-    <Canvas style={{ width, height }} pointerEvents="none">
-      <Line p1={vec(g0, lineY)} p2={vec(width - g0, lineY)} style="stroke" strokeWidth={glow} strokeCap="round" opacity={0.45}>
-        <LinearGradient start={vec(0, lineY)} end={vec(width, lineY)} colors={COLORS} positions={POSITIONS} />
+    <Canvas style={{ position: 'absolute', left: -bleed, top: -bleed, width: width + bleed * 2, height: height + bleed * 2 }} pointerEvents="none">
+      <Line p1={vec(x0 + glow / 2, y)} p2={vec(x1 - glow / 2, y)} style="stroke" strokeWidth={glow} strokeCap="round" opacity={0.45}>
+        {grad}
         <BlurMask blur={5} style="normal" />
       </Line>
-      <Line p1={vec(l0, lineY)} p2={vec(width - l0, lineY)} style="stroke" strokeWidth={line} strokeCap="round">
-        <LinearGradient start={vec(0, lineY)} end={vec(width, lineY)} colors={COLORS} positions={POSITIONS} />
+      <Line p1={vec(x0 + line / 2, y)} p2={vec(x1 - line / 2, y)} style="stroke" strokeWidth={line} strokeCap="round">
+        {grad}
       </Line>
-      <Circle cx={cx} cy={lineY} r={halo} color={airColorAt(position)} opacity={0.55}>
+      <Circle cx={cx} cy={y} r={halo} color={airColorAt(position)} opacity={0.55}>
         <BlurMask blur={7} style="normal" />
       </Circle>
-      <Circle cx={cx} cy={lineY} r={knob} color={color('static/white')} />
-      <Circle cx={cx} cy={lineY} r={knob} style="stroke" strokeWidth={1} color={color('border/default')} />
+      <Circle cx={cx} cy={y} r={knob} color={color('static/white')} />
+      <Circle cx={cx} cy={y} r={knob} style="stroke" strokeWidth={1} color={color('border/default')} />
     </Canvas>
   );
 }

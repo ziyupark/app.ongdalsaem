@@ -128,7 +128,7 @@ export function AirQualityCard({ copy, lang, air, onAllowLocation, allowing, onR
         </View>
 
         <View style={[styles.writing, { backgroundColor: color('bg/default') }]}>
-          <Text variant="Body/S" lang={lang}>{writing}</Text>
+          <Text variant="Body/M" lang={lang}>{writing}</Text>
         </View>
       </View>
     );
@@ -166,10 +166,10 @@ const styles = StyleSheet.create({
   pm: { flexGrow: 1, flexDirection: 'row', justifyContent: 'flex-end', columnGap: space[16] },
   value: { gap: space[2] },
   bar: { height: AIR_BAR.height },
-  line: { position: 'absolute', left: 0, right: 0, top: AIR_BAR.lineY - AIR_BAR.line / 2, height: AIR_BAR.line, borderRadius: radius.full },
+  line: { position: 'absolute', left: AIR_BAR.inset, right: AIR_BAR.inset, top: AIR_BAR.lineY - AIR_BAR.line / 2, height: AIR_BAR.line, borderRadius: radius.full },
   knob: { position: 'absolute', top: AIR_BAR.lineY - AIR_BAR.knob, width: AIR_BAR.knob * 2, height: AIR_BAR.knob * 2, borderRadius: radius.full, borderWidth: 1, shadowOpacity: 0.55, shadowRadius: 9, shadowOffset: { width: 0, height: 0 }, elevation: 3 },
-  // Writing box — bg/default, radius sm, padding 6 12 (Figma 6 · 11/6 → nearest tokens).
-  writing: { borderRadius: radius.sm, paddingVertical: space[6], paddingHorizontal: space[12] },
+  // Writing box (Figma 1281:20225) — bg/default, radius sm, padding 6 12 8 12, Body/M; the text fills the box and wraps.
+  writing: { borderRadius: radius.sm, paddingTop: space[6], paddingBottom: space[8], paddingHorizontal: space[12] },
   button: { alignSelf: 'flex-start', maxWidth: '100%' },
   skeleton: { height: 14, width: '60%', borderRadius: radius.sm },
 });
