@@ -4,6 +4,7 @@
 
 ## v1.8.7 — 2026-11-28 (냉장고 메모)
 
+- **Figma Weather Mood · Time 추가**([1299:1006](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=1299-1006), Components › 10 Weather mood): Family × Time 12개 variant(기존 Weather Mood 카드 모양) + 페인트 스타일 `Mood/sunny_day` … `Mood/snow_night` 12개(코드 `BACKDROPS`와 같은 값)
 - **Weather Mood 배경 = 계열 × 낮 · 노을 · 밤**([01-foundations §2.4b](01-foundations.md)): 맑음 · 흐림 · 비 · 눈 × 3 = 12개 배경(`sunny_day` … `snow_night`, 색은 표 그대로). 시간대 = 일출 · 일몰 앞뒤 1시간 노을 · 그 사이 낮 · 그 외 밤(OpenWeather 일출 · 일몰, 없으면 06:00 / 18:00 — 전: 21–5시만 밤, 배경 색은 낮밤 같음). 바뀔 때 1초 페이드. 헤더 날짜 · 제목 글자를 배경 대비로(밤 = 흰색 — 전: fg/default 고정), 제목 둘째 단어 유리 틴트도 대비에 맞춰 한 단계 진하게. 개발 미리보기에 12칸 + Day · Sunset · Night
 - **별 RGB 글로 절반 · 더 은은하게**: 맑은 밤 별 중 **2개에 1개만** 빨강 · 초록 · 파랑 후광(전: 모든 별), 후광 크기 별의 5배 → **4배**, 밝기 0.35 → **0.2**
 - **대기질 카드 오래된 값 경고 삭제**: 3시간 넘은 값의 "From {hours} hours ago…" 줄 · 문구 `states.stale`(en · ko) · `staleHours` 삭제. 기준 시각("As of …")만 남김

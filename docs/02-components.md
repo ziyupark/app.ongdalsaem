@@ -95,6 +95,7 @@ Lucide + 커스텀 `acorn` · `acorn-color` · `heart-filled`(v1 미사용). 목
 | Timer Card | 12:406 | Label T | 350×88 |
 | Diary Day | 132:4501 | State V[Blank/Plain/Logged] · 날짜 T | 6.3 Month view 팝업의 달력 칸(이번 주 한 줄은 이 컴포넌트를 쓰지 않음) |
 | Weather Mood | 72:787 | Mood V[18종] | [§2.4](01-foundations.md) |
+| **Weather Mood · Time** | [1299:1006](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=1299-1006) | Family V[Sunny/Cloudy/Rain/Snow] · Time V[Day/Sunset/Night] | 배경 12개(계열 × 시간대) — 페인트 스타일 `Mood/<family>_<time>` = 코드 `BACKDROPS`. 규칙 [§2.4b](01-foundations.md) |
 
 - 레이어 순서(아래→위): **Photo**(카드 전체 STRETCH) → **Scrim**(Gradient/Card scrim 한 장) → Top(Eyebrow + Title, chevron) ↔ Footer(Body + Cook = **Avatar 40**(사진 없으면 이니셜), 그 아래 Tags 줄).
 - 줄 수 제한: Eyebrow·Title·Focus·Byline 1줄, Statement 최대 3줄(말줄임).

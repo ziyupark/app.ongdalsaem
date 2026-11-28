@@ -150,7 +150,9 @@ mood:       mood/<key>/top · mood/<key>/base  (18종, §2.4 표)
 
 Weather Mood 컴포넌트: [72:787](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=72-787)
 
-### 2.4b 배경 = Mood 계열 × 시간대 (낮 · 노을 · 밤) — 코드 기준
+### 2.4b 배경 = Mood 계열 × 시간대 (낮 · 노을 · 밤) — [Weather Mood · Time 1299:1006](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=1299-1006)
+
+Figma: 컴포넌트 세트 **Weather Mood · Time**(Family = Sunny · Cloudy · Rain · Snow × Time = Day · Sunset · Night, 카드 180×236 — 기존 Weather Mood 카드와 같은 모양) + 페인트 스타일 **Mood/<계열>_<시간대>** 12개(예 `Mood/sunny_sunset`). 카드 글자색은 줄마다 뒤 배경 대비로(밤 제목 = fg/on-photo, 아래쪽 줄 = static/ink).
 
 네 탭 · 7.1 등의 wash는 **Mood 계열 × 시간대** 조합 키로 그린다(`src/theme/mood.ts` `BACKDROPS`, 키 `<계열>_<시간대>`, 예 `sunny_day` · `sunny_sunset` · `sunny_night`). 그리는 방식은 위 Mood 2.0과 같다(위 색 → 55 % 아래 색 → bg/default, 흐린 원 몇 개, 85 %). 미리보기: [mood-phase-preview.png](mood-phase-preview.png) · 앱 개발 메뉴(홈 로고 길게 → Weather mood preview) 맨 위 12칸.
 
