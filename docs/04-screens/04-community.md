@@ -100,7 +100,7 @@
   - 맨 앞 = **내 자리**: 그날 내 게시물(올린 순서대로, 이름 대신 **"My seat"** Caption Strong fg/accent, 1233:11754). 올린 게 없으면 내 자리 없이 이웃 접시만 — **"Place your dish" 빈 접시(730:11395)는 만들지 않는다.**
   - 그 뒤 = 그날 **이웃 게시물**(내 칸 geohash 5자리 · 주변 칸 · 같은 구), **올린 순서대로**(먼저 올린 것이 앞). 한 요리사가 여러 개 올리면 모두 나온다. 차단한 요리사는 빠진다.
   - 처음에 오늘은 **3줄(9개)**, 지난 날은 **2줄(6개)**까지 보이고, See more → 그 테이블 전체.
-  - 접시(Plate): 둥근 사진 + bg/default 테두리 6 + Elevation/1, 오른쪽 아래 요리사 Avatar 24, 아래 Caption fg/secondary 요리 이름 1줄.
+  - 접시(Plate): 둥근 사진 + 흰색 glass 테두리 6(static/white 60 % glass + 1 glass/stroke-strong) + Elevation/1, 오른쪽 아래 요리사 Avatar 24, 아래 Caption fg/secondary 요리 이름 1줄.
   - **+ Follow · 요리사 추천("Cooks to follow")은 없다.**
 - 이동: 접시 → 7.1 · 아바타 → 4.5.
 

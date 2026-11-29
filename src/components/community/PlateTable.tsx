@@ -2,7 +2,7 @@ import { Image } from 'expo-image';
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { elevation, radius, space, useTheme } from '../../theme';
-import { CardGlass } from '../GlassSurface';
+import { CardGlass, GlassSurface } from '../GlassSurface';
 import { Text } from '../Text';
 import { Avatar } from './Parts';
 
@@ -61,7 +61,7 @@ export function PlateGrid({ children }: { children: ReactNode[] }) {
 }
 
 /**
- * Plate — round photo with a bg/default rim (6) + Elevation/1 Low, cook avatar 24 at the bottom-right, 1-line label.
+ * Plate — round photo with a white-glass rim (6 · static/white 60 % glass + 1 glass/stroke-strong edge) + Elevation/1 Low, cook avatar 24 at the bottom-right, 1-line label.
  * `mine` = My seat · Filled 1233:11754: label "My seat" in Caption Strong fg/accent (others Caption fg/secondary).
  */
 export function Plate({ item, mine, onPress, onCook }: { item: PlateItem; mine?: boolean; onPress: () => void; onCook: () => void }) {
@@ -70,7 +70,11 @@ export function Plate({ item, mine, onPress, onCook }: { item: PlateItem; mine?:
     <View style={styles.cellInner}>
       <View style={styles.plateBox}>
         <Pressable accessibilityRole="button" accessibilityLabel={item.label} onPress={onPress}
-          style={[styles.plate, elevation['Elevation/1 Low'], { backgroundColor: color('bg/default') }]}>
+          style={[styles.plate, elevation['Elevation/1 Low']]}>
+          {/* Clipped in its own layer so the plate keeps its shadow (overflow hidden would drop it on iOS). */}
+          <View pointerEvents="none" style={[styles.rim, { borderColor: color('glass/stroke-strong') }]}>
+            <GlassSurface tint="static/white" glassAlpha={0.6} fallbackAlpha={0.6} blur={20} radius={PLATE / 2} />
+          </View>
           <Image source={{ uri: item.photo }} style={styles.photo} contentFit="cover" contentPosition="center" transition={150} recyclingKey={item.id} />
         </Pressable>
         <View style={styles.badgeRow} pointerEvents="box-none">
@@ -97,6 +101,7 @@ const styles = StyleSheet.create({
   cellInner: { alignItems: 'center', gap: space[8] },
   plateBox: { width: '100%', maxWidth: PLATE, aspectRatio: 1 },
   plate: { flex: 1, borderRadius: radius.full, padding: RIM },
+  rim: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, borderRadius: radius.full, borderWidth: 1, overflow: 'hidden' },
   photo: { flex: 1, borderRadius: radius.full },
   // Avatar pinned to the plate's bottom-right.
   badgeRow: {
