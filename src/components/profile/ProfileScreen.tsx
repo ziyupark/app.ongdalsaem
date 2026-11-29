@@ -273,7 +273,8 @@ export function ProfileScreen({ userId, showButton = true }: { userId?: string; 
             <Text variant="Display/M" numberOfLines={1}>{me?.username ?? me?.displayName ?? ' '}</Text>
             {/* White glass chip — static inks so it reads the same in dark mode. */}
             <View style={styles.acorns}>
-              <WhiteGlass />
+              {/* Chip 28 high (6 + icon 16 + 6) → radius 14. */}
+              <WhiteGlass radius={14} />
               <AcornIcon size={16} filled />
               <Text variant="Caption Strong" color="static/ink">{t('profile.totalAcorns', { count: acorns ?? 0 })}</Text>
             </View>
@@ -293,11 +294,11 @@ export function ProfileScreen({ userId, showButton = true }: { userId?: string; 
           <View style={styles.btns}>
             {/* Frame 42 1233:14202 — 32-high buttons, gap 6.6, radius 9.6: Follow = black glass + white (Following = white glass + ink), Message = white glass + ink. */}
             <Pressable accessibilityRole="button" accessibilityState={{ selected: following }} onPress={toggleFollow} style={({ pressed }) => [styles.btn, pressed && styles.pressed]}>
-                {following ? <WhiteGlass /> : <BlackGlass />}
+                {following ? <WhiteGlass radius={BTN_RADIUS} /> : <BlackGlass radius={BTN_RADIUS} />}
                 <Text variant="Button/M" color={following ? 'static/ink' : 'static/white'} numberOfLines={1}>{t(following ? 'cook.following' : 'cook.follow')}</Text>
               </Pressable>
               <Pressable accessibilityRole="button" onPress={message} style={({ pressed }) => [styles.btn, pressed && styles.pressed]}>
-                <WhiteGlass />
+                <WhiteGlass radius={BTN_RADIUS} />
                 <Text variant="Button/M" color="static/ink" numberOfLines={1}>{t('cook.message')}</Text>
               </Pressable>
           </View>
@@ -391,12 +392,14 @@ export function ProfileScreen({ userId, showButton = true }: { userId?: string; 
   );
 }
 
+const BTN_RADIUS = 9.6;
+
 /** White / black glass fills for the acorn chip and Follow · Message (parent clips: overflow hidden + radius). */
-function WhiteGlass() {
-  return <GlassSurface tint="static/white" glassAlpha={0.6} fallbackAlpha={0.6} blur={20} />;
+function WhiteGlass({ radius: r }: { radius: number }) {
+  return <GlassSurface tint="static/white" glassAlpha={0.6} fallbackAlpha={0.6} blur={20} radius={r} />;
 }
-function BlackGlass() {
-  return <GlassSurface tint="static/ink" glassAlpha={0.85} fallbackAlpha={0.85} blur={20} />;
+function BlackGlass({ radius: r }: { radius: number }) {
+  return <GlassSurface tint="static/ink" glassAlpha={0.85} fallbackAlpha={0.85} blur={20} radius={r} />;
 }
 
 const styles = StyleSheet.create({
@@ -408,7 +411,7 @@ const styles = StyleSheet.create({
   center: { alignItems: 'center', justifyContent: 'center' },
   bioRow: { flexDirection: 'row', alignItems: 'flex-start', gap: space[8] },
   btns: { flexDirection: 'row', gap: 6.6 },
-  btn: { flex: 1, height: 32, borderRadius: 9.6, overflow: 'hidden', alignItems: 'center', justifyContent: 'center', paddingHorizontal: space[10] },
+  btn: { flex: 1, height: 32, borderRadius: BTN_RADIUS, overflow: 'hidden', alignItems: 'center', justifyContent: 'center', paddingHorizontal: space[10] },
   idGroup: { gap: space[12] },
   idGroupPlain: { gap: space[14] },
   // Row 1233:14187 — 87 high when the buttons follow (the 105 name box is centred in it).

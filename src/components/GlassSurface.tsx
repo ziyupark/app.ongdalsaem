@@ -25,7 +25,7 @@ function glassView(): GlassViewType | null {
   return Glass;
 }
 
-export function GlassSurface({ tint = 'bg/subtle', glassAlpha = 0.35, fallbackAlpha, blur = 40 }: {
+export function GlassSurface({ tint = 'bg/subtle', glassAlpha = 0.35, fallbackAlpha, blur = 40, radius }: {
   /** Tint colour of the glass (and of the fallback layer). */
   tint?: ColorToken;
   /** Tint strength over the system glass. */
@@ -33,11 +33,14 @@ export function GlassSurface({ tint = 'bg/subtle', glassAlpha = 0.35, fallbackAl
   /** Fallback layer strength — omit to use the token as it is (glass/surface already carries its 88 %). */
   fallbackAlpha?: number;
   blur?: number;
+  /** Corner radius of the system glass. The parent's overflow clip doesn't shape it, so circles and capsules pass their
+   * own half-height here — without it the glass draws as a square (its light and edge show past the circle). */
+  radius?: number;
 }) {
   const { color, scheme } = useTheme();
   const G = glassView();
   if (G) {
-    return <G pointerEvents="none" glassEffectStyle="regular" colorScheme={scheme} tintColor={withAlpha(color(tint), glassAlpha)} style={StyleSheet.absoluteFill} />;
+    return <G pointerEvents="none" glassEffectStyle="regular" colorScheme={scheme} tintColor={withAlpha(color(tint), glassAlpha)} style={[StyleSheet.absoluteFill, radius != null && { borderRadius: radius }]} />;
   }
   const fill = fallbackAlpha == null ? color(tint) : withAlpha(color(tint), fallbackAlpha);
   return (

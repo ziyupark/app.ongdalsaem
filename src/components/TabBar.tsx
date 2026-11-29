@@ -145,7 +145,7 @@ export function TabBar({ active, progress, onTab, onCreate }: Props) {
     <Animated.View pointerEvents="box-none" style={[styles.area, { bottom: insets.bottom - 34 }, slide]}>
       <View style={[styles.bar, elevation['Elevation/3 Float'], { borderColor: color('border/default'), width: barW }]}>
         {/* Glass capsule: system liquid glass on iOS 26+ (glass/surface 60 %), else blur 60 + glass/surface as before. */}
-        <GlassSurface tint="glass/surface" glassAlpha={0.6} blur={60} />
+        <GlassSurface tint="glass/surface" glassAlpha={0.6} blur={60} radius={EXP.h / 2 - 0.5} />
         <View style={styles.items}>
           <Animated.View
             pointerEvents="none"
@@ -168,12 +168,12 @@ export function TabBar({ active, progress, onTab, onCreate }: Props) {
           which left the black circle without an edge. */}
       <View style={[styles.fab, elevation['Elevation/3 Float'], { left: width - SIDE - EXP.fab }]}>
         <View style={[styles.fabGlass, { borderColor: color('glass/stroke') }]}>
-          {/* Black glass (static/ink 92 %), a light rim (glass/stroke, 1) and a soft top highlight so the circle reads clearly. */}
-          <GlassSurface tint="static/ink" glassAlpha={0.92} fallbackAlpha={0.92} blur={20} />
+          {/* Black glass (static/ink 92 %), a light rim (glass/stroke, 1), a soft top highlight (white 18 %) so the circle reads clearly. */}
+          <GlassSurface tint="static/ink" glassAlpha={0.92} fallbackAlpha={0.92} blur={20} radius={EXP.fab / 2 - 1} />
           <Svg pointerEvents="none" style={StyleSheet.absoluteFill} viewBox="0 0 62 62">
             <Defs>
               <LinearGradient id="fab-light" x1="0" y1="0" x2="0" y2="1">
-                <Stop offset="0" stopColor={color('static/white')} stopOpacity={0.28} />
+                <Stop offset="0" stopColor={color('static/white')} stopOpacity={0.18} />
                 <Stop offset="0.5" stopColor={color('static/white')} stopOpacity={0} />
               </LinearGradient>
             </Defs>

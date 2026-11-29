@@ -16,7 +16,7 @@ export function IconButton({ icon, onPress, accessibilityLabel, dot, bare, glass
       onPress={onPress}
       style={({ pressed }) => [styles.btn, bare ? styles.bare : glass ? [styles.glass, { borderColor: color('border/default') }] : [elevation['Elevation/1 Low'], { backgroundColor: color('bg/subtle'), borderColor: color('border/default') }], pressed && { opacity: bare ? 0.5 : 0.8 }]}
     >
-      {glass ? <GlassSurface tint="static/white" glassAlpha={0.6} fallbackAlpha={0.6} blur={20} /> : null}
+      {glass ? <GlassSurface tint="static/white" glassAlpha={0.6} fallbackAlpha={0.6} blur={20} radius={20 - iconRing} /> : null}
       <Icon icon={icon} size={20} color={glass ? 'static/ink' : undefined} />
       {dot ? <View style={[styles.dot, { backgroundColor: color('fg/accent') }]} /> : null}
     </Pressable>

@@ -4,6 +4,7 @@
 
 ## v1.8.8 — 2026-11-29
 
+- **원 · 알약 모양 glass가 네모로 보이던 것 수정**(iOS 26+ 시스템 글래스): 부모의 radius · 자르기가 시스템 글래스 모양에 적용되지 않아 빛 · 가장자리가 네모로 그려졌다 → `GlassSurface` `radius`로 모양을 직접 지정. CreateFAB · TabBar 캡슐 · 헤더 벨 · 설정 · 검색 · 프로필 도토리 칩 · Follow · Message. FAB 위쪽 빛 28 % → **18 %**(시스템 글래스 빛과 겹쳐 과하지 않게)
 - **Now 끼니 슬롯 글로우 링**: 사진이 있는 Now 칸 썸네일 74 바깥에 Gradient/Dusk 링(선 2 + 글로우 5 · 40 %)이 6초에 한 바퀴 도는 빛으로 돈다(홈 탭 보일 때만, Reduce Motion = 멈춘 링, 빈 칸은 없음). Figma에는 아직 없음
 - **CreateFAB 원 윤곽 또렷하게**: 검정 glass 85 % → **92 %**, 테두리 0.5 border/default(검정 위에서 안 보임) → **1 glass/stroke**(흰색 32 %), 위쪽 빛(흰색 28 % → 가운데 0) 추가. 그림자를 바깥 원으로 옮김(전: 잘라 내는 같은 뷰에 있어 iOS에서 그림자가 안 보였음)
 - **5.1 타이머 끝난 상태 = 검정**: 초록(큰 링 · 00:00 fg/success, Running 카드 테두리 · 작은 링 · Done 배지 세이지 fg/done · bg/success-subtle) → **fg/default**(큰 링 · 00:00 · 작은 링 · 테두리 · Done 글자), Done 배지 bg/inverse + fg/inverse. **Reset all 글자** fg/secondary → **static/white**

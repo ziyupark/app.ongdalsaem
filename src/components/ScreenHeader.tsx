@@ -250,7 +250,7 @@ export function ScreenHeader({ right, onBack, onMore, onLogoLongPress, withWeath
       onPress={() => router.push('/search')}
       style={({ pressed }) => [styles.searchBtn, { borderColor: color('border/default') }, pressed && { opacity: 0.8 }]}
     >
-      <GlassSurface tint="static/white" glassAlpha={0.6} fallbackAlpha={0.6} blur={20} />
+      <GlassSurface tint="static/white" glassAlpha={0.6} fallbackAlpha={0.6} blur={20} radius={20 - iconRing} />
       <Icon icon={Search} size={20} color="static/ink" />
     </Pressable>
   );
