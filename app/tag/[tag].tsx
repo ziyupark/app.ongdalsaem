@@ -2,7 +2,8 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { TrendingUp } from '../../src/components/icons/ongdal';
 import { type ComponentRef, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, ScrollView, StyleSheet, useWindowDimensions, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { ActivityIndicator, StyleSheet, useWindowDimensions, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CategoryRow, CollectionTop, tagCategories } from '../../src/components/community/CollectionParts';
 import { EmptyState, FoodGrid } from '../../src/components/community/Parts';
@@ -10,7 +11,7 @@ import { LoadError } from '../../src/components/LoadError';
 import { ScreenWash, useScreenInk } from '../../src/components/ScreenHeader';
 import { goTab, TabBar, useTabBarScroll, type TabKey } from '../../src/components/TabBar';
 import { Text } from '../../src/components/Text';
-import { useWashScroll } from '../../src/lib/useWashScroll';
+import { useWashScroll, useWashScrollHandler } from '../../src/lib/useWashScroll';
 import { fetchByTag, type CardDish } from '../../src/services/community';
 import { space, useTheme } from '../../src/theme';
 
@@ -54,17 +55,15 @@ export default function TagScreen() {
   const categories = useMemo(() => tagCategories(all ?? [], tagLabel, key), [all, key, i18n.language]); // eslint-disable-line react-hooks/exhaustive-deps
   const sectionTitle = [t('tag.latest'), category ? tagLabel(category) : null].filter(Boolean).join(' · ');
 
-  const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
-    bar.onY(e.nativeEvent.contentOffset.y);
-    wash.onY(e.nativeEvent.contentOffset.y);
-  };
-  const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
+  // Wash offset on the UI thread; the tab bar still follows on the JS side.
+  const onScroll = useWashScrollHandler(wash, (y) => bar.onY(y));
+  const scroll = useRef<ComponentRef<typeof Animated.ScrollView>>(null);
   const onTab = (k: TabKey) => (k === 'community' && bar.scrolled() ? scroll.current?.scrollTo({ y: 0, animated: true }) : goTab(k));
 
   return (
     <View style={[styles.root, { backgroundColor: color('bg/default') }]}>
       <ScreenWash wash={wash} local />
-      <ScrollView ref={scroll} onScroll={onScroll} scrollEventThrottle={16} contentContainerStyle={[{ paddingTop: insets.top, paddingBottom: TAB_BAR_H + space[24] }]}>
+      <Animated.ScrollView ref={scroll} onScroll={onScroll} scrollEventThrottle={16} contentContainerStyle={[{ paddingTop: insets.top, paddingBottom: TAB_BAR_H + space[24] }]}>
         <CollectionTop
           dishes={all}
           width={width}
@@ -91,7 +90,7 @@ export default function TagScreen() {
             <EmptyState icon={TrendingUp} title={t('tag.emptyTitle', { tag: label })} body={t('tag.emptyBody')} />
           )}
         </View>
-      </ScrollView>
+      </Animated.ScrollView>
       <TabBar active="community" progress={bar.progress} onTab={onTab} onCreate={() => router.push('/share/pick')} />
     </View>
   );

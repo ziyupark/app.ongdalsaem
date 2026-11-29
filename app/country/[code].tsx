@@ -4,7 +4,8 @@ import { MapPin } from '../../src/components/icons/ongdal';
 import { type ComponentRef, useEffect, useMemo, useRef, useState } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, ScrollView, Share, StyleSheet, useWindowDimensions, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { ActivityIndicator, Share, StyleSheet, useWindowDimensions, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { CategoryRow, CollectionTop, InfoRow, MealSheet, tagCategories } from '../../src/components/community/CollectionParts';
 import { countryName, EmptyState, FoodGrid } from '../../src/components/community/Parts';
 import { LoadError } from '../../src/components/LoadError';
@@ -13,7 +14,7 @@ import { goTab, TabBar, useTabBarScroll, type TabKey } from '../../src/component
 import { Text } from '../../src/components/Text';
 import { UnderlineTabs } from '../../src/components/UnderlineTabs';
 import { displayTemp } from '../../src/lib/prefs';
-import { useWashScroll } from '../../src/lib/useWashScroll';
+import { useWashScroll, useWashScrollHandler } from '../../src/lib/useWashScroll';
 import { fetchByCountry, topTags, type CardDish } from '../../src/services/community';
 import { fetchCurrentWeather, type CurrentWeather } from '../../src/services/weather';
 import { space, useTheme, WEATHER_ICON } from '../../src/theme';
@@ -82,22 +83,20 @@ export default function CountryScreen() {
   const sectionTitle = [city === ALL ? t('country.all') : city, category ? tagLabel(category) : null].filter(Boolean).join(' · ');
   const weatherText = now && place ? { city: place, weather: t(`weather.${now.mood}`), temp: displayTemp(now.tempC) } : null;
 
-  const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
-    bar.onY(e.nativeEvent.contentOffset.y);
-    wash.onY(e.nativeEvent.contentOffset.y);
-  };
+  // Wash offset on the UI thread; the tab bar still follows on the JS side.
+  const onScroll = useWashScrollHandler(wash, (y) => bar.onY(y));
   const shareCountry = () => {
     const link = Linking.createURL(`/country/${cc}`);
     Share.share({ message: `#${name} — ${link}`, url: link }).catch(() => undefined);
   };
-  const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
+  const scroll = useRef<ComponentRef<typeof Animated.ScrollView>>(null);
   const onTab = (k: TabKey) => (k === 'community' && bar.scrolled() ? scroll.current?.scrollTo({ y: 0, animated: true }) : goTab(k));
   const pickCity = (c: string) => { setCity(c); setCategory(null); setMeal(null); };
 
   return (
     <View style={[styles.root, { backgroundColor: color('bg/default') }]}>
       <ScreenWash wash={wash} local />
-      <ScrollView ref={scroll} onScroll={onScroll} scrollEventThrottle={16} contentContainerStyle={{ paddingTop: insets.top, paddingBottom: TAB_BAR_H + space[24] }}>
+      <Animated.ScrollView ref={scroll} onScroll={onScroll} scrollEventThrottle={16} contentContainerStyle={{ paddingTop: insets.top, paddingBottom: TAB_BAR_H + space[24] }}>
         <CollectionTop
           dishes={all}
           width={width}
@@ -137,7 +136,7 @@ export default function CountryScreen() {
             <EmptyState icon={MapPin} title={t('country.emptyTitle', { name })} body={t('tag.emptyBody')} />
           )}
         </View>
-      </ScrollView>
+      </Animated.ScrollView>
       <TabBar active="community" progress={bar.progress} onTab={onTab} onCreate={() => router.push('/share/pick')} />
       <MealSheet visible={sheet} onClose={() => setSheet(false)} meals={meals} value={meal} onChange={setMeal} />
     </View>
