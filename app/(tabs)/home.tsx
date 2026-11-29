@@ -1,8 +1,9 @@
 import { router } from 'expo-router';
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, ScrollView, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
-import { useWashScroll } from '../../src/lib/useWashScroll';
+import { Alert, StyleSheet, View } from 'react-native';
+import Animated from 'react-native-reanimated';
+import { useWashScroll, useWashScrollHandler } from '../../src/lib/useWashScroll';
 import { syncPush } from '../../src/lib/push';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ScreenHeader, ScreenWash } from '../../src/components/ScreenHeader';
@@ -133,15 +134,11 @@ export default function HomeScreen() {
 
   // Mood wash scrolls away with the content and fades out (gone after ~300 pt).
   const wash = useWashScroll();
-  const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
+  const scroll = useRef<ComponentRef<typeof Animated.ScrollView>>(null);
   // 9.4 Today's pick push: the first Home visit is where we ask for notification permission (iOS asks only once).
   useEffect(() => { syncPush({ ask: true }); }, []);
-  const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
-    const y = e.nativeEvent.contentOffset.y;
-    wash.onY(y);
-    const { contentSize, layoutMeasurement } = e.nativeEvent;
-    bar.onY(y, contentSize.height - layoutMeasurement.height);
-  };
+  // Wash offset on the UI thread; the tab bar still follows on the JS side.
+  const onScroll = useWashScrollHandler(wash, bar.onY);
 
   const now = useMemo(() => new Date(), [state]);
   const ready = state.kind === 'ready' ? state : null;
@@ -245,7 +242,7 @@ export default function HomeScreen() {
     <View style={styles.root}>
       <ScreenWash wash={wash} />
 
-      <ScrollView
+      <Animated.ScrollView
         ref={scroll}
         onScroll={onScroll}
         scrollEventThrottle={16}
@@ -293,7 +290,7 @@ export default function HomeScreen() {
             {feed}
           </View>
         )}
-      </ScrollView>
+      </Animated.ScrollView>
 
       {report.sheet}
       <Toast visible={!!toast} message={toast ?? ''} onHide={() => setToast(null)} bottom={insets.bottom + 96} />
