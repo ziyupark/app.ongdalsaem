@@ -108,7 +108,7 @@ export default function Community() {
     visit(SEGS.filter((_, k) => Math.abs(k - i) === 1)); // mount the neighbours a swipe can reveal
   }, [visit]);
   const onY = useRef<(y: number, maxY: number) => void>(() => undefined);
-  onY.current = (y: number, maxY: number) => { wash.onY(y); bar.onY(y, maxY); };
+  onY.current = (y: number, maxY: number) => bar.onY(y, maxY);
   const onOuterY = useCallback((y: number, maxY: number) => onY.current(y, maxY), []);
 
   /** Page j has landed: remember the old page's scroll, jump the outer scroll to the new page's (same frame as the shift reset). */
@@ -135,9 +135,11 @@ export default function Community() {
     scheduleOnRN(onSettled, j, ny);
   };
 
+  const washY = wash.y;
   const onOuterScroll = useAnimatedScrollHandler({
     onScroll: (e) => {
       sy.value = e.contentOffset.y;
+      washY.value = e.contentOffset.y; // the wash follows on the UI thread; the tab bar on the JS side
       scheduleOnRN(onOuterY, e.contentOffset.y, e.contentSize.height - e.layoutMeasurement.height);
     },
   });
