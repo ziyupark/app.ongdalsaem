@@ -14,7 +14,7 @@ import type { Forecast } from '../services/weather';
 import { dayPart } from '../lib/meals';
 import { placeLabel, useHere } from '../lib/useHere';
 import { hasUnread } from '../services/activity';
-import { washScrollY } from '../lib/weatherBackdrop';
+import { WASH_BASE_HEIGHT, WASH_LONG_HEIGHT, washScrollY } from '../lib/weatherBackdrop';
 import type { WashScroll } from '../lib/useWashScroll';
 import { BACKDROPS, backdropKey, FX_TIMING, space, useTheme, type ColorToken, type TimeOfDay, type WeatherMood } from '../theme';
 import { useWashInk, washOpacity } from '../theme/washInk';
@@ -107,7 +107,7 @@ export function ScreenWash({ wash, local = false, motion = false }: { wash: Wash
       <StatusBar style={logoInk ? logoInk.bar : scheme === 'dark' ? 'light' : 'dark'} />
       {local && on ? (
         <Animated.View pointerEvents="none" style={[styles.wash, wash.style]}>
-          <FadingMoodGradient id={bgKey} spec={backdrop} opacity={look.opacity} base={look.base} />
+          <FadingMoodGradient id={bgKey} spec={backdrop} opacity={look.opacity} base={look.base} extend={WASH_LONG_HEIGHT / WASH_BASE_HEIGHT} />
           {motion ? <LocalMotion /> : null}
         </Animated.View>
       ) : null}
@@ -266,7 +266,8 @@ export function ScreenHeader({ right, onBack, onMore, onLogoLongPress, withWeath
 }
 
 const styles = StyleSheet.create({
-  wash: { position: 'absolute', left: 0, right: 0, top: 0, height: WASH_HEIGHT },
+  // Pushed screens' own wash — as long as the global one (lib/weatherBackdrop WASH_LONG_HEIGHT); motion stays 420.
+  wash: { position: 'absolute', left: 0, right: 0, top: 0, height: WASH_LONG_HEIGHT },
   root: { paddingHorizontal: space[20], paddingBottom: space[12] },
   row: { height: 40, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   slot: { width: 40, height: 40 },

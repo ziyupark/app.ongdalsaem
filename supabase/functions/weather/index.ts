@@ -1,15 +1,16 @@
 // OpenWeather proxy — the API key stays on the server (secret OPENWEATHER_API_KEY, the same one
 // send-daily-recommendation uses), so it is no longer shipped inside the app.
 //
-// Request  { kind: "current" | "forecast" | "geo" | "air" | "air_history", lat?, lon?, city?, q?, cnt?, start?, end? }
+// Request  { kind: "current" | "forecast" | "geo" | "air" | "air_history" | "air_forecast", lat?, lon?, city?, q?, cnt?, start?, end? }
 // Signed-in users: every kind. Signed out (1.2 Sign in shows the weather where you are): current · forecast by
 // coordinates only, 30 cache misses an hour per IP.
 // Response OpenWeather's own JSON for /data/2.5/weather · /data/2.5/forecast · /geo/1.0/direct ·
-//          /data/2.5/air_pollution · /data/2.5/air_pollution/history (Home air quality card — coordinates only;
-//          history = unix start · end, at most 6 hours apart, rounded down to the hour so nearby calls share a cache)
+//          /data/2.5/air_pollution · /data/2.5/air_pollution/history · /data/2.5/air_pollution/forecast (Home air quality
+//          card — coordinates only; history = unix start · end, at most 26 hours apart, rounded down to the hour so
+//          nearby calls share a cache; forecast = the next ~4 days hourly)
 //
 // Shared cache in public.owm_cache (coordinates rounded to 2 decimals ≈ 1 km, the same rounding the app sends):
-// current 10 min · forecast 30 min · city search 30 days · air 30 min · air history 6 h. Cache misses are capped at 50 a minute for everyone
+// current 10 min · forecast 30 min · city search 30 days · air 30 min · air history 6 h · air forecast 1 h. Cache misses are capped at 50 a minute for everyone
 // (inside OpenWeather's free 60/min) and 200 an hour per user.
 //
 // Deploy:  supabase functions deploy weather
@@ -20,15 +21,16 @@ const clientIp = (req: Request) => (req.headers.get("x-forwarded-for") ?? "").sp
 
 const KEY = Deno.env.get("OPENWEATHER_API_KEY");
 const BASE = "https://api.openweathermap.org";
-const TTL = { current: 10 * 60_000, forecast: 30 * 60_000, geo: 30 * 24 * 3600_000, air: 30 * 60_000, air_history: 6 * 3600_000 } as const;
+const TTL = { current: 10 * 60_000, forecast: 30 * 60_000, geo: 30 * 24 * 3600_000, air: 30 * 60_000, air_history: 6 * 3600_000, air_forecast: 3600_000 } as const;
 const PATH: Record<Kind, string> = {
   current: "/data/2.5/weather",
   forecast: "/data/2.5/forecast",
   geo: "/geo/1.0/direct",
   air: "/data/2.5/air_pollution",
   air_history: "/data/2.5/air_pollution/history",
+  air_forecast: "/data/2.5/air_pollution/forecast",
 };
-const isAir = (k: Kind) => k === "air" || k === "air_history";
+const isAir = (k: Kind) => k === "air" || k === "air_history" || k === "air_forecast";
 type Kind = keyof typeof TTL;
 
 Deno.serve(async (req) => {
@@ -57,7 +59,7 @@ Deno.serve(async (req) => {
     if (kind === "air_history") {
       const hour = (v: unknown) => { const n = inRange(v, 1_600_000_000, 4_000_000_000); return n == null ? null : Math.floor(n / 3600) * 3600; };
       const start = hour(body.start), end = hour(body.end);
-      if (start == null || end == null || end <= start || end - start > 6 * 3600) return json({ error: "bad_request" }, 400);
+      if (start == null || end == null || end <= start || end - start > 26 * 3600) return json({ error: "bad_request" }, 400);
       params.set("start", String(start));
       params.set("end", String(end));
     }

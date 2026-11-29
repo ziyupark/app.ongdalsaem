@@ -26,11 +26,11 @@ export function loadPhotoEditor(): typeof import('../components/share/PhotoEdito
   }
 }
 
-/** Home air quality bar glow — Skia; null on dev builds without it (the card falls back to a plain gradient line). */
-export function loadAirBarGlow(): typeof import('../components/home/AirBarGlow') | null {
+/** Home air quality trend with glow — Skia; null on dev builds without it (the card falls back to an SVG line). */
+export function loadAirTrendGlow(): typeof import('../components/home/AirTrendGlow') | null {
   try {
     require('@shopify/react-native-skia');
-    return require('../components/home/AirBarGlow');
+    return require('../components/home/AirTrendGlow');
   } catch {
     return null;
   }

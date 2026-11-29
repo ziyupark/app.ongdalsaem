@@ -52,7 +52,7 @@
 | | overlay/scrim-soft | ink 28% | ink 28% | 다이어리 기록일 딤 |
 | | overlay/scrim | ink 45% | ink 45% | 사진 위 태그(Weather/Acorn Tag), 시트 뒤 딤 |
 | | overlay/scrim-strong | ink 55% | ink 55% | 사진 카운터 pill |
-| 대기질 | air/good | `#2F7FD8` | `#6AA8F0` | 대기질 등급 색 — 좋음(`Gradient/Air quality` 첫 색) |
+| 대기질 | air/good | `#2F7FD8` | `#6AA8F0` | 대기질 등급 색(흐름 선 마커) — 좋음 |
 | | air/normal | `#2F8F4E` | `#5BBF7A` | 보통 |
 | | air/bad | `#E2862B` | `#F5A957` | 나쁨 |
 | | air/very-bad | `#D63A3A` | `#EF6B6B` | 매우나쁨(보라 계열 대신 빨강) |
@@ -102,8 +102,6 @@ mood:       mood/<key>/top · mood/<key>/base  (18종, §2.4 표)
 
 - Mood 그라데이션 스타일 이름: `Mood/clear`, `Mood/clear-night`, `Mood/cloudy`, `Mood/overcast`, `Mood/drizzle`, `Mood/rain`, `Mood/heavy-rain`, `Mood/shower`, `Mood/thunder`, `Mood/sleet`, `Mood/flurries`, `Mood/snow`, `Mood/heavy-snow`, `Mood/fog`, `Mood/dust`, `Mood/heat`, `Mood/cold`, `Mood/windy`.
 - 코드: 레이어 순서 그대로 `background:` 에 여러 겹을 쓴다 — `radial-gradient(ellipse rx ry at cx cy, color a, color a×0.45 55%, transparent)` × 블롭 수, 맨 아래 `linear-gradient(180deg, var(--mood-<key>-top), var(--bg-default))`. React Native는 `react-native-svg`의 RadialGradient 여러 개 또는 `expo-linear-gradient` + 블롭 원(blur 대신 radial 투명도)으로 만든다.
-
-- **Gradient/Air quality**(linear, 왼쪽 → 오른쪽) — Home 대기질 카드 막대: `#2F7FD8` 0 · `#24E377` 24 % · `#FFF01C` 50 % · `#FFA01C` 70 % · `#D72C23` 91 % · `#690500` 100 %(코드 `src/theme/gradients.ts`, 라이트 · 다크 같음).
 
 ### 2.4 Weather mood — 2.0 (메시 느낌 그라데이션)
 
@@ -170,6 +168,11 @@ Figma: 컴포넌트 세트 **Weather Mood · Time**(Family = Sunny · Cloudy · 
 - **전환**: 키가 바뀌면(시간대 또는 날씨 계열) 새 배경이 1초 동안 위에 페이드 인(`FadingMoodGradient`).
 - **글자 · 아이콘**: 배경 대비로 자동(theme/washInk) — 밤 배경은 흰색 계열(fg/on-photo …). 날씨 모션(WeatherMoodLayer)의 밤 = 밤 시간대(또는 clear-night).
 - 날씨 아이콘 · 3D 아이콘 · 옹이(다람쥐) 그림은 시간대와 상관없이 그대로. 1.1 Splash · 1.2 Sign in 하늘(LAUNCH_SKY)도 그대로.
+
+### 2.4c 리퀴드 글래스 (카드 면)
+- 효과 스타일 **Surface/Liquid glass card**(Weather Card · Air Quality Card): Glass(빛 0.55 · 각도 −45° · 굴절 0.5 · 깊이 16 · 분산 0.15 · 서리 6) + Elevation/3 그림자. 면 = glass/surface 88 %.
+- 효과 스타일 **Surface/Liquid glass slot**(Weather Card 끼니 슬롯 강조): Glass(빛 0.45 · 굴절 0.4 · 깊이 10 · 분산 0.1 · 서리 4), 면 = bg/muted 45 %.
+- 코드 `src/components/GlassSurface.tsx`: iOS 26+ 시스템 Liquid Glass(`expo-glass-effect` GlassView, 틴트 = 면 토큰 35 % / 슬롯 45 %), 그 밖(Android · 이전 iOS · 모듈 없는 빌드)은 블러 40(슬롯 20) + 면 토큰.
 
 ### 2.5 Spacing / Radius
 

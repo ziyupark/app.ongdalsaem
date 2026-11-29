@@ -4,6 +4,10 @@
 
 ## v1.8.7 — 2026-11-28 (냉장고 메모)
 
+- **대기질 무지개 막대 → 흐름 선**([Air trend 1281:20341](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=1281-20341)): 지난 18시간 → 지금 → 6시간 예보를 등급 눈금으로 이은 은은한 fg/muted 선 + 지금 위치의 등급 색 세로 마커 · 흰 점(숫자 없음). `Gradient/Air quality` 토큰 삭제. 데이터: Edge Function `weather` air_history 창 6 → 26시간, kind **air_forecast** 추가(**재배포 필요** — 전에는 평평한 선)
+- **리퀴드 글래스**: Weather Card · Air Quality Card 면 = 새 효과 스타일 Surface/Liquid glass card(Figma Glass 효과), 끼니 슬롯 강조(136:4513) = bg/muted 45 % + Surface/Liquid glass slot. 코드 `GlassSurface`(iOS 26+ 시스템 Liquid Glass, 그 밖 블러)
+- **다람쥐 얼굴 배경 투명**: `assets/air/*.png`가 흰 배경으로 내보내져 흰 상자가 보이던 것 → 배경 제거(가장자리 부드럽게)
+- **Mood wash 880을 모든 화면에**: 네 탭 · 푸시 화면 자체 wash 모두 880(위 420 그대로, 페이드만 길게 — 전: Home만)
 - **대기질 문구 한국어 파일 삭제**(영어 우선 출시): `src/copy/airquality-copy.ko.json` 삭제 → 모든 앱 언어에서 `airquality-copy.en.json`. 한국어 전용 `{menu}` 조사 검사 · en/ko 짝 검사 테스트 삭제(21개 유지)
 - **대기질 카드 = 텍스트 집밥 추천 다시**: 문구 상자 = 등급 × 시간대(아침 · 점심 · 저녁 · 밤) 템플릿 3개 중 1개 + `{menu}` = 등급에 맞는 요리 방식(8.2 Cooking method)의 동네 인기 요리, 직전 템플릿 · 메뉴 제외, 없으면 fallback(전: 등급 상태 + 어제 비교). **버튼 · 이동 없음**. 영어 문구 파일에 같은 id의 템플릿 48개 번역 추가. `useAirLine` · 요리 풀 `methods` 복구, 테스트 28개
 - **Home Mood wash를 Air quality card까지**: Home wash 높이 420 → **880**(위 420은 그대로, 55 % 지점 색 → 바탕색 페이드만 길게 — `MoodGradient extend`). Air Quality Card 면을 Weather Card와 같게(Figma: glass/surface 88 % + **Surface/Glass card** 스타일 연결 — 전: 임의 효과) — 뒤 날씨 색이 비친다. Figma 2.1c 예시 wash 880 · 카드 인스턴스 최신으로 교체

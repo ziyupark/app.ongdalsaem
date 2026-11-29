@@ -1,0 +1,49 @@
+import { BlurView } from 'expo-blur';
+import { Platform, StyleSheet, View } from 'react-native';
+import { useTheme, withAlpha, type ColorToken } from '../theme';
+
+/**
+ * Liquid glass behind a card's content (Figma effect style Surface/Liquid glass card · Surface/Liquid glass slot).
+ * iOS 26+: the system glass (expo-glass-effect GlassView — refraction + specular light), lightly tinted with `tint` so
+ * text stays readable. Anywhere else (Android, older iOS, a build without the module, Reduce Transparency handled by
+ * the system): the previous look — blur 40 + `tint` at `fallbackAlpha`. Fills its parent (absolute); the parent clips
+ * the corners (overflow hidden + radius).
+ */
+type GlassViewType = typeof import('expo-glass-effect').GlassView;
+let resolved = false;
+let Glass: GlassViewType | null = null;
+function glassView(): GlassViewType | null {
+  if (resolved) return Glass;
+  resolved = true;
+  if (Platform.OS !== 'ios') return null;
+  try {
+    const g = require('expo-glass-effect') as typeof import('expo-glass-effect'); // eslint-disable-line @typescript-eslint/no-require-imports
+    Glass = g.isGlassEffectAPIAvailable() && g.isLiquidGlassAvailable() ? g.GlassView : null;
+  } catch {
+    Glass = null;
+  }
+  return Glass;
+}
+
+export function GlassSurface({ tint = 'bg/subtle', glassAlpha = 0.35, fallbackAlpha, blur = 40 }: {
+  /** Tint colour of the glass (and of the fallback layer). */
+  tint?: ColorToken;
+  /** Tint strength over the system glass. */
+  glassAlpha?: number;
+  /** Fallback layer strength — omit to use the token as it is (glass/surface already carries its 88 %). */
+  fallbackAlpha?: number;
+  blur?: number;
+}) {
+  const { color, scheme } = useTheme();
+  const G = glassView();
+  if (G) {
+    return <G pointerEvents="none" glassEffectStyle="regular" colorScheme={scheme} tintColor={withAlpha(color(tint), glassAlpha)} style={StyleSheet.absoluteFill} />;
+  }
+  const fill = fallbackAlpha == null ? color(tint) : withAlpha(color(tint), fallbackAlpha);
+  return (
+    <>
+      <BlurView pointerEvents="none" intensity={blur} tint="light" style={StyleSheet.absoluteFill} />
+      <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: fill }]} />
+    </>
+  );
+}

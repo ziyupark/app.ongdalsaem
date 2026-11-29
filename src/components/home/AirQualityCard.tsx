@@ -1,17 +1,14 @@
-import { BlurView } from 'expo-blur';
 import { Image } from 'expo-image';
-import { LinearGradient } from 'expo-linear-gradient';
-import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { airGrade, barPosition, compareGrades, format, type AirCopy, type AirGrade, type AirLine } from '../../lib/airQuality';
-import { loadAirBarGlow } from '../../lib/optionalNative';
 import type { AirState } from '../../lib/useAir';
-import { elevation, gradients, radius, space, useTheme } from '../../theme';
+import { elevation, radius, space, useTheme, type ColorToken } from '../../theme';
 import { Button } from '../Button';
+import { GlassSurface } from '../GlassSurface';
 import { Icon } from '../Icon';
 import { Wind } from '../icons/ongdal';
 import { Text } from '../Text';
-import { AIR_BAR, airColorAt, knobX } from './airBar';
+import { AirTrend } from './AirTrend';
 
 type Props = {
   copy: AirCopy;
@@ -25,20 +22,8 @@ type Props = {
   onRetry: () => void;
 };
 
-/**
- * The Skia bar, looked up on first render (not at import time): an import-time call breaks when a hot update loads this
- * file before src/lib/optionalNative.ts, and a build without Skia gets null → the plain fallback bar.
- */
-let glowLoaded = false;
-let GlowBar: ReturnType<typeof loadAirBarGlow> extends infer M ? (M extends { default: infer C } ? C : never) | null : never = null;
-function glowBar() {
-  if (!glowLoaded) {
-    glowLoaded = true;
-    try { GlowBar = typeof loadAirBarGlow === 'function' ? loadAirBarGlow()?.default ?? null : null; } catch { GlowBar = null; }
-  }
-  return GlowBar;
-}
-const STOPS = gradients['Gradient/Air quality'];
+/** Marker colour of the trend line per grade. */
+const GRADE_COLOR: Record<AirGrade, ColorToken> = { good: 'air/good', normal: 'air/normal', bad: 'air/bad', veryBad: 'air/very-bad' };
 /** Squirrel face per grade (Figma Air Quality Card 1284:1087, exported @3x). */
 const FACE: Record<AirGrade, number> = {
   good: require('../../../assets/air/good.png'),
@@ -50,13 +35,11 @@ const FACE: Record<AirGrade, number> = {
 /**
  * Home · Air quality card (Figma Air Quality Card 1284:1087 · docs/04-screens/02-home.md 4b) — under the Weather card,
  * the same glass surface. Head ("Air quality" ··· "As of 6:00 PM") → divider → [squirrel face · grade (Title/L) ··· PM10 ·
- * PM2.5] → gradient bar with a haloed knob at the reading → one line (status + yesterday) in a bg/default box.
+ * PM2.5] → trend line (past 18 h → now → next 6 h, grade-colour marker) → one sentence in a bg/default box.
  * No AQI number, no fixed heights, no line limits: text wraps at any size. Every state shows text — never an empty card.
  */
 export function AirQualityCard({ copy, lang, air, line, onAllowLocation, allowing, onRetry }: Props) {
   const { color } = useTheme();
-  const [barW, setBarW] = useState(0);
-  const Glow = glowBar();
   const reading = air.status === 'ready' ? air.reading : null;
   const grade = reading ? airGrade(reading) : null;
   const time = reading ? new Date(reading.observedAt).toLocaleTimeString(lang, { hour: 'numeric', minute: '2-digit' }) : null;
@@ -119,15 +102,8 @@ export function AirQualityCard({ copy, lang, air, line, onAllowLocation, allowin
             </View>
           </View>
 
-          <View style={styles.bar} onLayout={(e) => setBarW(e.nativeEvent.layout.width)} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-            {barW > 0 && Glow ? <Glow width={barW} position={p} /> : null}
-            {barW > 0 && !Glow ? (
-              <>
-                <LinearGradient colors={STOPS.map((s) => s.color) as unknown as [string, string, ...string[]]} locations={STOPS.map((s) => s.offset) as unknown as [number, number, ...number[]]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={styles.line} />
-                <View style={[styles.knob, { left: knobX(barW, p) - AIR_BAR.knob, backgroundColor: color('static/white'), borderColor: color('border/default'), shadowColor: airColorAt(p) }]} />
-              </>
-            ) : null}
-          </View>
+          {/* Trend of the last 18 h → now → next 6 h; marker in the grade colour (Figma Air trend). */}
+          <AirTrend trend={reading.trend ?? null} position={p} grade={GRADE_COLOR[grade]} />
         </View>
 
         <View style={[styles.writing, { backgroundColor: color('bg/default') }]}>
@@ -139,8 +115,8 @@ export function AirQualityCard({ copy, lang, air, line, onAllowLocation, allowin
 
   return (
     <View style={[styles.card, elevation['Elevation/3 Float'], { borderColor: color('bg/subtle') }]}>
-      <BlurView intensity={40} tint="light" style={StyleSheet.absoluteFill} />
-      <View style={[StyleSheet.absoluteFill, { backgroundColor: color('glass/surface') }]} />
+      {/* Liquid glass, as the Weather Card (Figma Surface/Liquid glass card). */}
+      <GlassSurface tint="glass/surface" />
       {head}
       {divider}
       {body}
@@ -168,9 +144,6 @@ const styles = StyleSheet.create({
   grade: { flexShrink: 1 },
   pm: { flexGrow: 1, flexDirection: 'row', justifyContent: 'flex-end', columnGap: space[16] },
   value: { gap: space[2] },
-  bar: { height: AIR_BAR.height },
-  line: { position: 'absolute', left: AIR_BAR.inset, right: AIR_BAR.inset, top: AIR_BAR.lineY - AIR_BAR.line / 2, height: AIR_BAR.line, borderRadius: radius.full },
-  knob: { position: 'absolute', top: AIR_BAR.lineY - AIR_BAR.knob, width: AIR_BAR.knob * 2, height: AIR_BAR.knob * 2, borderRadius: radius.full, borderWidth: 1, shadowOpacity: 0.55, shadowRadius: 9, shadowOffset: { width: 0, height: 0 }, elevation: 3 },
   // Writing box (Figma 1281:20225) — bg/default, radius sm, padding 6 12 8 12, Body/M; the text fills the box and wraps.
   writing: { borderRadius: radius.sm, paddingTop: space[6], paddingBottom: space[8], paddingHorizontal: space[12] },
   button: { alignSelf: 'flex-start', maxWidth: '100%' },

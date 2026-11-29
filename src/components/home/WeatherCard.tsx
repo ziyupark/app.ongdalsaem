@@ -1,4 +1,3 @@
-import { BlurView } from 'expo-blur';
 import { Image } from 'expo-image';
 import { Plus } from '../icons/ongdal';
 import { useFocusEffect } from 'expo-router';
@@ -11,6 +10,7 @@ import { elevation, radius, space, useTheme, WEATHER_ICON, type Weather3DKey, ty
 import type { Meal } from '../../lib/meals';
 import { Icon } from '../Icon';
 import { RefreshButton } from '../RefreshButton';
+import { GlassSurface } from '../GlassSurface';
 import { Text } from '../Text';
 import { WeatherIcon3D } from '../WeatherIcon3D';
 import { useTemp } from '../../lib/prefs';
@@ -69,8 +69,8 @@ export function WeatherCard({ tempC, mood, icon, condition, detail, until, slots
 
   return (
     <View style={[styles.card, elevation['Elevation/3 Float'], { borderColor: color('bg/subtle') }]}>
-      <BlurView intensity={40} tint="light" style={StyleSheet.absoluteFill} />
-      <View style={[StyleSheet.absoluteFill, { backgroundColor: color('glass/surface') }]} />
+      {/* Liquid glass (Figma Surface/Liquid glass card) — system glass on iOS 26+, blur + glass/surface elsewhere. */}
+      <GlassSurface tint="glass/surface" />
       <View style={styles.now}>
         <View style={styles.nowMain}>
           <View style={styles.tempBox}>
@@ -94,7 +94,12 @@ export function WeatherCard({ tempC, mood, icon, condition, detail, until, slots
           <RefreshButton label={t('home.newPicks')} onPress={onRefresh} />
         </View>
         <View style={styles.timeline} onLayout={(e) => setRowW(e.nativeEvent.layout.width)}>
-          {slotW ? <Animated.View pointerEvents="none" style={[styles.highlight, { backgroundColor: color('bg/muted') }, highlight]} /> : null}
+          {/* Sliding slot highlight — a glass chip (Figma slot fill bg/muted 45 % + Surface/Liquid glass slot). */}
+          {slotW ? (
+            <Animated.View pointerEvents="none" style={[styles.highlight, highlight]}>
+              <GlassSurface tint="bg/muted" glassAlpha={0.45} fallbackAlpha={0.45} blur={20} />
+            </Animated.View>
+          ) : null}
           {slots.map((s, i) => (
             <MealSlot key={`${s.meal}-${i}`} slot={s} active={i === selected} onPress={() => choose(i)} />
           ))}
@@ -156,7 +161,7 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   // The timeline is the card's full width minus 8 a side, so it overhangs the content box by 20 + 1 (border) − 8 = 13.
   timeline: { flexDirection: 'row', gap: space[2], marginHorizontal: -(space[20] + 1 - space[8]) },
-  highlight: { position: 'absolute', left: 0, top: 0, bottom: 0, borderRadius: radius.xl },
+  highlight: { position: 'absolute', left: 0, top: 0, bottom: 0, borderRadius: radius.xl, overflow: 'hidden' },
   // Meal Slot 131:4278 — height hugs: pt 8 · [label → 7 → thumb] → 3 → Weather Tag · pb 10 (8 + 96 + 3 + 32 + 10 = 149).
   slot: { flex: 1, alignItems: 'center', gap: 3, paddingTop: space[8], paddingBottom: space[10], borderRadius: radius.xl },
   slotTop: { alignSelf: 'stretch', alignItems: 'center', gap: 7 },
