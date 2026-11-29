@@ -21,7 +21,7 @@ export type FeedPostData = {
 };
 
 /**
- * Feed Post 119:601 (390 wide, padding-bottom 24): Header (avatar 40 · name/meta · more) → Media 350×402 radius 32, 20 in from each side
+ * Feed Post 119:601 (390 wide, padding-bottom 24): Header (avatar 40 · name/meta · more — only with onMore: someone else's post → report / block) → Media 350×402 radius 32, 20 in from each side
  * (Weather Tag XL with condition top-left 18 · Photo Counter bottom-left: left 18, bottom 16) → Actions (acorn · comment · share ··· save) → Caption.
  */
 export const FeedPost = memo(function FeedPost({ post, onOpen, onAuthor, onComments, onShare, onMore, onAcorn, onSave }: {
@@ -60,9 +60,11 @@ export const FeedPost = memo(function FeedPost({ post, onOpen, onAuthor, onComme
             <Text variant="Caption" color="fg/muted" numberOfLines={1}>{post.meta}</Text>
           </View>
         </Pressable>
-        <Pressable accessibilityRole="button" accessibilityLabel={t('home.more')} hitSlop={space[8]} onPress={onMore}>
-          <Icon icon={MoreHorizontal} size={24} color="fg/secondary" />
-        </Pressable>
+        {onMore ? (
+          <Pressable accessibilityRole="button" accessibilityLabel={t('home.more')} hitSlop={space[8]} onPress={onMore}>
+            <Icon icon={MoreHorizontal} size={24} color="fg/secondary" />
+          </Pressable>
+        ) : null}
       </View>
       <Pressable accessibilityRole="imagebutton" accessibilityLabel={post.caption} onPress={onOpen} style={styles.media}>
         <Image source={post.photo} style={StyleSheet.absoluteFill} contentFit="cover" />

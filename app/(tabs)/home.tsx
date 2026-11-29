@@ -15,6 +15,7 @@ import { useAir } from '../../src/lib/useAir';
 import { useAirLine } from '../../src/lib/useAirLine';
 import { FeedLoader } from '../../src/components/home/FeedLoader';
 import { FeedPost, type FeedPostData } from '../../src/components/home/FeedPost';
+import { useMyId, useReportMenu, type ReportTarget } from '../../src/components/community/Parts';
 import { HomeSkeleton } from '../../src/components/home/HomeSkeleton';
 import { WeatherCard, type SlotView } from '../../src/components/home/WeatherCard';
 import { Toast } from '../../src/components/Toast';
@@ -56,6 +57,12 @@ export default function HomeScreen() {
   // Feed (and the picks pool) failed — offline / server error. With no posts on screen, the feed shows Try again.
   const [feedFailed, setFeedFailed] = useState(false);
   const [feedAttempt, setFeedAttempt] = useState(0);
+  // ⋯ on someone else's post → report / block (7.3, same sheet as Community). Blocking drops their posts and reloads.
+  const me = useMyId();
+  const report = useReportMenu((ownerId) => {
+    setRealPosts((ps) => ps.filter((p) => p.authorId !== ownerId));
+    setFeedAttempt((n) => n + 1);
+  });
   useTabFocusEffect(useCallback(() => {
     fetchPool().then(setPool).catch((e) => console.warn('[home] pool', e)).finally(() => setPoolReady(true));
   }, [feedAttempt]));
@@ -220,7 +227,7 @@ export default function HomeScreen() {
     <View style={styles.feed}>
       {feedFailed && !posts.length ? <LoadError onRetry={() => { setFeedFailed(false); setFeedAttempt((n) => n + 1); }} /> : null}
       {posts.map((p) => (
-        <HomePost key={p.id} post={p} />
+        <HomePost key={p.id} post={p} onMore={p.authorId && p.authorId !== me ? report.open : undefined} />
       ))}
       {posts.length >= 20 ? <FeedLoader /> : null}
       <View style={{ height: 96 }} />
@@ -282,6 +289,7 @@ export default function HomeScreen() {
         )}
       </ScrollView>
 
+      {report.sheet}
       <Toast visible={!!toast} message={toast ?? ''} onHide={() => setToast(null)} bottom={insets.bottom + 96} />
       <TabBar active="home" progress={bar.progress} onTab={(k) => (k === 'home' ? scroll.current?.scrollTo({ y: 0, animated: true }) : goTab(k))} onCreate={() => router.push('/share/pick')} />
     </View>
@@ -289,7 +297,7 @@ export default function HomeScreen() {
 }
 
 /** A feed post with its handlers built from the post itself, so Home re-renders (toast, weather…) skip unchanged posts. */
-const HomePost = memo(function HomePost({ post: p }: { post: FeedPostData }) {
+const HomePost = memo(function HomePost({ post: p, onMore }: { post: FeedPostData; onMore?: (target: ReportTarget) => void }) {
   return (
     <FeedPost
       post={p}
@@ -298,6 +306,7 @@ const HomePost = memo(function HomePost({ post: p }: { post: FeedPostData }) {
       onComments={() => router.push(`/dish/${p.id}?comments=1`)}
       onAcorn={(on) => setAcorn(p.id, on)}
       onSave={(on) => setSaved(p.id, on)}
+      onMore={onMore && p.authorId ? () => onMore({ kind: 'dish', id: p.id, owner: { id: p.authorId!, name: p.name } }) : undefined}
     />
   );
 });

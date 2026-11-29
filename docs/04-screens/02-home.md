@@ -39,7 +39,7 @@
 ### 2.1 Home · Rainy evening — [19:191](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=19-191)
 - 데이터: "Tue, Oct 27 · Mapo, Seoul" / "Rainy evening" / 12° Light rain / H 14° · L 8° · until 9 PM.
 - 슬롯: Lunch 13° · **Now** 10° · Late 8° · Dawn 7°(빈 슬롯).
-- 이동: Lunch/Now/Late → 7.1 · Dawn(빈) → 8.1 · Story card → 7.1(Acorn Tag = 도토리 토글) · Similar Bites → 2.4 · 피드 사진 → 7.1 · 피드 댓글 → 7.2 · 탭바 Community 4.1 / Timer 5.1 / Profile 6.1 · FAB → 8.1.
+- 이동: Lunch/Now/Late → 7.1 · Dawn(빈) → 8.1 · Story card → 7.1(Acorn Tag = 도토리 토글) · Similar Bites → 2.4 · 피드 사진 → 7.1 · 피드 댓글 → 7.2 · 피드 ⋯(남의 게시물만 보임) → 7.3 신고 · 차단 시트(Community와 같음, 차단하면 그 사람 게시물 빼고 다시 불러옴) · 탭바 Community 4.1 / Timer 5.1 / Profile 6.1 · FAB → 8.1.
 - 스크롤: 세로(피드 무한). 아래로 스크롤하면 TabBar(+CreateFAB)가 아래로 숨고, 위로 조금만 올려도 다시 나타난다([§3.1](../02-components.md)). Home 탭을 다시 누르면 맨 위로. 별도 화면 없음.
 - **피드**(예시 데이터):
 
