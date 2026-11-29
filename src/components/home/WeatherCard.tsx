@@ -4,9 +4,10 @@ import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
-import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import Animated, { cancelAnimation, Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
+import Svg, { Circle, Defs, LinearGradient, Stop } from 'react-native-svg';
 import { scheduleOnRN } from 'react-native-worklets';
-import { elevation, radius, space, useTheme, WEATHER_ICON, type Weather3DKey, type WeatherMood } from '../../theme';
+import { elevation, gradients, radius, space, useTheme, WEATHER_ICON, type Weather3DKey, type WeatherMood } from '../../theme';
 import type { Meal } from '../../lib/meals';
 import { Icon } from '../Icon';
 import { RefreshButton } from '../RefreshButton';
@@ -132,8 +133,11 @@ function MealSlot({ slot, active, onPress }: { slot: SlotView; active: boolean; 
           <Icon icon={Plus} size={36} color="fg/muted" />
         </View>
       ) : (
-        <View style={[styles.thumb, { backgroundColor: color('bg/subtle') }]}>
-          <Image source={slot.photo!} style={StyleSheet.absoluteFill} contentFit="cover" transition={300} />
+        <View>
+          {slot.isNow ? <NowRing /> : null}
+          <View style={[styles.thumb, { backgroundColor: color('bg/subtle') }]}>
+            <Image source={slot.photo!} style={StyleSheet.absoluteFill} contentFit="cover" transition={300} />
+          </View>
         </View>
       )}
       </View>
@@ -142,6 +146,40 @@ function MealSlot({ slot, active, onPress }: { slot: SlotView; active: boolean; 
         <Text variant="Body/L" style={styles.tabular}>{slot.tempC === undefined ? '--°' : `${temp(slot.tempC)}°`}</Text>
       </View>
     </Pressable>
+  );
+}
+
+/**
+ * Now slot glow ring — a Gradient/Dusk ring 2 outside the 74 thumb (r 38.5, line 2) with a soft glow under it
+ * (line 5 at 40 %), its bright end turning once every 6 s. Only while Home is focused; Reduce Motion = a still ring.
+ */
+const RING_BOX = 82;
+const RING_R = 38.5;
+const DUSK = gradients['Gradient/Dusk'];
+function NowRing() {
+  const reduce = useReducedMotion();
+  const turn = useSharedValue(0);
+  useFocusEffect(useCallback(() => {
+    if (reduce) return;
+    turn.value = 0;
+    turn.value = withRepeat(withTiming(1, { duration: 6000, easing: Easing.linear }), -1, false);
+    return () => cancelAnimation(turn);
+  }, [reduce])); // eslint-disable-line react-hooks/exhaustive-deps
+  const spin = useAnimatedStyle(() => ({ transform: [{ rotate: `${turn.value * 360}deg` }] }));
+  return (
+    <Animated.View pointerEvents="none" style={[styles.ring, spin]}>
+      <Svg width={RING_BOX} height={RING_BOX}>
+        <Defs>
+          {/* Bright head (top) fading round to a faint tail (bottom) — rotating it reads as light running round the ring. */}
+          <LinearGradient id="now-ring" x1="0" y1="0" x2="0" y2="1">
+            <Stop offset="0" stopColor={DUSK[0].color} stopOpacity={1} />
+            <Stop offset="1" stopColor={DUSK[1].color} stopOpacity={0.15} />
+          </LinearGradient>
+        </Defs>
+        <Circle cx={RING_BOX / 2} cy={RING_BOX / 2} r={RING_R} stroke="url(#now-ring)" strokeWidth={5} strokeOpacity={0.4} fill="none" />
+        <Circle cx={RING_BOX / 2} cy={RING_BOX / 2} r={RING_R} stroke="url(#now-ring)" strokeWidth={2} fill="none" />
+      </Svg>
+    </Animated.View>
   );
 }
 
@@ -169,6 +207,8 @@ const styles = StyleSheet.create({
   slotLabel: { alignSelf: 'stretch', textAlign: 'center' },
   thumb: { width: 74, height: 74, borderRadius: radius.full, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
   emptyThumb: { borderWidth: 1, borderStyle: 'dashed' },
+  // Glow ring box 82 centred on the 74 thumb (−4 each side).
+  ring: { position: 'absolute', left: -4, top: -4, width: RING_BOX, height: RING_BOX },
   // Weather Tag 1231:11417 (no fill) — height hugs (5 + Body/L 22 + 5 = 32), padding 5 12 5 9, gap 5, icon 18 · Body/L fg/default.
   slotTemp: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5, paddingVertical: 5, paddingLeft: 9, paddingRight: space[12], borderRadius: radius.full },
   tabular: { fontVariant: ['tabular-nums'] },
