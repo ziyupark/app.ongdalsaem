@@ -195,7 +195,7 @@ export function KitchenTimerScreen({ onBack }: { onBack?: () => void } = {}) {
         {timers.length > 0 ? (
           <View style={styles.resetAllRow}>
             <Pressable accessibilityRole="button" onPress={resetAllAsk} hitSlop={space[8]} style={({ pressed }) => [styles.resetAll, { backgroundColor: color('glass/fill'), borderColor: color('glass/stroke-strong') }, pressed && { opacity: 0.7 }]}>
-              <Text variant="Title/S" color="fg/secondary">{t('timer.resetAll')}</Text>
+              <Text variant="Title/S" color="static/white">{t('timer.resetAll')}</Text>
             </Pressable>
           </View>
         ) : null}
@@ -213,12 +213,12 @@ export function KitchenTimerScreen({ onBack }: { onBack?: () => void } = {}) {
             leftSec={left}
             totalSec={featured?.totalSec ?? 1}
             done={done}
-            doneColor="fg/success"
+            doneColor="fg/default"
             onComplete={featured ? () => onRingEnd(featured.id) : undefined}
           >
-            {/* mid 20:799 — the time, centred. 5.2 finished (676:22872): 00:00 in fg/success → 25 → Overline "DONE" (fg/muted). */}
+            {/* mid 20:799 — the time, centred. 5.2 finished (676:22872): 00:00 in fg/default → 25 → Overline "DONE" (fg/muted). */}
             <View style={[styles.mid, done && styles.midDone]}>
-              <Text variant="Numeric/Timer" color={done ? 'fg/success' : 'fg/default'} numberOfLines={1} style={[styles.tabular, left >= 3600 && styles.timeHours]}>{fmt(left)}</Text>
+              <Text variant="Numeric/Timer" color="fg/default" numberOfLines={1} style={[styles.tabular, left >= 3600 && styles.timeHours]}>{fmt(left)}</Text>
               {done ? <Text variant="Overline" color="fg/muted">{t('timer.doneBadge')}</Text> : null}
             </View>
           </TimerRing>
@@ -306,19 +306,19 @@ export function KitchenTimerScreen({ onBack }: { onBack?: () => void } = {}) {
               const on = x.endAt != null && l > 0;
               const finished = l === 0;
               return (
-                <Pressable key={x.id} accessibilityRole="button" onPress={() => setFeaturedId(x.id)} onLongPress={() => removeAsk(x)} style={[styles.card, { backgroundColor: color('bg/default'), borderColor: color(finished ? 'fg/done' : 'border/default') }]}>
-                  <TimerRing size={52} stroke={9} endAt={x.endAt} leftSec={l} totalSec={x.totalSec} done={finished} onComplete={() => onRingEnd(x.id)} />
+                <Pressable key={x.id} accessibilityRole="button" onPress={() => setFeaturedId(x.id)} onLongPress={() => removeAsk(x)} style={[styles.card, { backgroundColor: color('bg/default'), borderColor: color(finished ? 'fg/default' : 'border/default') }]}>
+                  <TimerRing size={52} stroke={9} endAt={x.endAt} leftSec={l} totalSec={x.totalSec} done={finished} doneColor="fg/default" onComplete={() => onRingEnd(x.id)} />
                   <View style={styles.flex}>
                     <View style={styles.nameRow}>
                       <Text variant="Body/S Strong" color="fg/muted" numberOfLines={1} style={styles.shrink}>{foodOf(x) && foodOf(x) !== x.label ? `${foodOf(x)} · ${x.label}` : x.label}</Text>
                       {finished ? (
-                        <View style={[styles.doneBadge, { backgroundColor: color('bg/success-subtle') }]}>
-                          <Text variant="Caption Strong" color="fg/done">{t('timer.doneBadge')}</Text>
+                        <View style={[styles.doneBadge, { backgroundColor: color('bg/inverse') }]}>
+                          <Text variant="Caption Strong" color="fg/inverse">{t('timer.doneBadge')}</Text>
                         </View>
                       ) : null}
                     </View>
                     {/* Finished: "Done" in place of 00:00. */}
-                    <Text variant="Numeric/L" color={finished ? 'fg/done' : 'fg/default'} numberOfLines={1} style={styles.tabular}>{finished ? t('timer.doneBadge') : fmt(l)}</Text>
+                    <Text variant="Numeric/L" color="fg/default" numberOfLines={1} style={styles.tabular}>{finished ? t('timer.doneBadge') : fmt(l)}</Text>
                   </View>
                   <Pressable accessibilityRole="button" accessibilityLabel={t(on ? 'timer.pause' : 'timer.resume')} onPress={() => (on ? pauseTimer(x.id) : l === 0 ? addMinute(x.id) : resumeTimer(x.id))} style={[styles.cardBtn, { backgroundColor: color('bg/inverse') }]}>
                     <Icon icon={on ? Pause : l === 0 ? Plus : Play} size={20} color="fg/inverse" />
