@@ -38,7 +38,7 @@
   },
   "diet": {
     "title": "Pola makan & alergi",
-    "setupTitle": "Ada makanan\nyang kamu hindari?",
+    "setupTitle": "Ada yang perlu kami\ntahu soal pola makanmu?",
     "setupBody": "Masakan seperti itu tidak akan muncul di rekomendasi dan pencarian. Bisa diubah kapan saja di Pengaturan.",
     "dietLabel": "Pola makan",
     "none": "Tanpa batasan",

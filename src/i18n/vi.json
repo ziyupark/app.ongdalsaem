@@ -38,7 +38,7 @@
   },
   "diet": {
     "title": "Chế độ ăn & dị ứng",
-    "setupTitle": "Bạn có kiêng\nmón gì không?",
+    "setupTitle": "Chúng tôi cần biết gì\nvề chế độ ăn của bạn?",
     "setupBody": "Những món đó sẽ không xuất hiện trong gợi ý và kết quả tìm kiếm. Bạn có thể đổi bất cứ lúc nào trong Cài đặt.",
     "dietLabel": "Chế độ ăn",
     "none": "Không hạn chế",

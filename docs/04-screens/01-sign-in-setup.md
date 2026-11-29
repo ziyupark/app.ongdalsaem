@@ -48,7 +48,7 @@
 - 이동: 뒤로 → BACK · Continue / Skip → 1.3c.
 
 ### 1.3c Diet & allergies — [1359:10495](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=1359-10495)
-- 1.3b와 같은 틀(날씨 무드 하늘 · TopBar + Skip · Display/L "Anything you / stay away from?" + Body/M) → 24 → 식단 칩 그룹 · 알레르기 칩 그룹(Overline 라벨 + Chip, gap 8) · Caption 안내(설정 9.x Diet & allergies와 같은 DietForm) → [고정] Continue(항상 켜짐 — 고르지 않고 눌러도 된다).
+- 1.3b와 같은 틀(날씨 무드 하늘 · TopBar + Skip · Display/L "Anything we should / know about your diet?" + Body/M) → 24 → 식단 칩 그룹 · 알레르기 칩 그룹(Overline 라벨 + Chip, gap 8) · Caption 안내(설정 9.x Diet & allergies와 같은 DietForm) → [고정] Continue(항상 켜짐 — 고르지 않고 눌러도 된다).
   - 저장: 고른 식단 · 알레르기는 **이 기기에만** 저장한다(서버로 보내지 않음, 동의 박스 없음). 아무것도 안 골랐으면 저장 없이 넘어간다. Skip = 저장 없음.
 - Continue / Skip 때 1.2에서 정한 위치 결과를 저장(권한 있음 → 도시, 없음 → 위치 꺼짐, **여기서는 권한을 묻지 않는다**) → 1.5.
 

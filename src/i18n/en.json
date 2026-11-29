@@ -38,7 +38,7 @@
   },
   "diet": {
     "title": "Diet & allergies",
-    "setupTitle": "Anything you\nstay away from?",
+    "setupTitle": "Anything we should\nknow about your diet?",
     "setupBody": "We’ll leave these dishes out of your picks and search. You can change this anytime in Settings.",
     "dietLabel": "Diet",
     "none": "No restriction",

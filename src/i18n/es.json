@@ -38,7 +38,7 @@
   },
   "diet": {
     "title": "Dieta y alergias",
-    "setupTitle": "¿Hay algo\nque no comes?",
+    "setupTitle": "¿Algo que debamos\nsaber de tu dieta?",
     "setupBody": "Dejaremos esos platos fuera de tus recomendaciones y búsquedas. Puedes cambiarlo cuando quieras en Ajustes.",
     "dietLabel": "Dieta",
     "none": "Sin restricciones",
