@@ -4,7 +4,8 @@ import { Check, Clock, Pause, Play, Plus, RotateCcw, Timer } from '../icons/ongd
 import { useEffect, useMemo, useRef, useState, type ComponentRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
-import { Alert, Pressable, ScrollView, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { Alert, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { Chip } from '../Chip';
 import { GlassSurface } from '../GlassSurface';
 import { Icon } from '../Icon';
@@ -14,7 +15,7 @@ import { goTab, TabBar, useTabBarScroll, type TabKey } from '../TabBar';
 import { Text } from '../Text';
 import { MarqueeText } from '../MarqueeText';
 import { TimerRing } from './TimerRing';
-import { useWashScroll } from '../../lib/useWashScroll';
+import { useWashScroll, useWashScrollHandler } from '../../lib/useWashScroll';
 import {
   addMinute, addTime, fmt, foodOf, isFinished, pauseTimer, removeAllTimers, removeTimer, resetTimer, resumeTimer, ringFinished, secondsLeft, setTimeLeft, startTimer, useFocusRequest, useNow, useTimers, type KitchenTimer,
 } from '../../lib/timers';
@@ -98,16 +99,14 @@ export function KitchenTimerScreen({ onBack }: { onBack?: () => void } = {}) {
   // Finished timers first, then the rest in their usual order.
   const others = timers.filter((x) => x.id !== featured?.id).sort((a, b) => Number(secondsLeft(b, now) === 0) - Number(secondsLeft(a, now) === 0));
 
-  const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
+  const scroll = useRef<ComponentRef<typeof Animated.ScrollView>>(null);
   const onTab = (k: TabKey) => (k === 'timer' ? scroll.current?.scrollTo({ y: 0, animated: true }) : goTab(k));
   // Same scrolling as Home: header + wash travel up with the content, the wash fades out, the tab bar hides.
   const wash = useWashScroll();
-  const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
-    const y = e.nativeEvent.contentOffset.y;
-    wash.onY(y);
-    const { contentSize, layoutMeasurement } = e.nativeEvent;
-    bar.onY(y, contentSize.height - layoutMeasurement.height);
-  };
+  // Wash offset on the UI thread; the tab bar still follows on the JS side.
+  const onScroll = useWashScrollHandler(wash, bar.onY);
+  // The header doesn't change with the 1 s tick — the same element lets React skip it (and its blur) each second.
+  const header = useMemo(() => <ScreenHeader right={onBack ? 'none' : 'notifications'} onBack={onBack} backBar={!!onBack} />, [onBack]);
 
   // Hold the big ring, then drag around it: the arc's end follows the finger (counter-clockwise = more time, since the
   // ring is mirrored), in 5-second steps, past a full lap if needed. A running timer pauses while held and resumes on release.
@@ -192,8 +191,8 @@ export function KitchenTimerScreen({ onBack }: { onBack?: () => void } = {}) {
     <View style={styles.root}>
       {/* Pushed over a post: the global backdrop is hidden behind this opaque screen, so draw the wash here. */}
       <ScreenWash wash={wash} local={!!onBack} />
-      <ScrollView ref={scroll} onScroll={onScroll} scrollEventThrottle={16} scrollEnabled={!dragging} contentContainerStyle={{ paddingBottom: 96 + space[24] }} showsVerticalScrollIndicator={false}>
-        <ScreenHeader right={onBack ? 'none' : 'notifications'} onBack={onBack} backBar={!!onBack} />
+      <Animated.ScrollView ref={scroll} onScroll={onScroll} scrollEventThrottle={16} scrollEnabled={!dragging} contentContainerStyle={{ paddingBottom: 96 + space[24] }} showsVerticalScrollIndicator={false}>
+        {header}
         {/* Reset all 1094:23665 — under the weather title, left aligned: glass pill (padding 2 9), Title/S fg/secondary. */}
         {timers.length > 0 ? (
           <View style={styles.resetAllRow}>
@@ -337,7 +336,7 @@ export function KitchenTimerScreen({ onBack }: { onBack?: () => void } = {}) {
           {timers.length > 0 ? <Text variant="Caption" color="fg/muted">{t('timer.holdToRemove')}</Text> : null}
         </View>
         </View>
-      </ScrollView>
+      </Animated.ScrollView>
 
       <TabBar active="timer" progress={bar.progress} onTab={onTab} onCreate={() => router.push('/share/pick')} />
 
