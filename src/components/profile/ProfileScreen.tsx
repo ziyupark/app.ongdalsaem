@@ -1,9 +1,10 @@
 import { Image } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Alert, FlatList, Pressable, StyleSheet, TextInput, useWindowDimensions, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { ActivityIndicator, Alert, Pressable, StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { AcornIcon } from '../AcornIcon';
 import { BottomSheet } from '../BottomSheet';
 import { Button } from '../Button';
@@ -22,7 +23,7 @@ import { WeatherIcon3D } from '../WeatherIcon3D';
 import { UnderlineTabs } from '../UnderlineTabs';
 import { cached } from '../../lib/cache';
 import { useHere } from '../../lib/useHere';
-import { useWashScroll } from '../../lib/useWashScroll';
+import { useWashScroll, useWashScrollHandler } from '../../lib/useWashScroll';
 import { WASH_FADE_BY } from '../../lib/weatherBackdrop';
 import { displayTemp, usePrefs } from '../../lib/prefs';
 import { fetchAcornTotal, fetchMyMarks, fetchProfileDishes, setAcorn, type DishSummary, type ProfileTab } from '../../services/foods';
@@ -72,7 +73,7 @@ export function ProfileScreen({ userId, showButton = true }: { userId?: string; 
   const [tab, setTab] = useState<ProfileTab>('dishes');
   // `?tab=diary&focus=shopping` (7.1 "Added to shopping memo" toast) → open Diary and scroll down to the shopping memo.
   const params = useLocalSearchParams<{ tab?: string; focus?: string; at?: string }>();
-  const listRef = useRef<FlatList<DishSummary>>(null);
+  const listRef = useRef<React.ComponentRef<typeof Animated.FlatList<DishSummary>>>(null);
   const focus = isMe && params.tab === 'diary' && params.focus === 'shopping' ? params.at ?? '1' : null;
   useEffect(() => {
     if (!isMe || params.tab !== 'diary') return;
@@ -126,14 +127,12 @@ export function ProfileScreen({ userId, showButton = true }: { userId?: string; 
 
   // Mood wash scrolls away with the content and fades out (gone after ~300 pt).
   const wash = useWashScroll();
-  const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
-    const y = e.nativeEvent.contentOffset.y;
-    wash.onY(y);
+  // Wash offset on the UI thread; the tab ink step and the tab bar on the JS side.
+  const onScroll = useWashScrollHandler(wash, (y, maxY) => {
     const step = Math.round(WASH_STEPS * (1 - Math.min(1, Math.max(0, y / WASH_FADE_BY))));
     if (step !== washStep) setWashStep(step);
-    const { contentSize, layoutMeasurement } = e.nativeEvent;
-    bar.onY(y, contentSize.height - layoutMeasurement.height);
-  };
+    bar.onY(y, maxY);
+  });
 
   // Own profile: re-tap Profile scrolls up. Another cook's (pushed, Community active): scrolled down → up first, then back to Community.
   const onTab = (k: TabKey) => (k === (isMe ? 'profile' : 'community') && (isMe || bar.scrolled()) ? listRef.current?.scrollToOffset({ offset: 0, animated: true }) : goTab(k));
@@ -230,6 +229,11 @@ export function ProfileScreen({ userId, showButton = true }: { userId?: string; 
     apply(1);
     setAcorn(id, on).catch(() => apply(-1));
   };
+  // Stable handlers for the tiles, so an ink step / header change while scrolling doesn't re-render every tile.
+  const toggleRef = useRef(toggleAcorn);
+  toggleRef.current = toggleAcorn;
+  const onTileAcorn = useCallback((id: string) => toggleRef.current(id), []);
+  const extraData = useMemo(() => [given, acornDelta], [given, acornDelta]);
   const dishesCount = lists.dishes?.length;
 
   // Same Now row as the Home Weather Card: "H 14° · L 9°" on one line, "until 9 PM" on the next.
@@ -238,9 +242,13 @@ export function ProfileScreen({ userId, showButton = true }: { userId?: string; 
 
   const actions = !isMe && !!me && showButton;
   // 6.1 Profile Header 126:4345 — ScreenHeader (gap 22) → [card → 22 → Block · Tabs (py 9, hairline)] → 8 → grid.
+  const screenHeader = useMemo(
+    () => <ScreenHeader withWeather profile right={isMe ? 'settings' : userId && !missing ? 'more' : 'none'} onMore={() => setReportOpen(true)} onBack={isMe ? undefined : () => (router.canGoBack() ? router.back() : router.replace('/community'))} />,
+    [isMe, userId, missing],
+  );
   const header = (
     <>
-    <ScreenHeader withWeather profile right={isMe ? 'settings' : userId && !missing ? 'more' : 'none'} onMore={() => setReportOpen(true)} onBack={isMe ? undefined : () => (router.canGoBack() ? router.back() : router.replace('/community'))} />
+    {screenHeader}
     <View style={styles.header}>
       {/* Frame 10 — card → 22 → tabs. */}
       <View style={styles.cardGroup}>
@@ -338,14 +346,18 @@ export function ProfileScreen({ userId, showButton = true }: { userId?: string; 
     </>
   );
 
+  const renderTile = useCallback(({ item }: { item: DishSummary }) => (
+    <ProfileTile dish={item} width={tileW} given={given.has(item.id)} acorns={item.acorns + (acornDelta[item.id] ?? 0)} onAcorn={onTileAcorn} />
+  ), [tileW, given, acornDelta, onTileAcorn]);
+
   return (
     // Own profile (tab): transparent over the global WeatherBackdrop. Another cook's (pushed): opaque, its own still wash.
     <View style={[styles.root, userId ? { backgroundColor: color('bg/default') } : null]}>
       <ScreenWash wash={wash} local={!!userId} />
-      <FlatList
+      <Animated.FlatList
         ref={listRef}
         data={tab === 'dishes' ? data ?? [] : []}
-        extraData={[given, acornDelta]} // re-render tiles when an acorn is given / taken back
+        extraData={extraData} // re-render tiles when an acorn is given / taken back
         keyExtractor={(d) => d.id}
         numColumns={2}
         ListHeaderComponent={header}
@@ -363,16 +375,7 @@ export function ProfileScreen({ userId, showButton = true }: { userId?: string; 
             </View>
           )
         }
-        renderItem={({ item }) => (
-          <DishTile
-            dish={item}
-            width={tileW}
-            onPress={() => router.push(`/dish/${item.id}`)}
-            given={given.has(item.id)}
-            acorns={item.acorns + (acornDelta[item.id] ?? 0)}
-            onAcorn={() => toggleAcorn(item.id)}
-          />
-        )}
+        renderItem={renderTile}
       />
       {userId ? (
         <ReportSheet
@@ -405,6 +408,20 @@ export function ProfileScreen({ userId, showButton = true }: { userId?: string; 
     </View>
   );
 }
+
+/** A dish tile whose handlers come from its id — memo'd, so it only re-renders when its own dish / acorn changes. */
+const ProfileTile = memo(function ProfileTile({ dish, width, given, acorns, onAcorn }: { dish: DishSummary; width: number; given: boolean; acorns: number; onAcorn: (id: string) => void }) {
+  return (
+    <DishTile
+      dish={dish}
+      width={width}
+      onPress={() => router.push(`/dish/${dish.id}`)}
+      given={given}
+      acorns={acorns}
+      onAcorn={() => onAcorn(dish.id)}
+    />
+  );
+});
 
 const BTN_RADIUS = 9.6;
 
