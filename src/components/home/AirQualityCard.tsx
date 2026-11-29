@@ -2,7 +2,7 @@ import { Image } from 'expo-image';
 import { StyleSheet, View } from 'react-native';
 import { airGrade, barPosition, compareGrades, format, type AirCopy, type AirGrade, type AirLine } from '../../lib/airQuality';
 import type { AirState } from '../../lib/useAir';
-import { elevation, radius, space, useTheme, withAlpha } from '../../theme';
+import { elevation, radius, space, useTheme } from '../../theme';
 import { Button } from '../Button';
 import { GlassSurface } from '../GlassSurface';
 import { Icon } from '../Icon';
@@ -51,7 +51,7 @@ export function AirQualityCard({ copy, lang, air, line, onAllowLocation, allowin
       {time && grade ? <Text variant="Caption" color="fg/muted" lang={lang}>{format(copy.labels.basedAt, { time })}</Text> : null}
     </View>
   );
-  const divider = <View style={[styles.divider, { backgroundColor: withAlpha(color('static/white'), 0.88) }]} />;
+  const divider = <View style={[styles.divider, { backgroundColor: color('fg/muted') }]} />;
 
   const body = (() => {
     if (air.status === 'loading') {
