@@ -4,6 +4,7 @@
 
 ## v1.8.8 — 2026-11-29
 
+- **weather header 둘째 단어(morning · afternoon · evening) 대비**: 유리 틴트의 최소 대비 1.4(틴트 100 % 기준) → **2.4(실제로 그린 75 % 기준)**. 밝은 wash에서 거의 안 보이던 글자(cloudy_sunset 1.08 · rain_sunset 1.21 등)가 자동으로 진한 잉크로 올라간다(예: sunny/cloudy/snow day → fg/muted, rain day · sunny sunset → fg/secondary, cloudy · rain sunset → fg/default). 밤 wash는 대부분 그대로
 - **끼니 슬롯 강조(slot glass) 변경**([136:4513](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=136-4513)): 면 bg/muted 45 % → **bg/subtle 100 %**(라이트 흰색), 효과 스타일 Surface/Liquid glass slot 깊이 10 → **21**, 서리 4 → **13**, 퍼짐 0.07. 코드 `GlassSurface` tint bg/subtle · 불투명
 - **대기질 문구 상자 = 글래스**([1281:20225](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=1281-20225)): 면 bg/default → **static/white 10 % + Glass 효과**(빛 0.8 · 굴절 0.8 · 깊이 20 · 분산 0.5 · 서리 4). 코드 `GlassSurface`(iOS 26+ 시스템 글래스, 그 밖 블러 + 흰색 10 %)
 - **3.7 Ask the neighborhood Post question 위치**: 아래 고정(키보드와 함께 올라와 질문 칸을 가림) → 질문 칸 바로 아래 본문 흐름 안(안내 박스 위)

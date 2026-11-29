@@ -51,17 +51,24 @@ const bwOnRgb = (bg: RGB): ColorToken => (contrast([0, 0, 0], bg) >= contrast([2
 
 const DARK: ColorToken[] = ['fg/default', 'fg/secondary', 'fg/muted', 'fg/disabled'];
 const LIGHT: ColorToken[] = ['fg/on-photo', 'fg/on-photo-secondary', 'fg/on-photo-tertiary', 'fg/on-photo-tertiary'];
-/** Minimum contrast per role: body text 4.5 · muted labels 2.6 · decorative display 1.4 (both = the Figma 2.1 / 3.1 rain screens, so those stay as drawn). */
-const MIN = [4.5, 4.5, 2.6, 1.4];
+/**
+ * Minimum contrast per role: body text 4.5 · muted labels 2.6 · the frosted second word of the weather title 2.4
+ * (measured as drawn — at FROST_OPACITY over the wash, see ScreenHeader WeatherTitle).
+ */
+const MIN = [4.5, 4.5, 2.6, 2.4];
+/** Strength of the frost tint over the blurred wash in the weather title's second word ("evening"). */
+export const FROST_OPACITY = 0.75;
 
 /** Pure version (for lists — no hook). `color` = the theme's token resolver. */
 function washInkFor(spec: MoodSpec, at: number, opacity: number, color: (t: ColorToken) => string, scheme: 'light' | 'dark'): WashInk {
   // The wash fades to this theme's bg/default (light = MOOD_BASE cream) at the opacity it is drawn with (washOpacity).
   const bg = washColorAt(spec, at, washOpacity(opacity, scheme), color('bg/default'));
-  const on = (tok: ColorToken) => { const p = parse(color(tok)); return contrast(mix(bg, p.rgb, p.a), bg); };
+  const on = (tok: ColorToken, strength = 1) => { const p = parse(color(tok)); return contrast(mix(bg, p.rgb, p.a * strength), bg); };
   const ladder = on('fg/default') >= on('fg/on-photo') ? DARK : LIGHT;
+  // The frost role (3) is checked as it is drawn: tint at FROST_OPACITY, the blurred wash showing through.
   const role = (i: number) => {
-    for (let k = i; k >= 0; k--) if (on(ladder[k]) >= MIN[i]) return ladder[k];
+    const strength = i === 3 ? FROST_OPACITY : 1;
+    for (let k = i; k >= 0; k--) if (on(ladder[k], strength) >= MIN[i]) return ladder[k];
     return ladder[0];
   };
   const light = ladder === LIGHT;

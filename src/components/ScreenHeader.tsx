@@ -17,7 +17,7 @@ import { hasUnread } from '../services/activity';
 import { WASH_BASE_HEIGHT, WASH_LONG_HEIGHT, washScrollY } from '../lib/weatherBackdrop';
 import type { WashScroll } from '../lib/useWashScroll';
 import { BACKDROPS, backdropKey, FX_TIMING, space, useTheme, type ColorToken, type TimeOfDay, type WeatherMood } from '../theme';
-import { useWashInk, washOpacity } from '../theme/washInk';
+import { FROST_OPACITY, useWashInk, washOpacity } from '../theme/washInk';
 import { Icon } from './Icon';
 import { IconButton } from './IconButton';
 import { Logo } from './Logo';
@@ -154,7 +154,7 @@ function WeatherTitle({ a, b, label, light, frost }: {
   a: string; b: string; label: string;
   /** Dark (night) wash: white ink, darker frost. */
   light?: boolean;
-  /** Frost tint of the second word — the wash ink's `disabled` (steps up to a stronger grey where fg/disabled would vanish, e.g. rainy sunset). */
+  /** Frost tint of the second word — the wash ink's `disabled`: steps up to a stronger grey until it reaches contrast 2.4 as drawn (washInk). */
   frost?: ColorToken;
 }) {
   const { color } = useTheme();
@@ -285,5 +285,5 @@ const styles = StyleSheet.create({
   glassArea: { position: 'absolute', top: -space[8], bottom: -space[8], left: -space[8], right: -space[8] },
   glassPad: { flex: 1, padding: space[8] },
   // fg/disabled over the blurred wash — mostly the colour, a little of the background showing through.
-  frost: { opacity: 0.75 },
+  frost: { opacity: FROST_OPACITY },
 });
