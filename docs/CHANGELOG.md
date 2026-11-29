@@ -4,6 +4,7 @@
 
 ## v1.8.8 — 2026-11-29
 
+- **6.1 · 6.2 프로필 아바타 테두리 = 흰색 glass**(4.4 Table 접시와 같음): 1.2 bg/subtle → 흰색 glass 6(static/white 60 %) + 1 glass/stroke-strong 가장자리. 전체 88 그대로, 사진 76
 - **6.1 · 6.2 프로필 날씨 제목 위치 = 다른 탭과 같게**: 검색 버튼을 없앤 뒤 제목 줄 폭이 넓어져 제목 크기 · 위치가 달라 보였다 → 프로필에도 검색 버튼 자리(빈 40)를 남겨 Home · Community · Timer와 같은 폭 · 같은 자리
 - **4.4 Table 접시(Plate) 테두리 = 흰색 glass**: bg/default 6 → 흰색 glass(static/white 60 %) 6 + 1 glass/stroke-strong 가장자리(Elevation/1 그대로)
 - **4.4 제목 "Neighbors’ Table" → "Neighbor’s Table"**(en만, 다른 언어는 그대로)

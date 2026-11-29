@@ -261,11 +261,17 @@ export function ProfileScreen({ userId, showButton = true }: { userId?: string; 
         <View style={actions ? styles.idGroup : styles.idGroupPlain}>
         <View style={[styles.idRow, actions && styles.idRowActions]}>
           <Pressable accessibilityRole="button" accessibilityLabel={t('profile.changePhoto')} onPress={pickAvatar} disabled={!me || !isMe}>
-            <View style={[styles.avatar, { backgroundColor: color('bg/accent-subtle'), borderColor: color('bg/subtle') }]}>
-              {me?.avatarUrl ? <Image source={{ uri: me.avatarUrl }} style={StyleSheet.absoluteFill} contentFit="cover" transition={150} /> : (
-                <Text variant="Display/M" color="fg/accent">{(me?.username ?? me?.displayName ?? '').slice(0, 1).toUpperCase()}</Text>
-              )}
-              {avatarBusy ? <View style={[StyleSheet.absoluteFill, styles.center, { backgroundColor: color('overlay/scrim') }]}><ActivityIndicator color={color('static/white')} /></View> : null}
+            <View style={styles.avatar}>
+              {/* White-glass rim — the same as the 4.4 Table plates (static/white 60 % glass + 1 glass/stroke-strong edge). */}
+              <View pointerEvents="none" style={[styles.avatarRim, { borderColor: color('glass/stroke-strong') }]}>
+                <GlassSurface tint="static/white" glassAlpha={0.6} fallbackAlpha={0.6} blur={20} radius={AVATAR / 2} />
+              </View>
+              <View style={[styles.avatarPhoto, { backgroundColor: color('bg/accent-subtle') }]}>
+                {me?.avatarUrl ? <Image source={{ uri: me.avatarUrl }} style={StyleSheet.absoluteFill} contentFit="cover" transition={150} /> : (
+                  <Text variant="Display/M" color="fg/accent">{(me?.username ?? me?.displayName ?? '').slice(0, 1).toUpperCase()}</Text>
+                )}
+                {avatarBusy ? <View style={[StyleSheet.absoluteFill, styles.center, { backgroundColor: color('overlay/scrim') }]}><ActivityIndicator color={color('static/white')} /></View> : null}
+              </View>
             </View>
           </Pressable>
           <View style={styles.name}>
@@ -402,6 +408,9 @@ function BlackGlass({ radius: r }: { radius: number }) {
   return <GlassSurface tint="static/ink" glassAlpha={0.85} fallbackAlpha={0.85} blur={20} radius={r} />;
 }
 
+const AVATAR = 88;
+const AVATAR_RIM = 6;
+
 const styles = StyleSheet.create({
   root: { flex: 1 },
   // Profile Header/Tab3 1233:12920 — Block · Tabs pb 9, then pb 10 → the grid.
@@ -434,7 +443,10 @@ const styles = StyleSheet.create({
   // Row 614:13914 — avatar 88 (1.2 white border) · 16 · name (105 tall).
   idRow: { flexDirection: 'row', alignItems: 'center', gap: space[16] },
   idRowActions: { height: 87 },
-  avatar: { width: 88, height: 88, borderRadius: radius.full, borderWidth: 1.2, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
+  // Avatar 88 = white-glass rim 6 (as the Table plates) around the 76 photo.
+  avatar: { width: AVATAR, height: AVATAR, borderRadius: radius.full, padding: AVATAR_RIM },
+  avatarRim: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, borderRadius: radius.full, borderWidth: 1, overflow: 'hidden' },
+  avatarPhoto: { flex: 1, borderRadius: radius.full, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
   // name 614:13916 — fixed 105 tall, centred, gap 11, 80 % opacity.
   name: { flex: 1, minWidth: 97, height: 105, gap: 11, justifyContent: 'center', opacity: 0.8 },
   acorns: { flexDirection: 'row', alignItems: 'center', gap: space[2], paddingHorizontal: space[8], paddingVertical: space[6], borderRadius: radius.full, alignSelf: 'flex-start', overflow: 'hidden' },
