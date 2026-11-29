@@ -5,7 +5,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
-import Animated, { cancelAnimation, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
+import Animated, { cancelAnimation, useAnimatedKeyboard, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '../../src/components/Button';
 import { Icon } from '../../src/components/Icon';
@@ -57,6 +57,19 @@ export default function NameStep() {
   const [fieldW, setFieldW] = useState(0);
   /** The name is confirmed with the keyboard's › key (or by closing the keyboard) — Continue turns on then. */
   const [confirmed, setConfirmed] = useState(false);
+  // Keyboard: Continue stays at the bottom (covered); the photo + name move up only as far as needed to keep
+  // the name field 16 above the keyboard, following the keyboard's own animation.
+  const { height: screenH } = useWindowDimensions();
+  const keyboard = useAnimatedKeyboard();
+  const [contentY, setContentY] = useState(0);
+  const [blockY, setBlockY] = useState(0);
+  const [groupEnd, setGroupEnd] = useState(0);
+  /** Bottom of the "Hello," + name field group, in screen points (layout values, so the lift itself doesn't count). */
+  const fieldBottom = groupEnd ? contentY + blockY + groupEnd : 0;
+  const lift = useAnimatedStyle(() => {
+    const overlap = fieldBottom + space[16] - (screenH - keyboard.height.value);
+    return { transform: [{ translateY: fieldBottom ? -Math.max(0, overlap) : 0 }] };
+  });
 
   useEffect(() => { fetchAccount().then(setAccount).catch(() => undefined); }, []);
 
@@ -95,12 +108,13 @@ export default function NameStep() {
     <View style={[styles.root, { backgroundColor: color('bg/default') }]}>
       <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
       <SetupBackdrop landscape />
-      {/* No keyboard avoiding: the keyboard slides up over the fixed Continue, which stays where it is. */}
+      {/* The keyboard slides up over the fixed Continue, which stays where it is; only the content above may lift. */}
       <View style={styles.root}>
         <View style={[styles.bar, { paddingTop: insets.top }]}>
           <TopBar onBack={() => router.back()} backLabel={t('common.back')} center={<Logo lockup="Compact" />} />
           <Button label={t('taste.skip')} variant="Ghost" size="S" onPress={() => next(true)} disabled={saving} style={styles.skip} />
         </View>
+        <Animated.View style={[styles.root, lift]} onLayout={(e) => setContentY(e.nativeEvent.layout.y)}>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
           {/* avatar 1350:21124 — empty: bg/emphasis + white plus; picked: the photo. */}
           <Pressable accessibilityRole="button" accessibilityLabel={t('settings.changePhoto')} onPress={pick} style={styles.avatarBox}>
@@ -113,8 +127,8 @@ export default function NameStep() {
           </Pressable>
 
           {/* Frame 1350:21496: group → 16 → note. */}
-          <View style={styles.nameBlock}>
-          <View style={styles.group}>
+          <View style={styles.nameBlock} onLayout={(e) => setBlockY(e.nativeEvent.layout.y)}>
+          <View style={styles.group} onLayout={(e) => setGroupEnd(e.nativeEvent.layout.y + e.nativeEvent.layout.height)}>
             <Text variant="Display/L" accessibilityRole="header">{t('name.hello')}</Text>
             {/* Name field 1350:21122 — hugs the name (or the placeholder). */}
             <View
@@ -161,6 +175,7 @@ export default function NameStep() {
           </Text>
           </View>
         </ScrollView>
+        </Animated.View>
         {/* Block · Button (fixed) 1362:21577 — stays put; the keyboard covers it while typing. */}
         <View style={[styles.fixed, { paddingBottom: Math.max(insets.bottom, space[24]) + space[10] }]}>
           {/* Off until a name is typed and confirmed with the keyboard's › (Skip keeps the automatic @username). */}
