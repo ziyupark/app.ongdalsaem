@@ -165,8 +165,8 @@ export function TabBar({ active, progress, onTab, onCreate }: Props) {
         </View>
       </View>
       <View style={[styles.fab, elevation['Elevation/3 Float'], { borderColor: color('border/default'), left: width - SIDE - EXP.fab }]}>
-        {/* Kick-tinted glass (bg/kick 85 %), white + on top. */}
-        <GlassSurface tint="bg/kick" glassAlpha={0.85} fallbackAlpha={0.85} blur={20} />
+        {/* Black glass (static/ink 85 %, like the Follow button), white + on top. */}
+        <GlassSurface tint="static/ink" glassAlpha={0.85} fallbackAlpha={0.85} blur={20} />
         <Pressable accessibilityRole="button" accessibilityLabel={t('home.tabs.share')} onPress={onCreate} style={styles.center}>
           <Plus size={24} strokeWidth={2} absoluteStrokeWidth color={color('static/white')} />
         </Pressable>
