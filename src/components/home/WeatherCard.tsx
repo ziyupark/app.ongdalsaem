@@ -7,7 +7,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { cancelAnimation, Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 import Svg, { Circle, Defs, LinearGradient, Stop } from 'react-native-svg';
 import { scheduleOnRN } from 'react-native-worklets';
-import { elevation, gradients, radius, space, useTheme, withAlpha, WEATHER_ICON, type Weather3DKey, type WeatherMood } from '../../theme';
+import { elevation, gradients, iconRing, radius, space, useTheme, withAlpha, WEATHER_ICON, type Weather3DKey, type WeatherMood } from '../../theme';
 import type { Meal } from '../../lib/meals';
 import { Icon } from '../Icon';
 import { RefreshButton } from '../RefreshButton';
@@ -194,7 +194,8 @@ const styles = StyleSheet.create({
   tempBox: { paddingLeft: space[2], paddingRight: space[6], paddingBottom: space[2], alignItems: 'center', justifyContent: 'center' },
   nowText: { flex: 1, gap: space[6] },
   details: { gap: space[2] },
-  divider: { height: 1, alignSelf: 'stretch' },
+  // 0.22 — the same hairline as the round icon buttons' ring (Refresh).
+  divider: { height: iconRing, alignSelf: 'stretch' },
   // Picks head 329:362 — 32 high.
   head: { height: 32, flexDirection: 'row', alignItems: 'center', gap: space[8] },
   flex: { flex: 1 },

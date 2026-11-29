@@ -30,7 +30,7 @@ import { myUserId, supabase } from '../../lib/supabase';
 import { follow } from '../../services/activity';
 import { startThread } from '../../services/messages';
 import { isObjectionable, reportUser } from '../../services/moderation';
-import { conditionKey, elevation, radius, space, text, useTheme, withAlpha, type Weather3DKey, type WeatherMood, FONT_SCALE_MAX } from '../../theme';
+import { conditionKey, elevation, iconRing, radius, space, text, useTheme, withAlpha, type Weather3DKey, type WeatherMood, FONT_SCALE_MAX } from '../../theme';
 
 /** Grid 670:20275 — x20 · 2 columns · gap 16 · rows 20 apart. */
 const GAP = 16;
@@ -428,7 +428,8 @@ const styles = StyleSheet.create({
   tempBox: { paddingLeft: space[2], paddingRight: space[6], paddingBottom: space[2], alignItems: 'center', justifyContent: 'center' },
   nowText: { flex: 1, gap: space[6] },
   details: { gap: space[2] },
-  divider: { height: 1 },
+  // 0.22 — the same hairline as the round icon buttons' ring (Refresh).
+  divider: { height: iconRing },
   tabular: { fontVariant: ['tabular-nums'] },
   // Row 614:13914 — avatar 88 (1.2 white border) · 16 · name (105 tall).
   idRow: { flexDirection: 'row', alignItems: 'center', gap: space[16] },

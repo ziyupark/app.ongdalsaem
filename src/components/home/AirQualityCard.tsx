@@ -2,7 +2,7 @@ import { Image } from 'expo-image';
 import { StyleSheet, View } from 'react-native';
 import { airGrade, barPosition, compareGrades, format, type AirCopy, type AirGrade, type AirLine } from '../../lib/airQuality';
 import type { AirState } from '../../lib/useAir';
-import { elevation, radius, space, useTheme, withAlpha } from '../../theme';
+import { elevation, iconRing, radius, space, useTheme, withAlpha } from '../../theme';
 import { Button } from '../Button';
 import { GlassSurface } from '../GlassSurface';
 import { Icon } from '../Icon';
@@ -129,7 +129,8 @@ const styles = StyleSheet.create({
   // Title (wind · "Air quality", gap 3) left, "As of 6:00 PM" right — wraps under it when it doesn't fit.
   head: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: space[12], rowGap: space[2] },
   title: { flexDirection: 'row', alignItems: 'center', gap: 3 },
-  divider: { height: 1, alignSelf: 'stretch' },
+  // 0.22 — the same hairline as the round icon buttons' ring (Refresh).
+  divider: { height: iconRing, alignSelf: 'stretch' },
   block: { gap: space[8], alignItems: 'flex-start' },
   // values → 4 → writing box (Figma Frame 1618874811).
   main: { gap: space[4] },
