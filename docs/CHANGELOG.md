@@ -4,6 +4,7 @@
 
 ## v1.8.8 — 2026-11-29
 
+- **Weather Card Refresh 원 테두리** border/default → **fg/muted**("Today's weather picks" 글자와 같은 색). 6.3 새로고침은 그대로. 코드 `RefreshButton` `ring`
 - **5.1 타이머 첫 화면 큰 링 트랙 = 흰색 glass 도넛**: bg/emphasis → 블러 30 + 흰색 45 % + 바깥 · 안쪽 1 테두리(glass/stroke-strong · glass/stroke). 타이머가 있을 때는 그대로 bg/emphasis. 코드 `TimerRing` `glass`
 - **5.1 Running 카드 · 빈 자리 카드 = 흰색 glass**: bg/default + border/default → 흰색 glass(static/white 60 %) + 테두리 glass/stroke-strong(끝난 카드 테두리는 fg/default 그대로)
 - **원 · 알약 모양 glass가 네모로 보이던 것 수정**(iOS 26+ 시스템 글래스): 부모의 radius · 자르기가 시스템 글래스 모양에 적용되지 않아 빛 · 가장자리가 네모로 그려졌다 → `GlassSurface` `radius`로 모양을 직접 지정. CreateFAB · TabBar 캡슐 · 헤더 벨 · 설정 · 검색 · 프로필 도토리 칩 · Follow · Message · Weather Card(홈 · 프로필) · 끼니 슬롯 강조 · 대기질 카드 · 문구 상자. FAB 위쪽 빛 28 % → **18 %**(시스템 글래스 빛과 겹쳐 과하지 않게)

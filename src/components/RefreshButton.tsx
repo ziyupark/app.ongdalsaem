@@ -6,10 +6,10 @@ import { Icon } from './Icon';
 import { RotateCcw } from './icons/ongdal';
 
 /**
- * Refresh — 32 circle, 1px border/default ring, `rotate-ccw` 16 only. Each tap spins the icon once (400 ms)
+ * Refresh — 32 circle, 1px ring (border/default; `ring` overrides), `rotate-ccw` 16 only. Each tap spins the icon once (400 ms)
  * and taps within 1 s are ignored (docs/05-behavior.md §6.1). Weather Card Picks head · 6.3 "What you can cook now".
  */
-export function RefreshButton({ label, onPress, fill }: { label: string; onPress: () => void; fill?: ColorToken }) {
+export function RefreshButton({ label, onPress, fill, ring = 'border/default' }: { label: string; onPress: () => void; fill?: ColorToken; ring?: ColorToken }) {
   const { color } = useTheme();
   const spin = useSharedValue(0);
   const last = useRef(0);
@@ -24,7 +24,7 @@ export function RefreshButton({ label, onPress, fill }: { label: string; onPress
   };
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={label} hitSlop={space[6]} onPress={press}
-      style={[styles.btn, { borderColor: color('border/default') }, fill ? { backgroundColor: color(fill) } : null]}>
+      style={[styles.btn, { borderColor: color(ring) }, fill ? { backgroundColor: color(fill) } : null]}>
       <Animated.View style={spinStyle}>
         <Icon icon={RotateCcw} size={16} />
       </Animated.View>

@@ -93,7 +93,7 @@ export function WeatherCard({ tempC, mood, icon, condition, detail, until, slots
       <View style={styles.picks}>
         <View style={styles.head}>
           <Text variant="Overline" color="fg/muted" style={styles.flex}>{picksHead}</Text>
-          <RefreshButton label={t('home.newPicks')} onPress={onRefresh} />
+          <RefreshButton label={t('home.newPicks')} onPress={onRefresh} ring="fg/muted" />
         </View>
         <View style={styles.timeline} onLayout={(e) => setRowW(e.nativeEvent.layout.width)}>
           {/* Sliding slot highlight — a glass chip (Figma slot fill bg/subtle 100 % + Surface/Liquid glass slot). */}
