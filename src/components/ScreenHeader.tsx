@@ -275,7 +275,7 @@ export function ScreenHeader({ right, onBack, onMore, onLogoLongPress, withWeath
           </Pressable>
         )}
         {right === 'settings' ? (
-          <IconButton icon={Settings} accessibilityLabel={t('profile.settings')} onPress={() => router.push('/settings')} />
+          <IconButton glass icon={Settings} accessibilityLabel={t('profile.settings')} onPress={() => router.push('/settings')} />
         ) : right === 'more' && onMore ? (
           <IconButton bare icon={MoreHorizontal} accessibilityLabel={t('home.more')} onPress={onMore} />
         ) : right === 'notifications' ? (

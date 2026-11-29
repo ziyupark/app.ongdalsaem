@@ -4,6 +4,7 @@
 
 ## v1.8.8 — 2026-11-29
 
+- **6.1 Profile 설정 버튼 = 흰색 glass 원**: IconButton Soft → 알림 벨과 같은 40 원 흰색 glass(static/white 60 %) + `settings` 20 static/ink
 - **헤더 알림 벨 = 흰색 glass 원**: IconButton Soft(bg/subtle + Elevation/1) → 검색 버튼과 같은 40 원 흰색 glass(static/white 60 %) + `bell` 20 static/ink, 안 읽은 점 그대로(Home · Community · Timer). 코드 `IconButton` `glass`
 - **5.1 Timer 탭 헤더 오른쪽에 알림 벨**: 빈 40 자리 → `bell`(Home · Community와 같음, 안 읽은 점 · 누르면 2.8). 게시물에서 연 타이머(뒤로 버튼 있는 화면)는 그대로 빈 자리
 - **검색 버튼 = 모든 탭 같은 자리 · 흰색 glass 원**: 홈에만 있던 맨 `search` 24 → ScreenHeader 공통(Home · Community · Timer · Profile · 다른 요리사 프로필) 40 원 흰색 glass(static/white 60 %) + `search` 20 static/ink, 제목 글자 가운데에 맞춰 6 내림. 2.9 키보드는 화면 이동 애니메이션이 끝난 뒤 열림(전: 이동과 동시 → 끊김)
