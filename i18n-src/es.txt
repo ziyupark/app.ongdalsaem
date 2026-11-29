@@ -1222,3 +1222,14 @@ apple=Mapas de Apple
 
 [moderation]
 objectionable=Contiene palabras que no se permiten en ongdalsaem. Edítalo y vuelve a intentarlo.
+[search]
+open=Buscar
+placeholder=Platos, ingredientes, estados de ánimo
+recent=Búsquedas recientes
+clearAll=Borrar todo
+noRecent=Aún no hay búsquedas recientes.
+dishes_one={{count}} plato
+dishes_other={{count}} platos
+results_one={{count}} plato para “{{q}}”
+results_other={{count}} platos para “{{q}}”
+noResultsBody=Prueba otra palabra o una etiqueta de ánimo.

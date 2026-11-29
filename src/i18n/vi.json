@@ -1435,5 +1435,15 @@
   },
   "moderation": {
     "objectionable": "Có từ ngữ không được phép trên ongdalsaem. Hãy sửa rồi thử lại."
+  },
+  "search": {
+    "open": "Tìm kiếm",
+    "placeholder": "Món ăn, nguyên liệu, tâm trạng",
+    "recent": "Tìm kiếm gần đây",
+    "clearAll": "Xóa tất cả",
+    "noRecent": "Chưa có tìm kiếm gần đây.",
+    "dishes": "{{count}} món",
+    "results": "{{count}} món cho “{{q}}”",
+    "noResultsBody": "Thử từ khác hoặc thẻ tâm trạng."
   }
 }

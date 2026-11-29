@@ -1456,5 +1456,17 @@
   },
   "moderation": {
     "objectionable": "That has words we don’t allow on ongdalsaem. Edit it and try again."
+  },
+  "search": {
+    "open": "Search",
+    "placeholder": "Dishes, ingredients, moods",
+    "recent": "Recent searches",
+    "clearAll": "Clear all",
+    "noRecent": "No recent searches yet.",
+    "dishes_one": "{{count}} dish",
+    "dishes_other": "{{count}} dishes",
+    "results_one": "{{count}} dish for “{{q}}”",
+    "results_other": "{{count}} dishes for “{{q}}”",
+    "noResultsBody": "Try another word or a mood tag."
   }
 }

@@ -1201,3 +1201,12 @@ apple=Apple マップ
 
 [moderation]
 objectionable=ongdalsaem では使えない言葉が含まれています。直してからもう一度お試しください。
+[search]
+open=検索
+placeholder=料理、材料、気分
+recent=最近の検索
+clearAll=すべて削除
+noRecent=最近の検索はまだありません。
+dishes=料理{{count}}件
+results=「{{q}}」の料理{{count}}件
+noResultsBody=別の言葉や気分タグで探してみましょう。

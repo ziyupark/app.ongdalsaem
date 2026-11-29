@@ -252,7 +252,7 @@ export default function HomeScreen() {
         scrollEnabled={state.kind !== 'loading'}
         keyboardShouldPersistTaps="handled"
       >
-        <ScreenHeader right="notifications" onLogoLongPress={devMenu} withWeather />
+        <ScreenHeader right="notifications" onLogoLongPress={devMenu} onSearch={() => router.push('/search')} withWeather />
         {state.kind === 'loading' ? (
           <View>
             <HomeSkeleton />

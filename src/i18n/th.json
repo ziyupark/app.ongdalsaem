@@ -1435,5 +1435,15 @@
   },
   "moderation": {
     "objectionable": "มีคำที่ ongdalsaem ไม่อนุญาต แก้ไขแล้วลองอีกครั้ง"
+  },
+  "search": {
+    "open": "ค้นหา",
+    "placeholder": "เมนู วัตถุดิบ อารมณ์",
+    "recent": "การค้นหาล่าสุด",
+    "clearAll": "ล้างทั้งหมด",
+    "noRecent": "ยังไม่มีการค้นหาล่าสุด",
+    "dishes": "{{count}} เมนู",
+    "results": "{{count}} เมนูสำหรับ “{{q}}”",
+    "noResultsBody": "ลองคำอื่นหรือแท็กอารมณ์ดู"
   }
 }

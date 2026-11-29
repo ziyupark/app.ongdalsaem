@@ -9,6 +9,7 @@ Launch      1.1 Splash → 1.1b Welcome letter(편지, 첫 실행 1회)
 Onboarding  1.2 Sign in(Welcome) → Apple · Google(@username 자동 생성) → 1.3b Taste → 1.4 Location → 1.5 Daily pick time → Home (기존 계정은 바로 Home)
 Tab bar (4)  Home(2.x) · Community(4.x · 3.x Our area/Nearby list) · Timer(5.x) · Profile(6.x)  + FAB(탭바 줄 오른쪽 끝)
 Notifications  bell(2.x · 4.1 · 4.4 · 4.4b — 탭 화면 ScreenHeader) → 2.8 Notifications (2.8b empty)
+Search       홈 대제목 줄 search → 2.9 Search(최근 검색 · 제안 → 결과)
 Global       + FAB → Share a dish (8.1 Pick photos ⇄ 8.1a Edit photo → 8.2 Details ⇄ 8.2e Travel → 8.3 Preview → 공유, 2단계 + 미리보기)
 Dish         7.1 Post detail(모든 게시물 상세, 레시피·댓글 포함) ⇄ 7.1b Ate it / 7.2 Comments sheet / 7.3 Report·block (Report · Block → 2.1 + 토스트)
              Feed Post share → 7.4 Share sheet · bookmark = 저장 토글(6.2 Saved)
@@ -73,6 +74,7 @@ Figma 페이지 구성:
 | 1.3b | Continue / Skip | 1.4 |
 | 1.4 | Use my location / Choose a city instead(또는 권한 거부) | 1.5 / 1.5(→ Home은 2.5 상태) |
 | 1.5 | Turn on notifications / Skip | 2.1(위치 꺼짐이면 2.5) |
+| 2.1·2.2·2.3·2.6 헤더 | bell / 대제목 줄 search | 2.8 / 2.9 |
 | 2.1·2.2·2.3·2.6 | 채워진 슬롯 · Story card / 빈 슬롯 · FAB / Similar Bites / Refresh 아이콘 · Story card Acorn Tag | 7.1 / 8.1 / 2.4 / (같은 화면에서 추천 갱신 · 도토리 토글) |
 | 2.1·2.2·2.3·2.6 피드 | 게시물 사진 / 댓글 아이콘 | 7.1 / 7.2 |
 | 2.4 | 식당 카드 | 기기 지도 앱(길찾기) |
@@ -104,6 +106,7 @@ Figma 페이지 구성:
 | 4.5 | Dish Tile / Follow / 뒤로 | 7.1 / (토글) / Back |
 | 4.4b | Find cooks | 4.6 |
 | 4.6 | Cook row / Follow·Following / 뒤로 | 4.5 / (토글) / Back |
+| 2.9 | 뒤로 / 최근 검색 · 제안 행 / 결과 카드 / 태그 칩 | Back / (같은 화면 결과) / 7.1 / 4.2 |
 | 2.8 | 알림 행(도토리 · 댓글 · 날씨 · 팔로워 · 타이머 · 게시물 조치) / settings | 7.1 · 7.2 · 2.1 · 4.5 · 5.1 · 9.8 / 9.4 |
 | 2.8b | Notification settings | 9.4 |
 | 공통 | `bell` | 2.8 |

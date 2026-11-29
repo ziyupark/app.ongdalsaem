@@ -1201,3 +1201,12 @@ apple=Apple 地圖
 
 [moderation]
 objectionable=內容含有 ongdalsaem 不允許的字詞，請修改後再試一次。
+[search]
+open=搜尋
+placeholder=料理、食材、心情
+recent=最近搜尋
+clearAll=全部清除
+noRecent=還沒有最近搜尋。
+dishes={{count}} 道料理
+results=「{{q}}」有 {{count}} 道料理
+noResultsBody=換個詞或心情標籤試試看。

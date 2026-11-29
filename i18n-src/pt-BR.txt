@@ -1222,3 +1222,14 @@ apple=Mapas da Apple
 
 [moderation]
 objectionable=Tem palavras que não são permitidas no ongdalsaem. Edite e tente de novo.
+[search]
+open=Buscar
+placeholder=Pratos, ingredientes, humores
+recent=Buscas recentes
+clearAll=Limpar tudo
+noRecent=Nenhuma busca recente ainda.
+dishes_one={{count}} prato
+dishes_other={{count}} pratos
+results_one={{count}} prato para “{{q}}”
+results_other={{count}} pratos para “{{q}}”
+noResultsBody=Tente outra palavra ou uma tag de humor.

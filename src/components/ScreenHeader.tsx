@@ -2,7 +2,7 @@ import MaskedViewBase from '@react-native-masked-view/masked-view';
 import { BlurView } from 'expo-blur';
 import { router, useFocusEffect } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { Bell, ChevronLeft, MoreHorizontal, Settings } from './icons/ongdal';
+import { Bell, ChevronLeft, MoreHorizontal, Search, Settings } from './icons/ongdal';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AppState, Pressable, StyleSheet, useWindowDimensions, View, type ViewProps } from 'react-native';
@@ -212,8 +212,10 @@ type Right = 'settings' | 'notifications' | 'more' | 'none';
 /**
  * `withWeather`: Home · Profile — title → 20 → the Weather card below. Without it (Community · Timer): 12.
  */
-export function ScreenHeader({ right, onBack, onMore, onLogoLongPress, withWeather, profile, backBar }: {
+export function ScreenHeader({ right, onBack, onMore, onLogoLongPress, onSearch, withWeather, profile, backBar }: {
   right: Right; onBack?: () => void; onMore?: () => void; onLogoLongPress?: () => void; withWeather?: boolean;
+  /** Home: `search` 24 at the end of the weather title row (40 tap area, wash ink) → 2.9 Search. */
+  onSearch?: () => void;
   /** Kept for the profile screens; same spacing as Home (title → 20 → the card). */
   profile?: boolean;
   /** TopBar Type=timer (1219:18314): plain back 40 · centred Compact logo · empty 40, 52 high, px 12 — 5.1_0 from a recipe step. */
@@ -280,7 +282,16 @@ export function ScreenHeader({ right, onBack, onMore, onLogoLongPress, withWeath
         ) : (
           <>
             <Text variant="Overline" color={textInk?.strong ?? 'fg/default'}>{place ? `${dateLabel} · ${place}` : dateLabel}</Text>
-            <WeatherTitle light={light} frost={textInk?.disabled} a={f ? `${en(`home.titleMood.${mood}`)} ` : ''} b={en(`home.dayPart.${part}`)} label={`${f ? `${t(`home.titleMood.${mood}`)} ` : ''}${t(`home.dayPart.${part}`)}`} />
+            <View style={styles.titleRow}>
+              <View style={styles.flex}>
+                <WeatherTitle light={light} frost={textInk?.disabled} a={f ? `${en(`home.titleMood.${mood}`)} ` : ''} b={en(`home.dayPart.${part}`)} label={`${f ? `${t(`home.titleMood.${mood}`)} ` : ''}${t(`home.dayPart.${part}`)}`} />
+              </View>
+              {onSearch ? (
+                <Pressable accessibilityRole="button" accessibilityLabel={t('search.open')} onPress={onSearch} hitSlop={space[8]} style={({ pressed }) => [styles.slotCenter, pressed && styles.pressed]}>
+                  <Icon icon={Search} size={24} color={textInk?.strong ?? 'fg/default'} />
+                </Pressable>
+              ) : null}
+            </View>
           </>
         )}
       </View>
@@ -299,6 +310,9 @@ const styles = StyleSheet.create({
   slotCenter: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
   // Frame 1238:15195 — row → 22 → [overline → 13 → title], the same on every tab.
   titleBlock: { paddingTop: 22, gap: 13 },
+  titleRow: { flexDirection: 'row', alignItems: 'center', gap: space[8] },
+  flex: { flex: 1 },
+  pressed: { opacity: 0.5 },
   // Title → 20 → the Weather card — Home and Profile alike (card at y 212 in 2.1 · 6.1).
   rootWeather: { paddingBottom: space[20] },
   rootProfile: { paddingBottom: space[20] },

@@ -1456,5 +1456,17 @@
   },
   "moderation": {
     "objectionable": "ongdalsaem에서 쓸 수 없는 표현이 있어요. 고친 뒤 다시 시도해 주세요."
+  },
+  "search": {
+    "open": "검색",
+    "placeholder": "요리, 재료, 기분",
+    "recent": "최근 검색어",
+    "clearAll": "전체 삭제",
+    "noRecent": "최근 검색어가 없어요.",
+    "dishes_one": "요리 {{count}}개",
+    "dishes_other": "요리 {{count}}개",
+    "results_one": "“{{q}}” 요리 {{count}}개",
+    "results_other": "“{{q}}” 요리 {{count}}개",
+    "noResultsBody": "다른 단어나 기분 태그로 찾아보세요."
   }
 }

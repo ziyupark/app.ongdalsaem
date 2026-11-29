@@ -1201,3 +1201,12 @@ apple=Apple Maps
 
 [moderation]
 objectionable=Ada kata yang tidak diizinkan di ongdalsaem. Ubah lalu coba lagi.
+[search]
+open=Cari
+placeholder=Masakan, bahan, suasana hati
+recent=Pencarian terakhir
+clearAll=Hapus semua
+noRecent=Belum ada pencarian terakhir.
+dishes={{count}} masakan
+results={{count}} masakan untuk “{{q}}”
+noResultsBody=Coba kata lain atau tag suasana hati.
