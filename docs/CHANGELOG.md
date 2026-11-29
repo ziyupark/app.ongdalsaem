@@ -4,6 +4,7 @@
 
 ## v1.8.8 — 2026-11-29
 
+- **탭바 활성 알약 = 눌린 옅은 회색 glass**: bg/accent-subtle 82 % + glass/stroke-strong + Elevation/1(떠 있는 칩, 배경과 구분이 잘 안 됨) → fg/default 7 % 회색 glass + 0.5 fg/default 8 % 테두리 + 위 안쪽 그림자 + 아래 흰 하이라이트, 그림자 없음(눌린 느낌). Figma에는 아직 없음
 - **5.1 큰 링 진행 호 = 오렌지 glass(입체)**: 단색 Gradient/Dusk 선 19 → 트랙보다 두꺼운 **24**(× 1.25) + 폭 방향 입체 음영(안쪽 어둡게 · 바깥쪽 흰 하이라이트) + 바깥 1 흰 테두리 + 오렌지 빛 번짐. 끝난 상태(검정) · Running 카드 작은 링은 그대로. 코드 `TimerRing` `glassArc`. Figma에는 아직 없음
 - **6.1 · 6.2 프로필 아바타 테두리 = 흰색 glass**(4.4 Table 접시와 같음): 1.2 bg/subtle → 흰색 glass 6(static/white 60 %) + 1 glass/stroke-strong 가장자리. 전체 88 그대로, 사진 76
 - **6.1 · 6.2 프로필 날씨 제목 위치 = 다른 탭과 같게**: 검색 버튼을 없앤 뒤 제목 줄 폭이 넓어져 제목 크기 · 위치가 달라 보였다 → 프로필에도 검색 버튼 자리(빈 40)를 남겨 Home · Community · Timer와 같은 폭 · 같은 자리

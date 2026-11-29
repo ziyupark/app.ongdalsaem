@@ -38,7 +38,7 @@
 
 ### 6.4 TabBar 숨김 · 탭 전환
 - 탭 4개(Home · Community · Timer · Profile) + 오른쪽 끝 FAB = 한 묶음.
-- **Liquid Glass 탭바**(코드 기준): Expanded = 유리 캡슐 높이 62(탭 4개, 아이콘 22 + Nav label) + 따로 떨어진 FAB 원 62(bg/kick, 흰 `+` 24), 간격 10, 좌우 16. 선택 탭 = 아이콘 Gradient/Dusk + 라벨 fg/accent, 뒤 활성 알약(bg/accent-subtle 82 % · glass 테두리 · Elevation/1).
+- **Liquid Glass 탭바**(코드 기준): Expanded = 유리 캡슐 높이 62(탭 4개, 아이콘 22 + Nav label) + 따로 떨어진 FAB 원 62(bg/kick, 흰 `+` 24), 간격 10, 좌우 16. 선택 탭 = 아이콘 Gradient/Dusk + 라벨 fg/accent, 뒤 활성 알약(눌린 회색 glass — fg/default 7 % · 위 안쪽 그림자 · 아래 흰 하이라이트).
 - **스크롤하면 아래로 숨는다**(유튜브식): 아래로 스크롤하면 바 전체(캡슐 + FAB)가 손가락 이동량만큼 아래로 내려간다(최대 = 바 높이 62 + 하단 safe area, 투명도는 그대로). 위로 스크롤하면 같은 비율로 올라온다. 손을 떼거나 스크롤이 140ms 멈추면 **마지막 스크롤 방향**으로 스냅(위 = 보임, 아래 = 숨김, spring damping 20 · stiffness 220) — 위로 조금만 올려도 다 나타난다. 반 넘게 숨은 동안은 터치를 막지 않는다(뒤 콘텐츠를 누를 수 있음).
 - **항상 보이는 때**: 맨 위(y ≤ 0) · 맨 아래 도달 · 탭을 누를 때 · 화면에 들어오거나 돌아올 때.
 - **Reduce Motion**: 손가락을 따라가지 않고, 반을 넘거나 멈췄을 때 200ms 타이밍으로 보임/숨김만.

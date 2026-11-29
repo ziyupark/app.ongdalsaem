@@ -71,7 +71,7 @@ Lucide + 커스텀 `acorn` · `acorn-color` · `heart-filled`(v1 미사용). 목
 |---|---|---|---|
 | StatusBar | 6:286 | Tone V[Dark/Light] | 시스템 영역(44). 구현 시 SafeArea |
 | **TopBar** | 12:224 | Title T · Type V[Large/Inline/Overlay] · Show action B(기본 On) | Large = 좌측 대형 타이틀(탭 루트), Inline = 뒤로가기+가운데 타이틀, Overlay = 사진 위 Glass 버튼. **Show action Off** = 오른쪽 버튼만 숨기고 자리(Inline 40×40)는 유지해 제목이 가운데에 머문다. 기능 없는 `more`는 두지 않는다: 1.3 · 1.4 · 8.2a · 8.2d · 9.x는 Off |
-| **TabBar** | 12:182 | Active V[Home/Community/Timer/Profile] · State V[Expanded] | §3.1(Liquid Glass)과 같음. 유리 캡슐 286×62(glass/surface glass — iOS 26+ 시스템 글래스 60 %, 그 밖 블러 60 + glass/surface · 0.5 border/default · Surface/Glass bar) + **CreateFAB** 62, 간격 10. 활성 알약 54(bg/accent-subtle 82 % · 0.5 glass/stroke-strong · Elevation/1 Low), 라벨 활성 fg/accent · 비활성 fg/default |
+| **TabBar** | 12:182 | Active V[Home/Community/Timer/Profile] · State V[Expanded] | §3.1(Liquid Glass)과 같음. 유리 캡슐 286×62(glass/surface glass — iOS 26+ 시스템 글래스 60 %, 그 밖 블러 60 + glass/surface · 0.5 border/default · Surface/Glass bar) + **CreateFAB** 62, 간격 10. 활성 알약 54(눌린 회색 glass: fg/default 7 % · 0.5 fg/default 8 % 테두리 · 위 안쪽 그림자 · 아래 흰 하이라이트 · 그림자 없음), 라벨 활성 fg/accent · 비활성 fg/default |
 | Home Indicator | 6:291 | Tone V[Dark/Light] | 시스템 영역(34) |
 | Flow Top Bar | 132:4918 | 단계 텍스트 T | 공유 플로우 상단(닫기/뒤로 + "Step n of 3" + Next) |
 | Step Progress | 132:4957 | — (3칸 fill override) | 공유 플로우 3단 진행바 350×4 |
@@ -151,7 +151,7 @@ Weather Tag · Acorn Tag · Photo Counter — 규격은 [§3.4](#34-사진-위-�
 **TabBar와 CreateFAB은 항상 한 묶음**이다. TabBar가 있는 모든 화면(2.x · 4.1 · 4.2 · 4.3 · 4.5 · 5.x · 6.x)에서 FAB도 함께 보인다. Figma TabBar 12:182 · CreateFAB 12:193은 이 모양과 같다(정지 화면). 축소(Minimized · 48 원) 상태는 없다.
 
 - **Expanded**(기본, 스크롤 최상단): 하단(홈 인디케이터 위, 바닥 84 기준) 한 줄에 **유리 캡슐(왼쪽, 좌우 16) + FAB(오른쪽 끝)**, 간격 10.
-  - 유리 캡슐: 높이 62, radius full, 블러 + glass/surface, 1px border/default, Elevation/3 Float. 4개 아이템 = 아이콘 22 + Nav label(`Home · Community · Timer · Profile`). **활성** = 아이콘 Gradient/Dusk + 라벨 fg/accent, 뒤에 **활성 알약**(높이 54, radius full, bg/accent-subtle 82 % + glass/stroke-strong 0.5 테두리 + Elevation/1 Low — 살짝 비치는 유리 칩). 비활성 = 아이콘 · 라벨 fg/default.
+  - 유리 캡슐: 높이 62, radius full, 블러 + glass/surface, 1px border/default, Elevation/3 Float. 4개 아이템 = 아이콘 22 + Nav label(`Home · Community · Timer · Profile`). **활성** = 아이콘 Gradient/Dusk + 라벨 fg/accent, 뒤에 **활성 알약**(높이 54, radius full, 옅은 회색 glass fg/default 7 % + 0.5 fg/default 8 % 테두리, 위 가장자리 안쪽 그림자(fg/default 12 % → 40 % 높이에서 0) + 아래 가장자리 흰 하이라이트(70 % 높이 0 → 40 %), Elevation 없음 — 캡슐 안으로 눌린 칩). 비활성 = 아이콘 · 라벨 fg/default.
   - FAB: **62 원**, 검정 glass(static/ink 92 %) + 1 glass/stroke 테두리 + 위쪽 빛(흰색 18 %), 흰 `+` 24(선 2), Elevation/3 Float. 접근성 라벨 "Share a dish". 탭 → 8.1.
 - **스크롤하면 아래로 숨는다**(유튜브식): 아래로 스크롤하면 바 전체(캡슐 + FAB)가 손가락 이동량만큼 아래로 내려간다(최대 = 바 높이 62 + 하단 safe area, 투명도는 그대로). 위로 스크롤하면 같은 비율로 올라온다. 손을 떼거나 스크롤이 140ms 멈추면 **마지막 스크롤 방향**으로 스냅(위 = 보임, 아래 = 숨김, spring damping 20 · stiffness 220) — 위로 조금만 올려도 다 나타난다. 반 넘게 숨은 동안은 터치를 막지 않는다(뒤 콘텐츠를 누를 수 있음).
 - **항상 보이는 때**: 맨 위(y ≤ 0) · 맨 아래 도달 · 탭을 누를 때 · 화면에 들어오거나 돌아올 때.

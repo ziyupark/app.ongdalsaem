@@ -7,7 +7,7 @@ import Animated, {
   Easing, Extrapolation, interpolate, makeMutable, useAnimatedStyle, useReducedMotion, useSharedValue, withSpring, withTiming, type SharedValue,
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Circle, Defs, LinearGradient, Stop } from 'react-native-svg';
+import Svg, { Circle, Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { elevation, gradients, iconStroke, radius, useTheme, withAlpha } from '../theme';
 import { GlassSurface } from './GlassSurface';
 import { Text } from './Text';
@@ -24,9 +24,9 @@ const TABS: { key: TabKey; icon: LucideIcon }[] = [
  * Liquid Glass tab bar (Figma "ongdalsaem · Liquid Glass Tab Bar", after Apple's Tab Bar · Prominent Tab).
  * Glass capsule 62 high with 4 tabs (icon 22 + Nav label) + a separate 62 "Share a dish" circle, gap 10.
  * Scrolling down slides the whole bar (capsule + FAB) down off screen with the finger, scrolling up brings it back
- * (see useTabBarScroll). Active tab = Gradient/Dusk icon, fg/accent label on a bg/accent-subtle pill; on a tab switch
- * the pill slides over to the new tab (220 ms ease-out expo, mostly there in ~70 ms; Reduce Motion: jumps). The pill is slightly see-through
- * (82 %) with a glass highlight edge and Elevation/1 so it reads as a raised glass chip. The screens themselves swap instantly.
+ * (see useTabBarScroll). Active tab = Gradient/Dusk icon, fg/accent label on a pressed gray-glass pill; on a tab switch
+ * the pill slides over to the new tab (220 ms ease-out expo, mostly there in ~70 ms; Reduce Motion: jumps). The pill is a pale gray glass
+ * pressed into the capsule (fg/default 7 %, inner top shadow, bottom white highlight, no elevation). The screens themselves swap instantly.
  */
 const EXP = { h: 62, fab: 62 };
 /** Create FAB size in the bar — also the Questions list photo. */
@@ -91,6 +91,7 @@ let pillGoal = -1;
 /** Front-loaded so the pill lands with the (instant) screen swap: ~90 % of the way in the first ~70 ms. */
 const PILL = { duration: 220, easing: Easing.out(Easing.exp) };
 const ITEMS_PAD = 4;
+const PILL_H = 54;
 
 type Props = {
   active: TabKey;
@@ -147,10 +148,24 @@ export function TabBar({ active, progress, onTab, onCreate }: Props) {
         {/* Glass capsule: system liquid glass on iOS 26+ (glass/surface 60 %), else blur 60 + glass/surface as before. */}
         <GlassSurface tint="glass/surface" glassAlpha={0.6} blur={60} radius={EXP.h / 2 - 0.5} />
         <View style={styles.items}>
+          {/* Pressed gray glass: fg/default 7 % fill (no lift), a soft inner shadow from the top edge and a white
+              highlight along the bottom edge, so the pill reads as pushed into the capsule. */}
           <Animated.View
             pointerEvents="none"
-            style={[styles.pill, elevation['Elevation/1 Low'], { width: itemW, backgroundColor: withAlpha(color('bg/accent-subtle'), 0.82), borderColor: color('glass/stroke-strong') }, pill]}
-          />
+            style={[styles.pill, { width: itemW, backgroundColor: withAlpha(color('fg/default'), 0.07), borderColor: withAlpha(color('fg/default'), 0.08) }, pill]}
+          >
+            <Svg style={StyleSheet.absoluteFill}>
+              <Defs>
+                <LinearGradient id="pill-inset" x1="0" y1="0" x2="0" y2="1">
+                  <Stop offset="0" stopColor={color('fg/default')} stopOpacity={0.12} />
+                  <Stop offset="0.4" stopColor={color('fg/default')} stopOpacity={0} />
+                  <Stop offset="0.7" stopColor={color('static/white')} stopOpacity={0} />
+                  <Stop offset="1" stopColor={color('static/white')} stopOpacity={0.4} />
+                </LinearGradient>
+              </Defs>
+              <Rect x={0} y={0} width="100%" height="100%" rx={PILL_H / 2} fill="url(#pill-inset)" />
+            </Svg>
+          </Animated.View>
           {TABS.map((tab, i) => (
             <TabItem
               key={tab.key}
@@ -335,7 +350,7 @@ const styles = StyleSheet.create({
   area: { position: 'absolute', left: 0, right: 0, height: AREA_H },
   bar: { position: 'absolute', left: SIDE, top: BOTTOM - EXP.h, height: EXP.h, borderRadius: radius.full, borderWidth: 0.5, overflow: 'hidden' },
   items: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: ITEMS_PAD },
-  pill: { position: 'absolute', left: ITEMS_PAD, top: '50%', marginTop: -27, height: 54, borderRadius: radius.full, borderWidth: 0.5 },
+  pill: { position: 'absolute', left: ITEMS_PAD, top: '50%', marginTop: -PILL_H / 2, height: PILL_H, borderRadius: radius.full, borderWidth: 0.5, overflow: 'hidden' },
   item: { flex: 1, height: 54, borderRadius: radius.full, alignItems: 'center', justifyContent: 'center' },
   look: { alignItems: 'center', justifyContent: 'center', gap: 2 },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
