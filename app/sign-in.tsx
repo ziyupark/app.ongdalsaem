@@ -9,13 +9,15 @@ import { AppState, Linking, StyleSheet, useWindowDimensions, View } from 'react-
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AuthButton } from '../src/components/AuthButton';
 import { Button } from '../src/components/Button';
+import { Checkbox } from '../src/components/Checkbox';
 import { Logo } from '../src/components/Logo';
 import { Navigation } from '../src/components/icons/ongdal';
 import { LaunchBackdrop } from '../src/components/LaunchBackdrop';
 import { Text } from '../src/components/Text';
 import { timeOfDayFor } from '../src/components/ScreenHeader';
 import { skyPhaseAt } from '../src/lib/skyPhase';
-import { signInWithApple, signInWithDevTestAccount, signInWithGoogle, type SignInResult } from '../src/services/auth';
+import { signInWithApple, signInWithDevTestAccount, signInWithGoogle, signOut, type SignInResult } from '../src/services/auth';
+import { recordSignInConsent } from '../src/lib/signInConsent';
 import { ensureHandle, getMyProfile, needsProfileSetup } from '../src/services/profile';
 import { openLegal } from '../src/lib/legal';
 import { useTemp } from '../src/lib/prefs';
@@ -32,7 +34,8 @@ type Provider = 'Apple' | 'Google' | 'Dev';
  * 1207:10884 geometry (design px, 844 frame). weather header from y 54: Logo row 40 (centred) → 118 → centred block
  * [Overline date (with the year) → 8 → Overline place → 7 → Weather card · small (padding 12 16: temp Numeric/XL ·
  * condition Title/M · H/L · until Body/S)] → −4 → Weather 3D 156 (y 212 → 346–502).
- * Block · Button at y 544 (42 under the 3D; Apple → Google → caption, gap 10), 142 above the Home Indicator.
+ * Block · Button: Apple → 10 → Google at y 544 (42 under the 3D), 168 above the Home Indicator. Legal block (1343:20957)
+ * on its own, bottom 14 above the Home Indicator: legal line → 2 → data credit → 2 + 8 → Agreements (2 Checkbox rows, gap 8).
  * Landscape (Rectangle 22) = the splash image in a 390×650 box at y 194, cropped lower than on 1.1.
  */
 const HEADER_TOP = 54;
@@ -40,9 +43,10 @@ const LOGO_ROW = 40;
 /** Logo row → weather block: 118 as drawn; on short screens it gives way first (down to 12), then the 3D shrinks. */
 const LOGO_GAP = { max: 118, min: 12 };
 const HERO = { size: 156, overlap: 4, below: 42 };
-const ACTIONS_ABOVE_INDICATOR = 142;
+const ACTIONS_ABOVE_INDICATOR = 168;
+const LEGAL_ABOVE_INDICATOR = 14;
 const LANDSCAPE = require('../assets/launch/splash-landscape.png');
-const ACTIONS_H = 124;
+const ACTIONS_H = 98;
 /** Date 14 + 8 + place 14 + 7 + Weather card · small 95. */
 const BLOCK_H = 138;
 
@@ -90,6 +94,10 @@ export default function SignIn() {
   const { t, i18n } = useTranslation();
   const [busy, setBusy] = useState<Provider | null>(null);
   const [failed, setFailed] = useState(false);
+  // 1.2 Agreements — both required before Apple / Google; recorded in sign_in_consent_log after sign-in.
+  const [age, setAge] = useState(false);
+  const [terms, setTerms] = useState(false);
+  const agreed = age && terms;
 
   const run = async (provider: Provider) => {
     setBusy(provider);
@@ -100,6 +108,13 @@ export default function SignIn() {
         provider === 'Apple' ? await signInWithApple() : provider === 'Google' ? await signInWithGoogle() : await signInWithDevTestAccount();
       if (__DEV__) console.log('[sign-in] result', provider, result.status);
       if (result.status === 'cancelled') return;
+      // No proof of agreement → don't stay signed in (the error line shows, tapping again retries).
+      try {
+        await recordSignInConsent();
+      } catch (e) {
+        await signOut().catch(() => undefined);
+        throw e;
+      }
       const profile = await getMyProfile();
       // New account: automatic @username, then onboarding from 1.3 Name & photo (empty name = keep it).
       if (needsProfileSetup(profile)) {
@@ -127,7 +142,7 @@ export default function SignIn() {
   const weather = useMemo(() => ({ mood, timeOfDay: timeOfDayFor(mood, skyPhaseAt(Date.now(), f ? { sunrise: f.sunrise, sunset: f.sunset } : null)) }), [mood, f?.sunrise, f?.sunset]);
   const until = f?.until ? t('home.untilLine', { time: f.until.toLocaleTimeString(lang, { hour: 'numeric' }) }) : '';
 
-  // Buttons sit 142 above the Home Indicator. Above them, bottom-up: 42 → Weather 3D 156 → (−4) the weather block.
+  // Buttons sit 168 above the Home Indicator. Above them, bottom-up: 42 → Weather 3D 156 → (−4) the weather block.
   // The block sits 118 under the logo row as drawn; on short screens (iPhone SE) that gap shrinks to 12, then the 3D.
   const [blockH, setBlockH] = useState(BLOCK_H);
   const [actionsH, setActionsH] = useState(ACTIONS_H);
@@ -195,13 +210,15 @@ export default function SignIn() {
         pointerEvents="none"
       />
 
-      {/* Block · Button: Apple → Google → caption, gap 10, 142 above the Home Indicator. */}
+      {/* Block · Button: Apple → Google, gap 10, 168 above the Home Indicator. */}
       <View style={[styles.actions, { bottom: actionsBottom }]} onLayout={(e) => setActionsH(e.nativeEvent.layout.height)}>
         {/* The free-Apple-ID test build (FREE_APPLE_TEAM=1) can't sign in with Apple. */}
-        {FREE_TEAM ? null : <AuthButton provider="Apple" label={t('signIn.apple')} onPress={() => run('Apple')} loading={busy === 'Apple'} disabled={busy !== null} />}
-        <AuthButton provider="Google" label={t('signIn.google')} onPress={() => run('Google')} loading={busy === 'Google'} disabled={busy !== null} />
-        {/* Frame 1343:20957: legal line → 2 → data credit. */}
-        <View style={styles.legalBlock}>
+        {FREE_TEAM ? null : <AuthButton provider="Apple" label={t('signIn.apple')} onPress={() => run('Apple')} loading={busy === 'Apple'} disabled={!agreed || busy !== null} />}
+        <AuthButton provider="Google" label={t('signIn.google')} onPress={() => run('Google')} loading={busy === 'Google'} disabled={!agreed || busy !== null} />
+      </View>
+
+      {/* Frame 1343:20957: legal line → 2 → data credit → Agreements, 14 above the Home Indicator. */}
+      <View style={[styles.legalBlock, { bottom: insets.bottom + LEGAL_ABOVE_INDICATOR }]}>
         <Text variant="Caption" color={failed ? 'fg/destructive' : 'fg/muted'} style={styles.legal}>
           {failed ? (
             t('signIn.error')
@@ -218,12 +235,16 @@ export default function SignIn() {
         </Text>
         {/* Weather + air quality data credit (OpenWeather terms) — the Home air quality card doesn't repeat it. */}
         <Text variant="Caption" color="fg/muted" style={styles.legal}>{t('signIn.dataSource')}</Text>
+        {/* Agreements 1369:10552 — pt 8, gap 8, left-aligned. */}
+        <View style={styles.agreements}>
+          <Checkbox checked={age} onChange={setAge} label={t('signIn.agreeAge')} />
+          <Checkbox checked={terms} onChange={setTerms} label={t('signIn.agreeTerms')} />
         </View>
       </View>
 
       {/* DEV ONLY — not in the design; stripped from release builds. */}
       {__DEV__ ? (
-        <View style={[styles.dev, { bottom: insets.bottom + space[4] }]}>
+        <View style={[styles.dev, { top: headerTop }]}>
           <Button label="Dev · test account" variant="Ghost" size="S" onPress={() => run('Dev')} loading={busy === 'Dev'} disabled={busy !== null} />
         </View>
       ) : null}
@@ -252,9 +273,10 @@ const styles = StyleSheet.create({
   details: { gap: space[2] },
   hero: { position: 'absolute' },
   actions: { position: 'absolute', left: space[20], right: space[20], gap: space[10] },
-  legalBlock: { gap: space[2] },
+  legalBlock: { position: 'absolute', left: space[20], right: space[20], gap: space[2] },
+  agreements: { paddingTop: space[8], gap: space[8] },
   legal: { textAlign: 'center' },
-  // Bottom-left over the landscape, clear of the centred logo and the buttons.
+  // Top-left, beside the centred logo (the bottom holds the agreements).
   dev: { position: 'absolute', left: space[20] },
 });
 

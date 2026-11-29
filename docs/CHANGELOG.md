@@ -4,6 +4,7 @@
 
 ## v1.8.8 — 2026-11-29
 
+- **1.2 Sign in 필수 동의 체크박스 2개(Figma 1207:10884 · Checkbox 1366:905)**: 법적 문구 · 데이터 출처 아래 "[Required] I am 14 years of age or older." · "[Required] I agree to the Terms of Use and Privacy Policy." — 둘 다 체크해야 Apple · Google 버튼이 켜짐. 로그인마다 `sign_in_consent_log`에 기록(마이그레이션 20261205000000, 실패 시 로그아웃). 버튼 묶음 Home Indicator 위 142 → **168**, 법적 블록은 따로 Home Indicator 위 14. Checkbox 컴포넌트 22 · bg/primary → **18 · bg/inverse**, 간격 10 → 8. 문구는 영어만(`signIn.agreeAge · agreeTerms`, 다른 언어는 en 대체). Dev 버튼은 왼쪽 위로
 - **홈 피드 사진 여러 장 = 옆으로 넘기기**: 첫 사진 한 장만 보이고 카운터는 "1 / n"으로 고정이었다 → 7.1처럼 가로 페이징(카운터가 넘긴 사진을 따라감, 탭 = 7.1). 코드 `FeedPost` `photos`
 - **1.3c 제목 변경(Figma 1359:10506)**: "Anything you / stay away from?" → **"Anything we should / know about your diet?"**(`diet.setupTitle`, 9개 언어). 본문은 그대로
 - **1.3 Name & photo 키보드 · Continue · 커서 · 그림자**: Continue는 자리 고정(키보드가 위로 올라와 가림, 키보드 위로 따라 올라가지 않음) · 작은 화면에서 키보드가 이름 칸을 가리면 아바타 · 이름 칸만 키보드를 따라 올라감(이름 칸 아래 = 키보드 위 16) · 처음엔 꺼짐 → 이름을 적고 키보드 › 를 누르면 키보드가 내려가며 켜짐(키보드 › 가 바로 다음 화면으로 넘기지 않음). 이름 칸 커서 = 칸이 그리는 border/focus 막대, 글자 끝에서 계속 깜빡임(키보드가 내려가도). 그림자 = Figma 1350:21122와 같은 0 0 21.2 0(CSS식 `boxShadow` — 예전 iOS shadow는 20 % 흰 면 때문에 거의 안 보였음)
