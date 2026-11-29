@@ -278,12 +278,12 @@ export function ProfileScreen({ userId, showButton = true }: { userId?: string; 
         </View>
         {isMe ? (
           <Pressable accessibilityRole="button" accessibilityLabel={t('profile.editStatus')} onPress={openBio} disabled={!me} style={styles.bioRow}>
-            {me?.bio ? <Text variant="Body/S" color="fg/secondary" style={styles.flex1}>{me.bio}</Text> : (
-              <Text variant="Body/S" color="fg/muted" style={styles.flex1}>{t('profile.addStatus')}</Text>
+            {me?.bio ? <Text variant="Body/M" color="fg/secondary" style={styles.flex1}>{me.bio}</Text> : (
+              <Text variant="Body/M" color="fg/muted" style={styles.flex1}>{t('profile.addStatus')}</Text>
             )}
           </Pressable>
         ) : me?.bio ? (
-          <Text variant="Body/S" color="fg/secondary">{me.bio}</Text>
+          <Text variant="Body/M" color="fg/secondary">{me.bio}</Text>
         ) : null}
         </View>
         {actions ? (
