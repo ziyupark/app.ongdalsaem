@@ -7,7 +7,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { cancelAnimation, Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 import Svg, { Circle, Defs, LinearGradient, Stop } from 'react-native-svg';
 import { scheduleOnRN } from 'react-native-worklets';
-import { elevation, gradients, radius, space, useTheme, WEATHER_ICON, type Weather3DKey, type WeatherMood } from '../../theme';
+import { elevation, gradients, radius, space, useTheme, withAlpha, WEATHER_ICON, type Weather3DKey, type WeatherMood } from '../../theme';
 import type { Meal } from '../../lib/meals';
 import { Icon } from '../Icon';
 import { RefreshButton } from '../RefreshButton';
@@ -89,7 +89,7 @@ export function WeatherCard({ tempC, mood, icon, condition, detail, until, slots
         {/* Large weather icon — 3D Weather Mood image (falls back to the mood orb). */}
         <WeatherIcon3D mood={mood} icon={icon} size={64} />
       </View>
-      <View style={[styles.divider, { backgroundColor: color('fg/muted') }]} />
+      <View style={[styles.divider, { backgroundColor: withAlpha(color('fg/muted'), 0.4) }]} />
       <View style={styles.picks}>
         <View style={styles.head}>
           <Text variant="Overline" color="fg/muted" style={styles.flex}>{picksHead}</Text>
