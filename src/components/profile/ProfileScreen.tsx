@@ -23,6 +23,7 @@ import { UnderlineTabs } from '../UnderlineTabs';
 import { cached } from '../../lib/cache';
 import { useHere } from '../../lib/useHere';
 import { useWashScroll } from '../../lib/useWashScroll';
+import { WASH_FADE_BY } from '../../lib/weatherBackdrop';
 import { displayTemp, usePrefs } from '../../lib/prefs';
 import { fetchAcornTotal, fetchMyMarks, fetchProfileDishes, setAcorn, type DishSummary, type ProfileTab } from '../../services/foods';
 import { getMyProfile, MAX_BIO, updateMyAvatar, updateMyBio, type MyProfile } from '../../services/profile';
@@ -55,8 +56,10 @@ type Now = { mood: WeatherMood; icon?: Weather3DKey; tempC: number; hi: number; 
 export function ProfileScreen({ userId, showButton = true }: { userId?: string; showButton?: boolean }) {
   const isMe = !userId;
   const { color } = useTheme();
-  // Tab labels take the header weather title's ink (white on night backgrounds).
-  const tabInk = useScreenInk(HEADER_TEXT_AT);
+  // Tab labels take the header weather title's ink (white on night backgrounds). The wash fades out as the list
+  // scrolls, so the ink is picked again for the wash still drawn (10 steps) — white turns dark once the bg shows through.
+  const [washStep, setWashStep] = useState(WASH_STEPS);
+  const tabInk = useScreenInk(HEADER_TEXT_AT, washStep / WASH_STEPS);
   const { t, i18n } = useTranslation();
   usePrefs(); // re-render on °C / °F change
   const { width } = useWindowDimensions();
@@ -126,6 +129,8 @@ export function ProfileScreen({ userId, showButton = true }: { userId?: string; 
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     const y = e.nativeEvent.contentOffset.y;
     wash.onY(y);
+    const step = Math.round(WASH_STEPS * (1 - Math.min(1, Math.max(0, y / WASH_FADE_BY))));
+    if (step !== washStep) setWashStep(step);
     const { contentSize, layoutMeasurement } = e.nativeEvent;
     bar.onY(y, contentSize.height - layoutMeasurement.height);
   };
@@ -411,6 +416,8 @@ function BlackGlass({ radius: r }: { radius: number }) {
   return <GlassSurface tint="static/ink" glassAlpha={0.85} fallbackAlpha={0.85} blur={20} radius={r} />;
 }
 
+/** Steps the tab ink is re-picked at while the wash fades out. */
+const WASH_STEPS = 10;
 const AVATAR = 88;
 const AVATAR_RIM = 6;
 

@@ -97,10 +97,13 @@ export function timeOfDayFor(mood: WeatherMood, phase: SkyPhase): TimeOfDay {
   return mood === 'clear-night' || phase === 'night' ? 'night' : 'day';
 }
 
-/** Wash ink at a spot `at` (0–1 of the wash height) — for text that sits on the wash below the header (e.g. tabs). */
-export function useScreenInk(at: number) {
+/**
+ * Wash ink at a spot `at` (0–1 of the wash height) — for text that sits on the wash below the header (e.g. tabs).
+ * `fade` (0–1): how much of the wash is still drawn (it fades out as the screen scrolls) — the ink is picked for it.
+ */
+export function useScreenInk(at: number, fade = 1) {
   const { on, backdrop } = useScreenWeather();
-  return useWashInk(on ? backdrop : null, at, WASH_OPACITY);
+  return useWashInk(on ? backdrop : null, at, WASH_OPACITY * fade);
 }
 
 /**

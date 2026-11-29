@@ -4,6 +4,7 @@
 
 ## v1.8.8 — 2026-11-29
 
+- **6.1–6.3 프로필 탭 글자색이 스크롤을 따라감**: 스크롤로 wash가 옅어져도 흰 글자로 남아 밝은 배경에 묻혔다 → 남은 wash 세기(10단계)로 잉크를 다시 골라 배경이 밝아지면 검정 · 회색으로 바뀜(`useScreenInk(at, fade)`)
 - **5.1 큰 링 시간 · 음식 이름 글자색 = 헤더 날씨 제목과 같음**: 항상 fg/default(밤 배경에서 검정이라 안 보임) → 헤더 제목과 같은 wash 잉크 — 밤 배경이면 흰색. 끝남 배지 Overline도 같은 잉크의 muted. 아래 Running 카드 글자는 그대로
 - **6.1–6.3 프로필 탭 글자(Dishes · Diary · Saved)색 = 헤더 날씨 제목과 같음**: 항상 fg/default · fg/muted(밤 배경에서 검정이라 안 보임) → 헤더 제목과 같은 wash 잉크(선택 strong · 미선택 muted) — 밤 배경이면 흰색
 - **4.1 Explore · 4.4 Table 탭 제목 글자색 = 헤더 날씨 제목과 같음**("Today’s Pick" · "Neighbor’s Table"): 항상 fg/default(밤 배경에서 검정이라 안 보임) → 헤더 제목과 같은 wash 잉크 — 밤 배경이면 흰색(fg/on-photo), 아니면 fg/default
