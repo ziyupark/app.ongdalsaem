@@ -40,8 +40,7 @@
 
 ### 1.3b Taste — [1350:21208](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=1350-21208)
 - 목적: 좋아하는 한 끼 취향을 골라 Today’s pick 추천에 반영한다. 여러 개 고를 수 있고 건너뛸 수 있다.
-- 블록: StatusBar → TopBar(Inline, 오른쪽 Button Ghost S **"Skip"**) → 12 → Display/L **"What kind of meal / do you love?"** + 12 + Body/M fg/secondary "Pick as many as you like. We’ll lean your picks this way." → 24 → **취향 카드 2열**(좌우 20, gap 10).
-  - 카드 = 가로(padding 16, gap 10, radius lg, 1px 테두리): 태그 아이콘 22 · Body/M Strong 라벨 · 오른쪽 체크 원 22. 기본 bg/subtle + border/default, 아이콘 fg/secondary, 빈 원(1px border/strong). **선택** = bg/accent-subtle + border/accent, 아이콘 fg/accent, 원 bg/inverse + `check` 14 fg/inverse.
+- 블록: StatusBar → TopBar(Inline, 오른쪽 Button Ghost S **"Skip"**) → 12 → Display/L **"What kind of meal / do you love?"** + 12 + Body/M fg/secondary "Pick as many as you like. We’ll lean your picks this way." → 24 → **취향 칩**(좌우 20, 줄바꿈, gap 8 — 1.3c와 같은 Chip 6:245: 기본 bg/subtle + 1px border/strong · 선택 bg/inverse + fg/inverse, 아이콘 없음).
   - 태그 13개: 무드 10(cozy · calm · fresh · energized · comforting · nostalgic · celebrating · lazy · together · hearty) + 끼니 3(vegan · seafood · snack). 라벨은 8.2의 태그 이름과 같다.
   - [고정] Button Primary L **"Continue"**. 저장 실패 시 버튼 위 Caption fg/destructive "Didn’t save — tap Continue to retry."
 - 저장: 고른 태그 → `profiles.favorite_tags`. 아무것도 안 골랐으면 저장 없이 넘어간다.
