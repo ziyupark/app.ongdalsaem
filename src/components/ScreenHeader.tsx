@@ -279,7 +279,7 @@ export function ScreenHeader({ right, onBack, onMore, onLogoLongPress, withWeath
         ) : right === 'more' && onMore ? (
           <IconButton bare icon={MoreHorizontal} accessibilityLabel={t('home.more')} onPress={onMore} />
         ) : right === 'notifications' ? (
-          <IconButton icon={Bell} accessibilityLabel={t('home.notifications')} dot={unread} onPress={() => router.push('/notifications')} />
+          <IconButton glass icon={Bell} accessibilityLabel={t('home.notifications')} dot={unread} onPress={() => router.push('/notifications')} />
         ) : (
           <View style={styles.slot} />
         )}

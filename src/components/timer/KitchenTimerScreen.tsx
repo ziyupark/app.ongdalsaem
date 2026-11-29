@@ -190,7 +190,7 @@ export function KitchenTimerScreen({ onBack }: { onBack?: () => void } = {}) {
       {/* Pushed over a post: the global backdrop is hidden behind this opaque screen, so draw the wash here. */}
       <ScreenWash wash={wash} local={!!onBack} />
       <ScrollView ref={scroll} onScroll={onScroll} scrollEventThrottle={16} scrollEnabled={!dragging} contentContainerStyle={{ paddingBottom: 96 + space[24] }} showsVerticalScrollIndicator={false}>
-        <ScreenHeader right="none" onBack={onBack} backBar={!!onBack} />
+        <ScreenHeader right={onBack ? 'none' : 'notifications'} onBack={onBack} backBar={!!onBack} />
         {/* Reset all 1094:23665 — under the weather title, left aligned: glass pill (padding 2 9), Title/S fg/secondary. */}
         {timers.length > 0 ? (
           <View style={styles.resetAllRow}>
