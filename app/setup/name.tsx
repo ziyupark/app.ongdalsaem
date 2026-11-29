@@ -4,7 +4,8 @@ import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
+import Animated, { cancelAnimation, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '../../src/components/Button';
 import { Icon } from '../../src/components/Icon';
@@ -19,13 +20,28 @@ import { radius, space, text, useTheme, withAlpha, FONT_SCALE_MAX } from '../../
 
 /** Display/L without its line height (a TextInput with a fixed line height clips Fraunces on iOS). */
 const { lineHeight: _lh, ...nameText } = text['Display/L'];
+const CARET_H = 34;
+
+/** The field's own caret: always blinking at the end of the shown text, also once the keyboard is down. */
+function Caret({ left }: { left: number }) {
+  const { color } = useTheme();
+  const reduce = useReducedMotion();
+  const on = useSharedValue(1);
+  useEffect(() => {
+    if (reduce) { on.value = 1; return; }
+    on.value = withRepeat(withSequence(withTiming(1, { duration: 500 }), withTiming(0, { duration: 0 }), withTiming(0, { duration: 500 }), withTiming(1, { duration: 0 })), -1);
+    return () => cancelAnimation(on);
+  }, [reduce, on]);
+  const style = useAnimatedStyle(() => ({ opacity: on.value }));
+  return <Animated.View pointerEvents="none" style={[styles.caret, { left, backgroundColor: color('border/focus') }, style]} />;
+}
 
 /**
  * 1.3 Name & photo — Figma 1350:21020. Weather Mood sky + landscape (as 1.2) · TopBar (back · Logo · Skip) ·
  * avatar 96 (Avatar 74 at 6, 7 + camera badge 32 at 58, 58) → 8 → [12 · "Hello," Display/L → 22 → name field
  * (white 20 % + 1px white, radius full, 65 high, padding 0 24, halo = the sky's middle colour, blur 21.2)] → 16 → Body/M note.
- * The field is the @username (the only name in the app): empty = keep the automatic one. Continue (or Return) / Skip → 1.3b Taste
- * (a chosen photo is saved either way). The field is focused on open, so the caret blinks in it. Changing the name here starts the 14-day wait for the next change (9.2).
+ * The field is the @username (the only name in the app): empty = keep the automatic one. Continue / Skip → 1.3b Taste
+ * (a chosen photo is saved either way). The field is focused on open; its own caret keeps blinking at the end of the text. Continue is off until the name is confirmed with the keyboard's › (the keyboard covers the fixed Continue while open). Changing the name here starts the 14-day wait for the next change (9.2).
  */
 export default function NameStep() {
   const insets = useSafeAreaInsets();
@@ -39,6 +55,8 @@ export default function NameStep() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [fieldW, setFieldW] = useState(0);
+  /** The name is confirmed with the keyboard's › key (or by closing the keyboard) — Continue turns on then. */
+  const [confirmed, setConfirmed] = useState(false);
 
   useEffect(() => { fetchAccount().then(setAccount).catch(() => undefined); }, []);
 
@@ -77,7 +95,8 @@ export default function NameStep() {
     <View style={[styles.root, { backgroundColor: color('bg/default') }]}>
       <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
       <SetupBackdrop landscape />
-      <KeyboardAvoidingView style={styles.root} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      {/* No keyboard avoiding: the keyboard slides up over the fixed Continue, which stays where it is. */}
+      <View style={styles.root}>
         <View style={[styles.bar, { paddingTop: insets.top }]}>
           <TopBar onBack={() => router.back()} backLabel={t('common.back')} center={<Logo lockup="Compact" />} />
           <Button label={t('taste.skip')} variant="Ghost" size="S" onPress={() => next(true)} disabled={saving} style={styles.skip} />
@@ -101,12 +120,18 @@ export default function NameStep() {
             <View
               style={[
                 styles.field,
-                { width: Math.min(maxField, fieldW + space[24] * 2 + 2), backgroundColor: withAlpha(color('static/white'), 0.2), borderColor: shownError ? color('fg/destructive') : color('static/white'), shadowColor: glow },
+                {
+                  width: Math.min(maxField, fieldW + space[24] * 2 + 2),
+                  backgroundColor: withAlpha(color('static/white'), 0.2),
+                  borderColor: shownError ? color('fg/destructive') : color('static/white'),
+                  // Figma drop shadow 0 0 21.2 0 (CSS-style, so the 20 % white fill doesn't weaken it).
+                  boxShadow: [{ offsetX: 0, offsetY: 0, blurRadius: 21.2, spreadDistance: 0, color: glow }],
+                },
               ]}
             >
               <TextInput
                 value={name}
-                onChangeText={(v) => { setName(v.replace(/\s/g, '').toLowerCase()); setError(null); }}
+                onChangeText={(v) => { setName(v.replace(/\s/g, '').toLowerCase()); setError(null); setConfirmed(false); }}
                 placeholder={t('name.placeholder')}
                 placeholderTextColor={withAlpha(color('fg/disabled'), 0.85)}
                 accessibilityLabel={t('settings.username')}
@@ -114,13 +139,16 @@ export default function NameStep() {
                 autoCorrect={false}
                 autoComplete="username"
                 autoFocus
+                caretHidden
                 selectionColor={color('border/focus')}
                 maxLength={21}
                 returnKeyType="next"
-                onSubmitEditing={() => { if (clean) next(false); }}
+                submitBehavior="blurAndSubmit"
+                onEndEditing={() => setConfirmed(!!clean)}
                 maxFontSizeMultiplier={FONT_SCALE_MAX}
                 style={[nameText, styles.input, { color: color('fg/default') }]}
               />
+              <Caret left={space[24] + Math.min(fieldW, maxField - space[24] * 2 - 2)} />
             </View>
             {/* Measures the text the field shows, so the pill hugs it. */}
             <Text variant="Display/L" style={styles.measure} onLayout={(e) => setFieldW(e.nativeEvent.layout.width)} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
@@ -133,12 +161,12 @@ export default function NameStep() {
           </Text>
           </View>
         </ScrollView>
-        {/* Block · Button (fixed) 1362:21577 — above the keyboard while typing. */}
+        {/* Block · Button (fixed) 1362:21577 — stays put; the keyboard covers it while typing. */}
         <View style={[styles.fixed, { paddingBottom: Math.max(insets.bottom, space[24]) + space[10] }]}>
-          {/* Continue turns on once a name is typed (Skip keeps the automatic @username). */}
-          <Button label={t('taste.continue')} onPress={() => next(false)} loading={saving} disabled={!clean} />
+          {/* Off until a name is typed and confirmed with the keyboard's › (Skip keeps the automatic @username). */}
+          <Button label={t('taste.continue')} onPress={() => next(false)} loading={saving} disabled={!clean || !confirmed} />
         </View>
-      </KeyboardAvoidingView>
+      </View>
     </View>
   );
 }
@@ -154,9 +182,10 @@ const styles = StyleSheet.create({
   badge: { position: 'absolute', left: 58, top: 58, width: 32, height: 32, borderRadius: radius.lg, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
   nameBlock: { alignSelf: 'stretch', gap: space[16] },
   group: { alignSelf: 'stretch', alignItems: 'center', gap: 22, paddingTop: space[12], paddingHorizontal: space[20] },
-  field: { height: 65, borderRadius: radius.full, borderWidth: 1, paddingHorizontal: space[24], justifyContent: 'center', shadowOpacity: 1, shadowRadius: 10.6, shadowOffset: { width: 0, height: 0 } },
+  field: { height: 65, borderRadius: radius.full, borderWidth: 1, paddingHorizontal: space[24], justifyContent: 'center' },
   input: { padding: 0, textAlign: 'center' },
+  caret: { position: 'absolute', top: (65 - 2 - CARET_H) / 2, width: 2, height: CARET_H, borderRadius: radius.full },
   measure: { position: 'absolute', opacity: 0, top: 0 },
   note: { textAlign: 'center', paddingHorizontal: space[20] },
-  fixed: { paddingHorizontal: space[20], paddingTop: space[8] },
+  fixed: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: space[20] },
 });
