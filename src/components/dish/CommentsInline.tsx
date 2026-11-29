@@ -1,4 +1,5 @@
 import { Image } from 'expo-image';
+import { router } from 'expo-router';
 import { ArrowRight } from '../icons/ongdal';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -7,6 +8,7 @@ import { addComment, deleteComment, fetchComments, updateComment, type Comment }
 import { isObjectionable, reportComment } from '../../services/moderation';
 import { radius, space, text, useTheme, FONT_SCALE_MAX } from '../../theme';
 import { Icon } from '../Icon';
+import { goTab } from '../TabBar';
 import { Text } from '../Text';
 import { CommentRow, EditingBar } from './CommentRow';
 import { ReportSheet } from './ReportSheet';
@@ -107,6 +109,8 @@ export function CommentsInline({ foodId, allowComments, me, dishOwnerId, onCount
     Alert.alert(c.author.handle ?? c.author.name, undefined, opts);
   };
 
+  const openAuthor = (id: string) => (id === me?.id ? goTab('profile') : router.push(`/cook/${id}`));
+
   const list = items ?? [];
   const shown = all ? list : list.slice(0, PREVIEW);
   const canSend = draft.trim().length > 0 && !sending;
@@ -117,7 +121,7 @@ export function CommentsInline({ foodId, allowComments, me, dishOwnerId, onCount
         <Text variant="Title/M">{t('dish.commentsTitle', { n: list.length })}</Text>
         {items != null && list.length === 0 ? <Text variant="Body/S" color="fg/muted">{t('dish.noComments')}</Text> : null}
         {shown.map((c) => (
-          <CommentRow key={c.id} name={c.author.handle ?? c.author.name} avatarUrl={c.author.avatarUrl} createdAt={c.createdAt} body={c.body} onMore={() => onMore(c)} />
+          <CommentRow key={c.id} name={c.author.handle ?? c.author.name} avatarUrl={c.author.avatarUrl} createdAt={c.createdAt} body={c.body} onMore={() => onMore(c)} onAuthor={() => openAuthor(c.author.id)} />
         ))}
         {!all && list.length > PREVIEW ? (
           <Pressable accessibilityRole="button" onPress={() => setAll(true)}>

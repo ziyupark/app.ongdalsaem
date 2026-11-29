@@ -54,7 +54,7 @@ Community에 **Nearby 탭은 없다**(Explore에 합침, [04-community 4.1](04-c
 - [고정] **Comment Composer** "Answer Minji…".
 - 규칙: 답 ≤500자. 질문자는 답 하나를 Asker’s pick으로 고른다(바꿀 수 있음). 질문 카드에는 Me too · 카테고리 배지가 없다(4.1에서 뺌, DB question_me_too는 남겨 둠). 답의 **Helpful**(`thumbs-up`) = 이 답이 도움 됨 — 답 정렬에 쓰고 답한 사람에게 하루 1회 묶어서 알림. 정렬 = Asker’s pick → Helpful 많은 순 → 오래된 순. 7일이 지나면 새 답을 막고 피드에서 내린다(질문자에게는 계속 보임). 신고 = 7.3과 같은 흐름(대상이 질문 · 답).
 - 답 오른쪽 `more-horizontal`(또는 길게 누름) → 메뉴: (내 답) Edit(입력칸에서 고쳐 전송, 위에 "Editing answer" · `x` 취소) · Delete · (남의 답) Report.
-- 이동: 답 작성자 → 4.5 · 뒤로 → Back.
+- 이동: 답 작성자(아바타·이름) → 4.5(내 답 → 6.1) · 뒤로 → Back.
 
 ### 3.8b State · No answers yet — [1242:10038](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=1242-10038)
 - 3.8과 같은 화면, 답이 0개일 때: 질문 카드(답 수 0) → 16 → "No answers yet — neighbors are on their way."(Body/S fg/muted, **가운데 정렬**) → [고정] Comment Composer.

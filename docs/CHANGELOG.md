@@ -4,6 +4,7 @@
 
 ## v1.8.8 — 2026-11-29
 
+- **댓글 · 답변 작성자 → 프로필**: 7.1 댓글 · 3.8 답변의 아바타 · 이름을 누르면 작성자 프로필(4.5, 내 것 → 6.1 탭)로 이동. 전에는 누를 수 없었음(`CommentRow` `onAuthor`)
 - **노을 wash 핑크 줄임**: sunny_sunset 아래 색 `#FF8FA3` → **`#FFA98A`**(피치), 흐린 원 `#FF9E7A` → `#FFA472` · snow_sunset 위 색 `#F2D4DC` → **`#F2D8CE`**, 흐린 원 `#FBE3E6` → `#FBE6DC`. cloudy · rain 노을은 그대로
 - **7.1 Post detail 노을 wash 짧게**: 노을 시간대에만 880 → **420**(페이드가 화면 아래까지 내려오지 않음). 낮 · 밤 · 다른 화면은 880 그대로
 - **7.1 Post detail 상단 로고**([TopBar 1233:12385](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=1233-12385)): 뒤로 버튼만 있던 줄(44) → **TopBar Type=timer**(52 · 뒤로 40 · 가운데 Logo Compact · 빈 40). 불러오는 중 · 없는 게시물 화면 · 8.3 미리보기도 같음

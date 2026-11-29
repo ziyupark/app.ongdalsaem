@@ -10,6 +10,7 @@ import { LoadError } from '../../src/components/LoadError';
 import { CommentRow, EditingBar } from '../../src/components/dish/CommentRow';
 import { ReportSheet } from '../../src/components/dish/ReportSheet';
 import { Icon } from '../../src/components/Icon';
+import { goTab } from '../../src/components/TabBar';
 import { Text } from '../../src/components/Text';
 import { TopBar } from '../../src/components/TopBar';
 import {
@@ -112,7 +113,7 @@ export default function QuestionScreen() {
           <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
             <QuestionCard q={q} showImage />
             {answers.length ? answers.map((a) => (
-              <CommentRow key={a.id} name={a.author.handle ?? a.author.name} avatarUrl={a.author.avatarUrl} createdAt={a.createdAt} body={a.body} onMore={() => answerMenu(a)} />
+              <CommentRow key={a.id} name={a.author.handle ?? a.author.name} avatarUrl={a.author.avatarUrl} createdAt={a.createdAt} body={a.body} onMore={() => answerMenu(a)} onAuthor={() => (a.author.id === me?.id ? goTab('profile') : router.push(`/cook/${a.author.id}`))} />
             )) : <Text variant="Body/S" color="fg/muted" style={styles.empty}>{t('ask.noAnswers')}</Text>}
           </ScrollView>
           {editing ? <EditingBar label={t('ask.editingAnswer')} onCancel={() => { setEditing(null); setDraft(''); }} /> : null}
