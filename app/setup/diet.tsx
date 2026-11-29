@@ -2,9 +2,11 @@ import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '../../src/components/Button';
+import { Icon } from '../../src/components/Icon';
+import { Check } from '../../src/components/icons/ongdal';
 import { DietForm } from '../../src/components/settings/DietForm';
 import { SetupBackdrop } from '../../src/components/setup/SetupBackdrop';
 import { Text } from '../../src/components/Text';
@@ -14,7 +16,7 @@ import { saveDietPrefs, type DietPrefs } from '../../src/lib/dietPrefs';
 import { refreshHere } from '../../src/lib/useHere';
 import { hasLocationPermission, requestDeviceLocation, reverseGeocodeCity } from '../../src/services/location';
 import { saveLocationChoice } from '../../src/services/profile';
-import { space, useTheme } from '../../src/theme';
+import { radius, space, useTheme } from '../../src/theme';
 
 /**
  * Saves the location choice made on 1.2 Sign in (no separate location step): permission given → device city,
@@ -40,6 +42,15 @@ export default function DietStep() {
   const { color, scheme } = useTheme();
   const { t } = useTranslation();
   const [value, setValue] = useState<DietPrefs>(NO_DIET);
+  /** Allergy disclaimer · health-data consent — shown once an allergy is picked; both needed for Continue. */
+  const [agreed, setAgreed] = useState({ disclaimer: false, health: false });
+  const hasAllergy = value.allergies.length + value.customAllergies.length > 0;
+  const canContinue = !hasAllergy || (agreed.disclaimer && agreed.health);
+  const change = (v: DietPrefs) => {
+    // Clearing every allergy hides the boxes and resets both checks.
+    if (!v.allergies.length && !v.customAllergies.length) setAgreed({ disclaimer: false, health: false });
+    setValue(v);
+  };
   const [saving, setSaving] = useState(false);
   const [failed, setFailed] = useState(false);
 
@@ -54,7 +65,7 @@ export default function DietStep() {
     try { await next(); } finally { setSaving(false); }
   };
   const submit = async () => {
-    if (saving) return;
+    if (saving || !canContinue) return;
     setSaving(true);
     setFailed(false);
     try {
@@ -84,15 +95,37 @@ export default function DietStep() {
           <Text variant="Body/M" color="fg/secondary">{t('diet.setupBody')}</Text>
         </View>
         <View style={styles.form}>
-          <DietForm value={value} onChange={setValue} />
+          <DietForm value={value} onChange={change} />
         </View>
+        {hasAllergy ? (
+          <View style={styles.consent}>
+            <Consent n={1} title={t('diet.consent.disclaimerTitle')} body={t('diet.consent.disclaimerBody')} checked={agreed.disclaimer} onToggle={() => setAgreed((a) => ({ ...a, disclaimer: !a.disclaimer }))} />
+            <Consent n={2} title={t('diet.consent.healthTitle')} body={t('diet.consent.healthBody')} checked={agreed.health} onToggle={() => setAgreed((a) => ({ ...a, health: !a.health }))} />
+          </View>
+        ) : null}
       </ScrollView>
 
       <View style={[styles.fixed, { bottom }]}>
         {failed ? <Text variant="Caption" color="fg/destructive" style={styles.notice}>{t('taste.error')}</Text> : null}
-        <Button label={t('taste.continue')} onPress={submit} loading={saving} />
+        <Button label={t('taste.continue')} onPress={submit} loading={saving} disabled={!canContinue} />
       </View>
     </View>
+  );
+}
+
+/** Consent box (Figma 1363:21586): "n. Title" Body/M Strong, then checkbox + Body/M fg/secondary text. The whole box toggles. */
+function Consent({ n, title, body, checked, onToggle }: { n: number; title: string; body: string; checked: boolean; onToggle: () => void }) {
+  const { color } = useTheme();
+  return (
+    <Pressable accessibilityRole="checkbox" accessibilityState={{ checked }} accessibilityLabel={`${title}. ${body}`} onPress={onToggle} style={styles.box}>
+      <Text variant="Body/M Strong" color="fg/secondary">{`${n}. ${title}`}</Text>
+      <View style={styles.row}>
+        <View style={[styles.check, { borderColor: color(checked ? 'bg/inverse' : 'border/strong'), backgroundColor: color(checked ? 'bg/inverse' : 'bg/default') }]}>
+          {checked ? <Icon icon={Check} size={14} color="fg/inverse" /> : null}
+        </View>
+        <Text variant="Body/M" color="fg/secondary" style={styles.body}>{body}</Text>
+      </View>
+    </Pressable>
   );
 }
 
@@ -104,4 +137,9 @@ const styles = StyleSheet.create({
   form: { paddingTop: space[24], paddingHorizontal: space[20] },
   fixed: { position: 'absolute', left: space[20], right: space[20], gap: space[8] },
   notice: { textAlign: 'center' },
+  consent: { paddingTop: space[40], paddingHorizontal: space[20], gap: space[20] },
+  box: { gap: space[4] },
+  row: { flexDirection: 'row', gap: space[8] },
+  check: { width: 18, height: 18, marginTop: 1, borderRadius: radius.xs, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
+  body: { flex: 1 },
 });

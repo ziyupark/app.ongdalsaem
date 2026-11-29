@@ -117,7 +117,7 @@ export default function NameStep() {
                 selectionColor={color('border/focus')}
                 maxLength={21}
                 returnKeyType="next"
-                onSubmitEditing={() => next(false)}
+                onSubmitEditing={() => { if (clean) next(false); }}
                 maxFontSizeMultiplier={FONT_SCALE_MAX}
                 style={[nameText, styles.input, { color: color('fg/default') }]}
               />
@@ -135,7 +135,8 @@ export default function NameStep() {
         </ScrollView>
         {/* Block · Button (fixed) 1362:21577 — above the keyboard while typing. */}
         <View style={[styles.fixed, { paddingBottom: Math.max(insets.bottom, space[24]) + space[10] }]}>
-          <Button label={t('taste.continue')} onPress={() => next(false)} loading={saving} />
+          {/* Continue turns on once a name is typed (Skip keeps the automatic @username). */}
+          <Button label={t('taste.continue')} onPress={() => next(false)} loading={saving} disabled={!clean} />
         </View>
       </KeyboardAvoidingView>
     </View>

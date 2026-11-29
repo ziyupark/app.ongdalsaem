@@ -73,6 +73,12 @@
       "add": "Add",
       "removeTitle": "Remove “{{label}}”?",
       "remove": "Remove"
+    },
+    "consent": {
+      "disclaimerTitle": "Allergy disclaimer",
+      "disclaimerBody": "Allergy information in ongdalsaem is for reference only. It is based on dish names and ingredient lists, so it may be incomplete or wrong. You are solely responsible for deciding what to eat. Always check with the cook before eating. To the fullest extent permitted by law, the operator is not liable for allergic reactions or other harm from eating any dish.",
+      "healthTitle": "Consent to use health data",
+      "healthBody": "I agree to the collection and use of my allergy information (health data) to filter dishes. Kept until I delete it or my account. I can refuse, but allergy filtering won’t be available."
     }
   },
   "notify": {

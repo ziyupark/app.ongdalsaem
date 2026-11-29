@@ -3,7 +3,7 @@ import { StatusBar } from 'expo-status-bar';
 import { Bell } from '../../src/components/icons/ongdal';
 import { useMemo, useRef, useState, type ComponentRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '../../src/components/Button';
 import { SetupBackdrop } from '../../src/components/setup/SetupBackdrop';
@@ -39,6 +39,8 @@ export default function NotifyStep() {
   const { state } = useLocalSearchParams<{ state?: string }>();
   const [index, setIndex] = useState(() => nearestIndex(getPrefs().pickTimes[0]));
   const [busy, setBusy] = useState(false);
+  /** Continue turns on once a time is chosen: the wheel is moved or a time is tapped. */
+  const [chosen, setChosen] = useState(false);
   const scroller = useRef<ComponentRef<typeof ScrollView>>(null);
   const placed = useRef(false);
 
@@ -56,13 +58,17 @@ export default function NotifyStep() {
     if (i !== index) setIndex(i);
   };
   const stepBy = (delta: number) => {
-    const i = Math.max(0, Math.min(TIMES.length - 1, index + delta));
+    selectAt(index + delta);
+  };
+  const selectAt = (to: number) => {
+    const i = Math.max(0, Math.min(TIMES.length - 1, to));
     setIndex(i);
+    setChosen(true);
     scroller.current?.scrollTo({ y: i * ROW, animated: true });
   };
 
   const submit = async () => {
-    if (busy) return;
+    if (busy || !chosen) return;
     setBusy(true);
     try {
       setPrefs({ pickTimes: [TIMES[index]], notify: { ...getPrefs().notify, dailyPick: true } });
@@ -112,12 +118,13 @@ export default function NotifyStep() {
           }}
           contentContainerStyle={{ paddingVertical: PAD }}
           onScroll={onScroll}
+          onScrollBeginDrag={() => setChosen(true)}
           scrollEventThrottle={16}
         >
           {TIMES.map((time, i) => {
             const d = Math.abs(i - index);
             return (
-              <View key={time} style={styles.row}>
+              <Pressable key={time} style={styles.row} onPress={() => selectAt(i)} accessible={false}>
                 <Text
                   variant={d === 0 ? 'Title/L' : 'Body/L'}
                   color={d === 0 ? 'fg/default' : 'fg/muted'}
@@ -125,14 +132,14 @@ export default function NotifyStep() {
                 >
                   {label(time)}
                 </Text>
-              </View>
+              </Pressable>
             );
           })}
         </ScrollView>
       </View>
 
       <View style={[styles.fixed, { bottom }]}>
-        <Button label={t('notify.continue')} icon={Bell} onPress={submit} loading={busy} />
+        <Button label={t('notify.continue')} icon={Bell} onPress={submit} loading={busy} disabled={!chosen} />
       </View>
     </View>
   );

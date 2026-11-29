@@ -35,19 +35,22 @@
 - 블록: 날씨 무드 하늘 + 풍경 → StatusBar → TopBar(Inline, 가운데 Logo · Compact, 오른쪽 Button Ghost S **"Skip"**) → y 214 가운데 세로(gap 8): **아바타 96**(Avatar 74 at 6, 7 — 빈 상태 bg/emphasis + 흰 `plus` 24, 1.2 흰 테두리 · 카메라 배지 32 at 58, 58, bg/primary, radius lg, 2px bg/default 테두리, 탭 = 사진 고르기 1:1) → **[pt 12 · Display/L "Hello," → 22 → 이름 칸]** → 16 → Body/M fg/secondary 가운데 **"You can change this name / every two weeks in Settings."** · [고정] Button Primary L **"Continue"**(좌우 20, 아래 = max(안전 영역, 24) + 10, 키보드가 열리면 그 위). 풍경 = 390×650 박스(아래 붙음) 안 이미지 254.2 % × 90.65 % at −15.53 % / 9.38 %, 박스 y 76부터 150 높이 Fade(투명 → bg/default)
   - 이름 칸 = 흰 20 % + 1px 흰 테두리, radius full, 높이 65, 좌우 24, **글로 = 지금 날씨 하늘의 가운데 색**(blur 21.2). 글자 Display/L, 자리표시 **"Your Nickname"** fg/disabled 85 %. 칸 너비는 글자에 맞춰 늘어난다(최대 화면 − 40). 소문자 · 공백 없음. **화면이 열리면 이 칸에 바로 포커스**(키보드 열림 · 커서 border/focus 색으로 깜빡임).
   - 오류(형식 · 이미 쓰는 이름 · 금지어 · 저장 실패)는 칸 테두리 fg/destructive + 안내 줄 자리에 fg/destructive 문구(`settings.handleFormat` · `handleTaken` · `moderation.objectionable` · `saveFailed`).
-- 동작: **Continue**(또는 키보드 Next) → 이름을 적었으면 username으로 저장(9.2와 같이 14일 대기가 시작됨) · 사진을 골랐으면 업로드 → 1.3b. 이름을 비워 두면 자동 username 유지. **Skip** = 자동 username 유지(고른 사진은 저장) → 1.3b. 뒤로 → BACK.
+- **Continue는 이름을 1자 이상 적어야 켜진다**(공백은 칸에서 바로 빠짐, 비어 있으면 꺼짐 · 키보드 Next도 동작 안 함).
+- 동작: **Continue**(또는 키보드 Next) → 이름을 적었으면 username으로 저장(9.2와 같이 14일 대기가 시작됨) · 사진을 골랐으면 업로드 → 1.3b. **Skip** = 자동 username 유지(고른 사진은 저장) → 1.3b. 뒤로 → BACK.
 - 온보딩을 마친 기준 = username이 있는지(자동 생성으로 이미 있음 — 1.3에 다시 오지 않는다).
 
 ### 1.3b Taste — [1350:21208](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=1350-21208)
 - 목적: 좋아하는 한 끼 취향을 골라 Today’s pick 추천에 반영한다. 여러 개 고를 수 있고 건너뛸 수 있다.
 - 블록: StatusBar → TopBar(Inline, 오른쪽 Button Ghost S **"Skip"**) → 12 → Display/L **"What kind of meal / do you love?"** + 12 + Body/M fg/secondary "Pick as many as you like. We’ll lean your picks this way." → 24 → **취향 칩**(좌우 20, 줄바꿈, gap 8 — 1.3c와 같은 Chip 6:245: 기본 bg/subtle + 1px border/strong · 선택 bg/inverse + fg/inverse, 아이콘 없음).
   - 태그 13개: 무드 10(cozy · calm · fresh · energized · comforting · nostalgic · celebrating · lazy · together · hearty) + 끼니 3(vegan · seafood · snack). 라벨은 8.2의 태그 이름과 같다.
-  - [고정] Button Primary L **"Continue"**. 저장 실패 시 버튼 위 Caption fg/destructive "Didn’t save — tap Continue to retry."
-- 저장: 고른 태그 → `profiles.favorite_tags`. 아무것도 안 골랐으면 저장 없이 넘어간다.
+  - [고정] Button Primary L **"Continue"** — **칩을 1개 이상 골라야 켜진다**(안 고르면 꺼짐). 저장 실패 시 버튼 위 Caption fg/destructive "Didn’t save — tap Continue to retry."
+- 저장: 고른 태그 → `profiles.favorite_tags`. 고르지 않고 넘어가려면 Skip(저장 없음).
 - 이동: 뒤로 → BACK · Continue / Skip → 1.3c.
 
 ### 1.3c Diet & allergies — [1359:10495](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=1359-10495)
-- 1.3b와 같은 틀(날씨 무드 하늘 · TopBar + Skip · Display/L "Anything you / stay away from?" + Body/M) → 24 → 식단 칩 그룹 · 알레르기 칩 그룹(Overline 라벨 + Chip, gap 8) · Caption 안내(설정 9.x Diet & allergies와 같은 DietForm). [고정] Continue.
+- 1.3b와 같은 틀(날씨 무드 하늘 · TopBar + Skip · Display/L "Anything you / stay away from?" + Body/M) → 24 → 식단 칩 그룹 · 알레르기 칩 그룹(Overline 라벨 + Chip, gap 8) · Caption 안내(설정 9.x Diet & allergies와 같은 DietForm) → 40 → **동의 박스 2개**(1363:21586, 좌우 20, gap 20 — **알레르기를 1개 이상 골랐을 때만** 보임) → [고정] Continue.
+  - 동의 박스 = Body/M Strong fg/secondary "1. Allergy disclaimer" / "2. Consent to use health data" → 4 → [체크박스 18(radius xs, 1.5 border/strong · 체크 = bg/inverse + 흰 `check` 14) + 8 + Body/M fg/secondary 본문](`diet.consent.*`). 박스 전체를 탭하면 체크/해제(VoiceOver 체크박스).
+  - **Continue 켜짐**: 알레르기를 안 골랐으면(식단만 · No restriction만 포함) 바로 켜짐 · 알레르기(기본 · 직접 추가)를 1개 이상 고르면 동의 2개를 **둘 다** 체크해야 켜짐. 알레르기를 모두 해제하면 박스가 숨겨지고 체크도 초기화된다. Skip은 항상 켜짐(저장 없음).
 - Continue / Skip 때 1.2에서 정한 위치 결과를 저장(권한 있음 → 도시, 없음 → 위치 꺼짐, **여기서는 권한을 묻지 않는다**) → 1.5.
 
 ### 1.4 Location — 삭제(별도 화면 없음)
@@ -57,7 +60,7 @@
 ### 1.5 Daily pick time — [1359:10635](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=1359-10635)
 - 목적: 매일 Today’s pick 알림을 받을 시간을 정하고 알림 권한을 묻는다.
 - 블록: StatusBar → TopBar(Inline, 오른쪽 Button Ghost S **"Skip"**) → Display/L **"When should we send / your daily pick?"** + Body/M fg/secondary "One dish for today’s weather, every day at this time. You can change it in Settings." → 40 → **시간 휠**(좌우 20, 5줄 보임, 줄 높이 46, 30분 간격 48개, 시각 표기는 앱 언어 형식). 가운데 줄 = bg/subtle + 1px border/default radius md 강조, 글자 Title/L fg/default · 나머지 Body/L fg/muted(한 칸 떨어지면 70 %, 그 밖 40 %). 처음 위치 = 저장된 시간(기본 07:30).
-  - [고정] Button Primary L `bell` **"Turn on notifications"**
+  - [고정] Button Primary L `bell` **"Turn on notifications"** — **시간을 골라야 켜진다**: 휠을 손으로 움직이거나 시간 줄을 탭(탭한 줄이 가운데로 옴) · VoiceOver 위/아래 조절. 처음 열렸을 때는 꺼짐.
 - 동작: 버튼 → `prefs.pickTimes` = [고른 시간] 저장(시간 추가는 9.4에서, 최대 5개) + Daily pick 알림 켬 → 시스템 알림 권한 요청 → 기기 토큰과 시간을 서버에 저장 → Home. Skip → 저장 없이 Home.
 - 이동: 위치 권한이 없으면(1.2에서 거부) Home은 2.5 상태로 연다.
 - 휠은 VoiceOver에서 조절 가능한 항목(위·아래로 30분씩).

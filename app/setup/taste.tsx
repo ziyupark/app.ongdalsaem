@@ -26,8 +26,7 @@ export default function TasteStep() {
   const toggle = (key: string) => setPicked((p) => (p.includes(key) ? p.filter((k) => k !== key) : [...p, key]));
 
   const submit = async () => {
-    if (saving) return;
-    if (!picked.length) { next(); return; }
+    if (saving || !picked.length) return;
     setSaving(true);
     setFailed(false);
     try {
@@ -66,7 +65,8 @@ export default function TasteStep() {
 
       <View style={[styles.fixed, { bottom }]}>
         {failed ? <Text variant="Caption" color="fg/destructive" style={styles.notice}>{t('taste.error')}</Text> : null}
-        <Button label={t('taste.continue')} onPress={submit} loading={saving} />
+        {/* Continue turns on once at least one chip is picked (Skip moves on without picks). */}
+        <Button label={t('taste.continue')} onPress={submit} loading={saving} disabled={!picked.length} />
       </View>
     </View>
   );

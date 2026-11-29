@@ -73,6 +73,12 @@
       "add": "Thêm",
       "removeTitle": "Xóa “{{label}}”?",
       "remove": "Xóa"
+    },
+    "consent": {
+      "disclaimerTitle": "Lưu ý về dị ứng",
+      "disclaimerBody": "Thông tin dị ứng trong ongdalsaem chỉ để tham khảo. Thông tin dựa trên tên món và danh sách nguyên liệu nên có thể thiếu hoặc sai. Bạn hoàn toàn tự chịu trách nhiệm quyết định mình ăn gì. Hãy luôn hỏi người nấu trước khi ăn. Trong phạm vi tối đa pháp luật cho phép, đơn vị vận hành không chịu trách nhiệm về phản ứng dị ứng hay thiệt hại khác do ăn bất kỳ món nào.",
+      "healthTitle": "Đồng ý sử dụng dữ liệu sức khỏe",
+      "healthBody": "Tôi đồng ý cho thu thập và sử dụng thông tin dị ứng của tôi (dữ liệu sức khỏe) để lọc món. Được lưu đến khi tôi xóa hoặc xóa tài khoản. Tôi có thể từ chối, nhưng khi đó sẽ không lọc được theo dị ứng."
     }
   },
   "notify": {
