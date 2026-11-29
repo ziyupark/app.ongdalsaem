@@ -143,7 +143,7 @@
 - OS 알림이 꺼져 있으면 9.4와 같은 Inline Banner "Notifications are off in system settings · Turn on"을 맨 위에 둔다.
 
 ### 2.9 Search — (Figma 프레임 없음, 코드 기준)
-- 여는 곳: 탭 화면 ScreenHeader 대제목 줄의 검색 버튼(모든 탭 같은 자리). 푸시 화면, TabBar 없음. 키보드는 들어오는 애니메이션이 끝난 뒤 열린다(동시에 열면 화면 이동이 끊겨 보임).
+- 여는 곳: 탭 화면 ScreenHeader 대제목 줄의 검색 버튼(Home · Community · Timer 같은 자리, 프로필에는 없음). 푸시 화면, TabBar 없음. 키보드는 들어오는 애니메이션이 끝난 뒤 열린다(동시에 열면 화면 이동이 끊겨 보임).
 - **검색 바**(위 safe area + 8, 좌우 20): 높이 48 pill(radius full, bg/muted, 안쪽 좌우 12, gap 8) — `chevron-left` 22(→ Back) · 입력칸 Body/M "Dishes, ingredients, moods" · 글자가 있으면 `x` 18(입력 비움) · `search` 22 fg/accent(검색 실행, Return과 같음).
 - **입력칸이 비었거나 2글자 미만 · 검색 전**: "Recent searches"(Title/S) + 오른쪽 "Clear all"(Body/S fg/muted, 있을 때만) → 행(위아래 12, 구분선 border/default): 36 원(bg/muted) + `clock` 18 · 검색어 Body/L · 날짜(Body/S fg/muted, 언어별 월·일) · `x` 18(하나 지우기). 최대 10개, 기기에만 저장(`search.recent` — 3.4의 Community 최근 검색과 따로). 없으면 "No recent searches yet."
 - **2글자 이상 입력 중**: 제안 행(같은 모양, 원 안 `search`) — 모든 공개 게시물 이름에서 많이 나온 순 5개, 입력한 부분 fg/accent, 오른쪽 "{n} dishes"(Caption fg/muted). 누르면 그 이름으로 검색.

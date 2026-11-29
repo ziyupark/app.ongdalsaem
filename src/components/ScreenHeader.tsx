@@ -215,7 +215,7 @@ type Right = 'settings' | 'notifications' | 'more' | 'none';
  */
 export function ScreenHeader({ right, onBack, onMore, onLogoLongPress, withWeather, profile, backBar }: {
   right: Right; onBack?: () => void; onMore?: () => void; onLogoLongPress?: () => void; withWeather?: boolean;
-  /** Kept for the profile screens; same spacing as Home (title → 20 → the card). */
+  /** Profile screens (mine and other cooks'): same spacing as Home (title → 20 → the card), no search button. */
   profile?: boolean;
   /** TopBar Type=timer (1219:18314): plain back 40 · centred Compact logo · empty 40, 52 high, px 12 — 5.1_0 from a recipe step. */
   backBar?: boolean;
@@ -242,7 +242,7 @@ export function ScreenHeader({ right, onBack, onMore, onLogoLongPress, withWeath
   const en = useMemo(() => i18n.getFixedT('en'), [i18n]);
   const part = dayPart(now);
 
-  // Search (2.9) — a 40 white-glass circle at the end of the weather title row, the same place on every tab.
+  // Search (2.9) — a 40 white-glass circle at the end of the weather title row, the same place on Home · Community · Timer (not Profile).
   const searchBtn = (
     <Pressable
       accessibilityRole="button"
@@ -293,7 +293,7 @@ export function ScreenHeader({ right, onBack, onMore, onLogoLongPress, withWeath
               <View style={styles.flex}>
                 <WeatherTitle a={en('home.locationOff.titleA')} b={en('home.locationOff.titleB')} label={`${t('home.locationOff.titleA')}${t('home.locationOff.titleB')}`} />
               </View>
-              {searchBtn}
+              {profile ? null : searchBtn}
             </View>
           </>
         ) : (
@@ -303,7 +303,7 @@ export function ScreenHeader({ right, onBack, onMore, onLogoLongPress, withWeath
               <View style={styles.flex}>
                 <WeatherTitle light={light} frost={textInk?.disabled} a={f ? `${en(`home.titleMood.${mood}`)} ` : ''} b={en(`home.dayPart.${part}`)} label={`${f ? `${t(`home.titleMood.${mood}`)} ` : ''}${t(`home.dayPart.${part}`)}`} />
               </View>
-              {searchBtn}
+              {profile ? null : searchBtn}
             </View>
           </>
         )}

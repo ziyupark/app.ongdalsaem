@@ -4,6 +4,7 @@
 
 ## v1.8.8 — 2026-11-29
 
+- **6.1 · 6.2 프로필 헤더 검색 버튼 없앰**: 날씨 제목 줄 오른쪽 흰색 glass `search` → 없음(내 프로필 · 다른 요리사 프로필). Home · Community · Timer는 그대로
 - **Weather Card Refresh 원 테두리** border/default → **fg/muted**("Today's weather picks" 글자와 같은 색). 6.3 새로고침은 그대로. 코드 `RefreshButton` `ring`
 - **5.1 타이머 첫 화면 큰 링 트랙 = 흰색 glass 도넛**: bg/emphasis → 블러 30 + 흰색 45 % + 바깥 · 안쪽 1 테두리(glass/stroke-strong · glass/stroke). 타이머가 있을 때는 그대로 bg/emphasis. 코드 `TimerRing` `glass`
 - **5.1 Running 카드 · 빈 자리 카드 = 흰색 glass**: bg/default + border/default → 흰색 glass(static/white 60 %) + 테두리 glass/stroke-strong(끝난 카드 테두리는 fg/default 그대로)
