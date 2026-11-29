@@ -243,7 +243,7 @@ export default function PostDetail() {
   if (state.kind !== 'ready' || !view || !dish) {
     return (
       <View style={[styles.root, { backgroundColor: color('bg/default'), paddingTop: insets.top }]}>
-        <ScreenWash wash={wash} local motion />
+        <ScreenWash wash={wash} local motion shortSunset />
         <View style={styles.topBar}>
           <Pressable accessibilityRole="button" accessibilityLabel={t('common.back')} hitSlop={space[4]} onPress={() => router.back()} style={styles.slot}>
             <Icon icon={ChevronLeft} size={22} color={backInk?.strong} />
@@ -337,7 +337,7 @@ export default function PostDetail() {
 
   return (
     <View style={[styles.root, { backgroundColor: color('bg/default') }]}>
-      <ScreenWash wash={wash} local motion />
+      <ScreenWash wash={wash} local motion shortSunset />
       <PostView
         dish={view}
         given={given}

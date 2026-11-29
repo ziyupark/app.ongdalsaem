@@ -160,11 +160,12 @@ Figma: 컴포넌트 세트 **Weather Mood · Time**(Family = Sunny · Cloudy · 
 
   | 계열 | 낮 `_day` | 노을 `_sunset` | 밤 `_night` |
   |---|---|---|---|
-  | 맑음 sunny | `#8EC5FF` → `#E0F2FF` | `#FFB88C` → `#FF8FA3` | `#1E2A5A` → `#3B4A8C` |
+  | 맑음 sunny | `#8EC5FF` → `#E0F2FF` | `#FFB88C` → `#FFA98A` | `#1E2A5A` → `#3B4A8C` |
   | 흐림 cloudy | `#B8C4D0` → `#E6EBF0` | `#C9A89A` → `#8E8AA3` | `#2E3440` → `#4C566A` |
   | 비 rain | `#7F95A8` → `#C3D0DB` | `#9C8A99` → `#5E6B80` | `#1A222D` → `#33404F` |
-  | 눈 snow | `#DDE8F5` → `#FFFFFF` | `#F2D4DC` → `#C8D3EA` | `#2A3350` → `#56628A` |
+  | 눈 snow | `#DDE8F5` → `#FFFFFF` | `#F2D8CE` → `#C8D3EA` | `#2A3350` → `#56628A` |
 
+- **7.1 Post detail 노을**: 노을 시간대에만 wash 길이 880 → **420**(기본 wash — 페이드가 아래까지 내려오지 않음). 낮 · 밤과 다른 화면은 880 그대로.
 - **전환**: 키가 바뀌면(시간대 또는 날씨 계열) 새 배경이 1초 동안 위에 페이드 인(`FadingMoodGradient`).
 - **글자 · 아이콘**: 배경 대비로 자동(theme/washInk) — 밤 배경은 흰색 계열(fg/on-photo …). 날씨 모션(WeatherMoodLayer)의 밤 = 밤 시간대(또는 clear-night).
 - 날씨 아이콘 · 3D 아이콘 · 옹이(다람쥐) 그림은 시간대와 상관없이 그대로. 1.1 Splash · 1.2 Sign in 하늘(LAUNCH_SKY)도 그대로.

@@ -108,9 +108,11 @@ export function useScreenInk(at: number) {
  * 7.1 Post detail): that wash also carries my weather's motion (WeatherMoodLayer) — paused while the screen is not
  * focused or the app is in the background, hidden when there is no weather reading (2.6).
  */
-export function ScreenWash({ wash, local = false, motion = false }: { wash: WashScroll; local?: boolean; motion?: boolean }) {
+/** `shortSunset` (7.1 Post detail): at sunset the wash stops at the standard 420 instead of fading on to 880. */
+export function ScreenWash({ wash, local = false, motion = false, shortSunset = false }: { wash: WashScroll; local?: boolean; motion?: boolean; shortSunset?: boolean }) {
   const { scheme } = useTheme();
-  const { on, backdrop, bgKey } = useScreenWeather();
+  const { on, backdrop, bgKey, phase } = useScreenWeather();
+  const washHeight = shortSunset && phase === 'sunset' ? WASH_BASE_HEIGHT : WASH_LONG_HEIGHT;
   const logoInk = useWashInk(on ? backdrop : null, 0.12, WASH_OPACITY);
   const look = useWashLook();
   const focused = useSharedValue(false);
@@ -125,8 +127,8 @@ export function ScreenWash({ wash, local = false, motion = false }: { wash: Wash
     <>
       <StatusBar style={logoInk ? logoInk.bar : scheme === 'dark' ? 'light' : 'dark'} />
       {local && on ? (
-        <Animated.View pointerEvents="none" style={[styles.wash, wash.style]}>
-          <FadingMoodGradient id={bgKey} spec={backdrop} opacity={look.opacity} base={look.base} extend={WASH_LONG_HEIGHT / WASH_BASE_HEIGHT} />
+        <Animated.View pointerEvents="none" style={[styles.wash, { height: washHeight }, wash.style]}>
+          <FadingMoodGradient id={bgKey} spec={backdrop} opacity={look.opacity} base={look.base} extend={washHeight / WASH_BASE_HEIGHT} />
           {motion ? <LocalMotion /> : null}
         </Animated.View>
       ) : null}
