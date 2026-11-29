@@ -7,7 +7,7 @@ import Animated, {
   Easing, Extrapolation, interpolate, makeMutable, useAnimatedStyle, useReducedMotion, useSharedValue, withSpring, withTiming, type SharedValue,
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Defs, LinearGradient, Stop } from 'react-native-svg';
+import Svg, { Circle, Defs, LinearGradient, Stop } from 'react-native-svg';
 import { elevation, gradients, iconStroke, radius, useTheme, withAlpha } from '../theme';
 import { GlassSurface } from './GlassSurface';
 import { Text } from './Text';
@@ -164,12 +164,25 @@ export function TabBar({ active, progress, onTab, onCreate }: Props) {
           ))}
         </View>
       </View>
-      <View style={[styles.fab, elevation['Elevation/3 Float'], { borderColor: color('border/default'), left: width - SIDE - EXP.fab }]}>
-        {/* Black glass (static/ink 85 %, like the Follow button), white + on top. */}
-        <GlassSurface tint="static/ink" glassAlpha={0.85} fallbackAlpha={0.85} blur={20} />
-        <Pressable accessibilityRole="button" accessibilityLabel={t('home.tabs.share')} onPress={onCreate} style={styles.center}>
-          <Plus size={24} strokeWidth={2} absoluteStrokeWidth color={color('static/white')} />
-        </Pressable>
+      {/* Shadow on the outer circle, glass clipped inside it — a shadow on the clipping view itself is cut away on iOS,
+          which left the black circle without an edge. */}
+      <View style={[styles.fab, elevation['Elevation/3 Float'], { left: width - SIDE - EXP.fab }]}>
+        <View style={[styles.fabGlass, { borderColor: color('glass/stroke') }]}>
+          {/* Black glass (static/ink 92 %), a light rim (glass/stroke, 1) and a soft top highlight so the circle reads clearly. */}
+          <GlassSurface tint="static/ink" glassAlpha={0.92} fallbackAlpha={0.92} blur={20} />
+          <Svg pointerEvents="none" style={StyleSheet.absoluteFill} viewBox="0 0 62 62">
+            <Defs>
+              <LinearGradient id="fab-light" x1="0" y1="0" x2="0" y2="1">
+                <Stop offset="0" stopColor={color('static/white')} stopOpacity={0.28} />
+                <Stop offset="0.5" stopColor={color('static/white')} stopOpacity={0} />
+              </LinearGradient>
+            </Defs>
+            <Circle cx={31} cy={31} r={31} fill="url(#fab-light)" />
+          </Svg>
+          <Pressable accessibilityRole="button" accessibilityLabel={t('home.tabs.share')} onPress={onCreate} style={styles.center}>
+            <Plus size={24} strokeWidth={2} absoluteStrokeWidth color={color('static/white')} />
+          </Pressable>
+        </View>
       </View>
     </Animated.View>
   );
@@ -326,5 +339,6 @@ const styles = StyleSheet.create({
   item: { flex: 1, height: 54, borderRadius: radius.full, alignItems: 'center', justifyContent: 'center' },
   look: { alignItems: 'center', justifyContent: 'center', gap: 2 },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  fab: { position: 'absolute', top: BOTTOM - EXP.fab, width: EXP.fab, height: EXP.fab, borderRadius: radius.full, borderWidth: 0.5, overflow: 'hidden' },
+  fab: { position: 'absolute', top: BOTTOM - EXP.fab, width: EXP.fab, height: EXP.fab, borderRadius: radius.full },
+  fabGlass: { flex: 1, borderRadius: radius.full, borderWidth: 1, overflow: 'hidden' },
 });

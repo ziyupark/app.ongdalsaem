@@ -4,6 +4,7 @@
 
 ## v1.8.8 — 2026-11-29
 
+- **CreateFAB 원 윤곽 또렷하게**: 검정 glass 85 % → **92 %**, 테두리 0.5 border/default(검정 위에서 안 보임) → **1 glass/stroke**(흰색 32 %), 위쪽 빛(흰색 28 % → 가운데 0) 추가. 그림자를 바깥 원으로 옮김(전: 잘라 내는 같은 뷰에 있어 iOS에서 그림자가 안 보였음)
 - **5.1 타이머 끝난 상태 = 검정**: 초록(큰 링 · 00:00 fg/success, Running 카드 테두리 · 작은 링 · Done 배지 세이지 fg/done · bg/success-subtle) → **fg/default**(큰 링 · 00:00 · 작은 링 · 테두리 · Done 글자), Done 배지 bg/inverse + fg/inverse. **Reset all 글자** fg/secondary → **static/white**
 - **TabBar 캡슐 · CreateFAB = glass**: 캡슐 블러 60 + glass/surface → `GlassSurface`(iOS 26+ 시스템 글래스, glass/surface 60 % 틴트 · 그 밖은 전과 같음). FAB 단색 bg/kick → **검정 glass static/ink 85 %**(Follow 버튼과 같음, 흰 `+` 그대로)
 - **6.1 Profile 설정 버튼 = 흰색 glass 원**: IconButton Soft → 알림 벨과 같은 40 원 흰색 glass(static/white 60 %) + `settings` 20 static/ink
