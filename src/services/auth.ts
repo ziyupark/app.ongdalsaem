@@ -102,7 +102,7 @@ export async function signInWithDevTestAccount(): Promise<SignInResult> {
   return { status: 'signed-in', userId: data.user.id, suggestedName: nameFromMetadata(data.user.user_metadata) };
 }
 
-/** DEV ONLY — clears the display name so the next launch runs 1.3 → 1.4 again for the same account. */
+/** DEV ONLY — clears the display name so the next launch runs onboarding again for the same account. */
 export async function resetOnboardingForDev() {
   if (!__DEV__) return;
   const { data } = await supabase.auth.getUser();

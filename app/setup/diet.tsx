@@ -10,9 +10,29 @@ import { Text } from '../../src/components/Text';
 import { TopBar } from '../../src/components/TopBar';
 import { hasDietPrefs, NO_DIET } from '../../src/lib/allergens';
 import { saveDietPrefs, type DietPrefs } from '../../src/lib/dietPrefs';
+import { refreshHere } from '../../src/lib/useHere';
+import { requestDeviceLocation, reverseGeocodeCity } from '../../src/services/location';
+import { saveLocationChoice } from '../../src/services/profile';
 import { space, useTheme } from '../../src/theme';
 
-/** Onboarding diet & allergies (optional, after taste, before 1.4 Location). Skip = nothing saved. */
+/**
+ * Saves the location choice made on 1.2 Sign in (no separate location step): permission given → device city,
+ * otherwise location off (Home opens in 2.5). Only the city is stored; coordinates never leave the device.
+ */
+async function saveSignInLocation(): Promise<boolean> {
+  const coords = await requestDeviceLocation();
+  if (!coords) {
+    await saveLocationChoice({ locationEnabled: false }).catch(() => undefined);
+    refreshHere();
+    return false;
+  }
+  const place = await reverseGeocodeCity(coords);
+  await saveLocationChoice({ city: place?.city, country: place?.country, locationEnabled: true }).catch((e) => { if (__DEV__) console.warn('[location]', e); });
+  refreshHere();
+  return true;
+}
+
+/** Onboarding diet & allergies (optional, after taste, before 1.5 Daily pick time). Skip = nothing saved. */
 export default function DietStep() {
   const insets = useSafeAreaInsets();
   const { color, scheme } = useTheme();
@@ -21,21 +41,29 @@ export default function DietStep() {
   const [saving, setSaving] = useState(false);
   const [failed, setFailed] = useState(false);
 
-  const next = () => router.push('/setup/location');
+  /** Next onboarding step (1.5 daily pick time); `location-off` is passed on to Home. */
+  const next = async () => {
+    const located = await saveSignInLocation();
+    router.push({ pathname: '/setup/notify', params: located ? {} : { state: 'location-off' } });
+  };
+  const skip = async () => {
+    if (saving) return;
+    setSaving(true);
+    try { await next(); } finally { setSaving(false); }
+  };
   const submit = async () => {
     if (saving) return;
-    if (!hasDietPrefs(value)) { next(); return; }
     setSaving(true);
     setFailed(false);
     try {
-      await saveDietPrefs(value);
-      next();
+      if (hasDietPrefs(value)) await saveDietPrefs(value);
     } catch (e) {
       if (__DEV__) console.warn('[diet-setup]', e);
       setFailed(true);
-    } finally {
       setSaving(false);
+      return;
     }
+    try { await next(); } finally { setSaving(false); }
   };
 
   const bottom = Math.max(insets.bottom, space[24]) + space[10];
@@ -45,7 +73,7 @@ export default function DietStep() {
       <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
       <View style={styles.bar}>
         <TopBar onBack={() => router.back()} backLabel={t('common.back')} />
-        <Button label={t('taste.skip')} variant="Ghost" size="S" onPress={next} style={styles.skip} />
+        <Button label={t('taste.skip')} variant="Ghost" size="S" onPress={skip} disabled={saving} style={styles.skip} />
       </View>
       <ScrollView contentContainerStyle={{ paddingBottom: 56 + space[40] + bottom }}>
         <View style={styles.heading}>

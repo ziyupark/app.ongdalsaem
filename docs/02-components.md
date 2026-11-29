@@ -70,7 +70,7 @@ Lucide + 커스텀 `acorn` · `acorn-color` · `heart-filled`(v1 미사용). 목
 | 컴포넌트 | ID | Props (T=text, B=boolean, I=instance swap, V=variant) | 구현 메모 |
 |---|---|---|---|
 | StatusBar | 6:286 | Tone V[Dark/Light] | 시스템 영역(44). 구현 시 SafeArea |
-| **TopBar** | 12:224 | Title T · Type V[Large/Inline/Overlay] · Show action B(기본 On) | Large = 좌측 대형 타이틀(탭 루트), Inline = 뒤로가기+가운데 타이틀, Overlay = 사진 위 Glass 버튼. **Show action Off** = 오른쪽 버튼만 숨기고 자리(Inline 40×40)는 유지해 제목이 가운데에 머문다. 기능 없는 `more`는 두지 않는다: 1.3 · 1.4 · 8.2a · 8.2d · 9.x는 Off |
+| **TopBar** | 12:224 | Title T · Type V[Large/Inline/Overlay] · Show action B(기본 On) | Large = 좌측 대형 타이틀(탭 루트), Inline = 뒤로가기+가운데 타이틀, Overlay = 사진 위 Glass 버튼. **Show action Off** = 오른쪽 버튼만 숨기고 자리(Inline 40×40)는 유지해 제목이 가운데에 머문다. 기능 없는 `more`는 두지 않는다: 1.3 · 8.2a · 8.2d · 9.x는 Off |
 | **TabBar** | 12:182 | Active V[Home/Community/Timer/Profile] · State V[Expanded] | §3.1(Liquid Glass)과 같음. 유리 캡슐 286×62(glass/surface glass — iOS 26+ 시스템 글래스 60 %, 그 밖 블러 60 + glass/surface · 0.5 border/default · Surface/Glass bar) + **CreateFAB** 62, 간격 10. 활성 알약 54(눌린 회색 glass: fg/default 7 % · 0.5 fg/default 8 % 테두리 · 위 안쪽 그림자 · 아래 흰 하이라이트 · 그림자 없음), 라벨 활성 fg/accent · 비활성 fg/default |
 | Home Indicator | 6:291 | Tone V[Dark/Light] | 시스템 영역(34) |
 | Flow Top Bar | 132:4918 | 단계 텍스트 T | 공유 플로우 상단(닫기/뒤로 + "Step n of 3" + Next) |
@@ -189,7 +189,7 @@ map copy corner-up-right arrow-down send fish grip-vertical
 custom: acorn(라인) · acorn-color(컬러) · heart-filled(채운 하트, v1 미사용 — Action Count Like 변형이 참조)
 ```
 - 앱 코드는 Lucide 라이브러리를 그대로 쓰므로, Figma에 없는 아이콘(예: `cloud-moon` · `calendar`)도 코드에서는 필요할 때 쓸 수 있다. 새로 쓰면 이 목록과 Figma에 추가한다
-- 앱에서 Figma 목록 밖으로 쓰는 아이콘: `notebook-pen`(6.x Diary 탭) · `shield-check`(1.4 Why 박스) · `check`(1.3b 취향 카드). `bookmark` · `message-circle`은 Figma 3:42 · 3:50의 새 모양을 앱 커스텀 아이콘으로 옮겨 쓴다(bookmark 14×18, 둥근 말풍선)..
+- 앱에서 Figma 목록 밖으로 쓰는 아이콘: `notebook-pen`(6.x Diary 탭) · `check`(1.3b 취향 카드). `bookmark` · `message-circle`은 Figma 3:42 · 3:50의 새 모양을 앱 커스텀 아이콘으로 옮겨 쓴다(bookmark 14×18, 둥근 말풍선)..
 ```
 기본 크기 20–24.
 
