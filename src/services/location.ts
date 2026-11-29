@@ -22,18 +22,25 @@ export async function hasLocationPermission() {
   }
 }
 
-/** Asks for permission (system prompt) and returns coarse coordinates, or null when denied / unavailable. */
+/**
+ * Asks for permission (system prompt) and returns coarse coordinates, or null when denied / unavailable.
+ * Right after "Allow" on the system prompt, iOS often has no fix yet and the first position request fails — so it
+ * tries once more, then the last known position, instead of reporting "no location" (which needed a second tap).
+ */
 export async function requestDeviceLocation(): Promise<Coordinates | null> {
   try {
     const { status } = await Location.requestForegroundPermissionsAsync();
     if (status !== Location.PermissionStatus.GRANTED) return null;
     if (!(await Location.hasServicesEnabledAsync())) return null;
-    const position = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Low });
-    return { latitude: position.coords.latitude, longitude: position.coords.longitude };
   } catch {
     return null;
   }
+  const position = (await currentPosition()) ?? (await wait(800).then(currentPosition)) ?? (await Location.getLastKnownPositionAsync().catch(() => null));
+  return position ? { latitude: position.coords.latitude, longitude: position.coords.longitude } : null;
 }
+
+const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+const currentPosition = () => Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Low }).catch(() => null);
 
 /**
  * Ward-level names (one step under the city): 구/군 · 区/區 · -ku · District/Borough/Ward · Bezirk · Arrondissement ·
