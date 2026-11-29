@@ -4,6 +4,7 @@
 
 ## v1.8.8 — 2026-11-29
 
+- **대기질 문구 상자 배경 bg/default → bg/subtle**([1281:20225](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=1281-20225)): 라이트 흰색(#FFFFFF) · 다크 #1B1C22(전: 베이지 · #121318)
 - **3.7 Ask the neighborhood Post question 위치**: 아래 고정(키보드와 함께 올라와 질문 칸을 가림) → 질문 칸 바로 아래 본문 흐름 안(안내 박스 위)
 - **4.1 Trending tags Food Card Row ⋯ 삭제**: 북마크 오른쪽에 보이던 ⋯ 제거(신고·차단은 7.1에서)
 - **대기질 문구 `{menu}` = Weather card Now 요리**: 요리 방식(`cooking_methods`)이 저장된 게시물이 없어 늘 fallback 문장만 나오던 것 → Now 슬롯 요리 이름을 넣는다(등급과 요리 방식이 부딪히면 동네 인기 요리 목록 → fallback). Refresh로 Now가 바뀌면 문장도 다시 고름
