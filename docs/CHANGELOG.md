@@ -4,6 +4,7 @@
 
 ## v1.8.8 — 2026-11-29
 
+- **5.1 큰 링 시간 · 음식 이름 글자색 = 헤더 날씨 제목과 같음**: 항상 fg/default(밤 배경에서 검정이라 안 보임) → 헤더 제목과 같은 wash 잉크 — 밤 배경이면 흰색. 끝남 배지 Overline도 같은 잉크의 muted. 아래 Running 카드 글자는 그대로
 - **6.1–6.3 프로필 탭 글자(Dishes · Diary · Saved)색 = 헤더 날씨 제목과 같음**: 항상 fg/default · fg/muted(밤 배경에서 검정이라 안 보임) → 헤더 제목과 같은 wash 잉크(선택 strong · 미선택 muted) — 밤 배경이면 흰색
 - **4.1 Explore · 4.4 Table 탭 제목 글자색 = 헤더 날씨 제목과 같음**("Today’s Pick" · "Neighbor’s Table"): 항상 fg/default(밤 배경에서 검정이라 안 보임) → 헤더 제목과 같은 wash 잉크 — 밤 배경이면 흰색(fg/on-photo), 아니면 fg/default
 - **탭바 활성 알약 = 눌린 옅은 회색 glass**: bg/accent-subtle 82 % + glass/stroke-strong + Elevation/1(떠 있는 칩, 배경과 구분이 잘 안 됨) → fg/default 7 % 회색 glass + 0.5 fg/default 8 % 테두리 + 위 안쪽 그림자 + 아래 흰 하이라이트, 그림자 없음(눌린 느낌). Figma에는 아직 없음

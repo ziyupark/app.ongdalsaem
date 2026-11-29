@@ -8,7 +8,7 @@ import { Alert, Pressable, ScrollView, StyleSheet, View, type NativeScrollEvent,
 import { Chip } from '../Chip';
 import { GlassSurface } from '../GlassSurface';
 import { Icon } from '../Icon';
-import { ScreenHeader, ScreenWash } from '../ScreenHeader';
+import { HEADER_TEXT_AT, ScreenHeader, ScreenWash, useScreenInk } from '../ScreenHeader';
 import { TimerSheet } from '../share/TimerSheet';
 import { goTab, TabBar, useTabBarScroll, type TabKey } from '../TabBar';
 import { Text } from '../Text';
@@ -52,6 +52,8 @@ const PRESETS = [
  */
 export function KitchenTimerScreen({ onBack }: { onBack?: () => void } = {}) {
   const { color } = useTheme();
+  // The big time and the food name take the header weather title's ink (white on night backgrounds).
+  const ink = useScreenInk(HEADER_TEXT_AT);
   const { t } = useTranslation();
   const timers = useTimers();
   // Ticks only while some timer has an end time (running or just finished) — no per-second re-render otherwise.
@@ -221,15 +223,15 @@ export function KitchenTimerScreen({ onBack }: { onBack?: () => void } = {}) {
           >
             {/* mid 20:799 — the time, centred. 5.2 finished (676:22872): 00:00 in fg/default → 25 → Overline "DONE" (fg/muted). */}
             <View style={[styles.mid, done && styles.midDone]}>
-              <Text variant="Numeric/Timer" color="fg/default" numberOfLines={1} style={[styles.tabular, left >= 3600 && styles.timeHours]}>{fmt(left)}</Text>
-              {done ? <Text variant="Overline" color="fg/muted">{t('timer.doneBadge')}</Text> : null}
+              <Text variant="Numeric/Timer" color={ink?.strong ?? 'fg/default'} numberOfLines={1} style={[styles.tabular, left >= 3600 && styles.timeHours]}>{fmt(left)}</Text>
+              {done ? <Text variant="Overline" color={ink?.muted ?? 'fg/muted'}>{t('timer.doneBadge')}</Text> : null}
             </View>
           </TimerRing>
           </View>
           </GestureDetector>
           {food ? (
             <View style={[styles.foodPill, { backgroundColor: color('glass/fill') }]}>
-              <MarqueeText variant="Display/Quote" text={food} />
+              <MarqueeText variant="Display/Quote" color={ink?.strong ?? 'fg/default'} text={food} />
             </View>
           ) : null}
           {featured ? (
