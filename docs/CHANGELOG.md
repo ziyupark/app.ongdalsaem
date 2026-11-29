@@ -4,6 +4,7 @@
 
 ## v1.8.8 — 2026-11-29
 
+- **TabBar 캡슐 · CreateFAB = glass**: 캡슐 블러 60 + glass/surface → `GlassSurface`(iOS 26+ 시스템 글래스, glass/surface 60 % 틴트 · 그 밖은 전과 같음). FAB 단색 bg/kick → **bg/kick 85 % glass**(흰 `+` 그대로)
 - **6.1 Profile 설정 버튼 = 흰색 glass 원**: IconButton Soft → 알림 벨과 같은 40 원 흰색 glass(static/white 60 %) + `settings` 20 static/ink
 - **헤더 알림 벨 = 흰색 glass 원**: IconButton Soft(bg/subtle + Elevation/1) → 검색 버튼과 같은 40 원 흰색 glass(static/white 60 %) + `bell` 20 static/ink, 안 읽은 점 그대로(Home · Community · Timer). 코드 `IconButton` `glass`
 - **5.1 Timer 탭 헤더 오른쪽에 알림 벨**: 빈 40 자리 → `bell`(Home · Community와 같음, 안 읽은 점 · 누르면 2.8). 게시물에서 연 타이머(뒤로 버튼 있는 화면)는 그대로 빈 자리

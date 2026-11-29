@@ -1,4 +1,3 @@
-import { BlurView } from 'expo-blur';
 import { router, useFocusEffect, type EffectCallback, type Href } from 'expo-router';
 import { Home, Plus, Timer, User, Users, type LucideIcon } from './icons/ongdal';
 import { useCallback, useEffect, useRef } from 'react';
@@ -10,6 +9,7 @@ import Animated, {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Defs, LinearGradient, Stop } from 'react-native-svg';
 import { elevation, gradients, iconStroke, radius, useTheme, withAlpha } from '../theme';
+import { GlassSurface } from './GlassSurface';
 import { Text } from './Text';
 
 export type TabKey = 'home' | 'community' | 'timer' | 'profile';
@@ -144,8 +144,8 @@ export function TabBar({ active, progress, onTab, onCreate }: Props) {
   return (
     <Animated.View pointerEvents="box-none" style={[styles.area, { bottom: insets.bottom - 34 }, slide]}>
       <View style={[styles.bar, elevation['Elevation/3 Float'], { borderColor: color('border/default'), width: barW }]}>
-        <BlurView intensity={60} tint="light" style={StyleSheet.absoluteFill} />
-        <View style={[StyleSheet.absoluteFill, { backgroundColor: color('glass/surface') }]} />
+        {/* Glass capsule: system liquid glass on iOS 26+ (glass/surface 60 %), else blur 60 + glass/surface as before. */}
+        <GlassSurface tint="glass/surface" glassAlpha={0.6} blur={60} />
         <View style={styles.items}>
           <Animated.View
             pointerEvents="none"
@@ -164,7 +164,9 @@ export function TabBar({ active, progress, onTab, onCreate }: Props) {
           ))}
         </View>
       </View>
-      <View style={[styles.fab, elevation['Elevation/3 Float'], { backgroundColor: color('bg/kick'), borderColor: color('border/default'), left: width - SIDE - EXP.fab }]}>
+      <View style={[styles.fab, elevation['Elevation/3 Float'], { borderColor: color('border/default'), left: width - SIDE - EXP.fab }]}>
+        {/* Kick-tinted glass (bg/kick 85 %), white + on top. */}
+        <GlassSurface tint="bg/kick" glassAlpha={0.85} fallbackAlpha={0.85} blur={20} />
         <Pressable accessibilityRole="button" accessibilityLabel={t('home.tabs.share')} onPress={onCreate} style={styles.center}>
           <Plus size={24} strokeWidth={2} absoluteStrokeWidth color={color('static/white')} />
         </Pressable>
