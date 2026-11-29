@@ -42,7 +42,7 @@ export function WeatherCard({ tempC, mood, icon, condition, detail, until, slots
   const { t } = useTranslation();
   const temp = useTemp();
 
-  // Meal timeline interaction: the bg/muted highlight sits on Now; tapping another slot slides it there (260 ms),
+  // Meal timeline interaction: the bg/subtle highlight sits on Now; tapping another slot slides it there (260 ms),
   // then opens that slot's dish. Coming back to Home puts it on Now again.
   const nowIndex = Math.max(0, slots.findIndex((s) => s.isNow));
   const [selected, setSelected] = useState(nowIndex);
@@ -94,10 +94,10 @@ export function WeatherCard({ tempC, mood, icon, condition, detail, until, slots
           <RefreshButton label={t('home.newPicks')} onPress={onRefresh} />
         </View>
         <View style={styles.timeline} onLayout={(e) => setRowW(e.nativeEvent.layout.width)}>
-          {/* Sliding slot highlight — a glass chip (Figma slot fill bg/muted 45 % + Surface/Liquid glass slot). */}
+          {/* Sliding slot highlight — a glass chip (Figma slot fill bg/subtle 100 % + Surface/Liquid glass slot). */}
           {slotW ? (
             <Animated.View pointerEvents="none" style={[styles.highlight, highlight]}>
-              <GlassSurface tint="bg/muted" glassAlpha={0.45} fallbackAlpha={0.45} blur={20} />
+              <GlassSurface tint="bg/subtle" glassAlpha={1} fallbackAlpha={1} />
             </Animated.View>
           ) : null}
           {slots.map((s, i) => (
@@ -109,7 +109,7 @@ export function WeatherCard({ tempC, mood, icon, condition, detail, until, slots
   );
 }
 
-/** Meal Slot 131:4280 — label (Caption Strong, centred) → thumb 74 (empty: plus 36) → Weather Tag (icon 18 · Body/L temp). Active = fg/default label on the sliding bg/muted highlight. */
+/** Meal Slot 131:4280 — label (Caption Strong, centred) → thumb 74 (empty: plus 36) → Weather Tag (icon 18 · Body/L temp). Active = fg/default label on the sliding bg/subtle highlight. */
 function MealSlot({ slot, active, onPress }: { slot: SlotView; active: boolean; onPress: () => void }) {
   const { color } = useTheme();
   const { t } = useTranslation();

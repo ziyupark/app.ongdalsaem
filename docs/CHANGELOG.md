@@ -4,6 +4,7 @@
 
 ## v1.8.8 — 2026-11-29
 
+- **끼니 슬롯 강조(slot glass) 변경**([136:4513](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=136-4513)): 면 bg/muted 45 % → **bg/subtle 100 %**(라이트 흰색), 효과 스타일 Surface/Liquid glass slot 깊이 10 → **21**, 서리 4 → **13**, 퍼짐 0.07. 코드 `GlassSurface` tint bg/subtle · 불투명
 - **대기질 문구 상자 배경 bg/default → bg/subtle**([1281:20225](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=1281-20225)): 라이트 흰색(#FFFFFF) · 다크 #1B1C22(전: 베이지 · #121318)
 - **3.7 Ask the neighborhood Post question 위치**: 아래 고정(키보드와 함께 올라와 질문 칸을 가림) → 질문 칸 바로 아래 본문 흐름 안(안내 박스 위)
 - **4.1 Trending tags Food Card Row ⋯ 삭제**: 북마크 오른쪽에 보이던 ⋯ 제거(신고·차단은 7.1에서)
