@@ -11,6 +11,7 @@ import { DietForm } from '../../src/components/settings/DietForm';
 import { SetupBackdrop } from '../../src/components/setup/SetupBackdrop';
 import { Text } from '../../src/components/Text';
 import { TopBar } from '../../src/components/TopBar';
+import { recordAllergyConsent } from '../../src/lib/allergyConsent';
 import { hasDietPrefs, NO_DIET } from '../../src/lib/allergens';
 import { saveDietPrefs, type DietPrefs } from '../../src/lib/dietPrefs';
 import { refreshHere } from '../../src/lib/useHere';
@@ -69,6 +70,8 @@ export default function DietStep() {
     setSaving(true);
     setFailed(false);
     try {
+      // Consent is recorded first (allergy_consent_log), then the allergies are saved.
+      if (hasAllergy) await recordAllergyConsent();
       if (hasDietPrefs(value)) await saveDietPrefs(value);
     } catch (e) {
       if (__DEV__) console.warn('[diet-setup]', e);

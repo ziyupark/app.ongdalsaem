@@ -51,6 +51,7 @@
 - 1.3b와 같은 틀(날씨 무드 하늘 · TopBar + Skip · Display/L "Anything you / stay away from?" + Body/M) → 24 → 식단 칩 그룹 · 알레르기 칩 그룹(Overline 라벨 + Chip, gap 8) · Caption 안내(설정 9.x Diet & allergies와 같은 DietForm) → 40 → **동의 박스 2개**(1363:21586, 좌우 20, gap 20 — **알레르기를 1개 이상 골랐을 때만** 보임) → [고정] Continue.
   - 동의 박스 = Body/M Strong fg/secondary "1. Allergy disclaimer" / "2. Consent to use health data" → 4 → [체크박스 18(radius xs, 1.5 border/strong · 체크 = bg/inverse + 흰 `check` 14) + 8 + Body/M fg/secondary 본문](`diet.consent.*`). 박스 전체를 탭하면 체크/해제(VoiceOver 체크박스).
   - **Continue 켜짐**: 알레르기를 안 골랐으면(식단만 · No restriction만 포함) 바로 켜짐 · 알레르기(기본 · 직접 추가)를 1개 이상 고르면 동의 2개를 **둘 다** 체크해야 켜짐. 알레르기를 모두 해제하면 박스가 숨겨지고 체크도 초기화된다. Skip은 항상 켜짐(저장 없음).
+  - 저장: 알레르기를 골랐으면 Continue 때 **동의 기록**(`allergy_consent_log` — 시각 · 문구 버전 · 앱 언어)을 먼저 남기고 식단 · 알레르기를 저장한다. 실패하면 버튼 위 "Didn’t save — tap Continue to retry."
 - Continue / Skip 때 1.2에서 정한 위치 결과를 저장(권한 있음 → 도시, 없음 → 위치 꺼짐, **여기서는 권한을 묻지 않는다**) → 1.5.
 
 ### 1.4 Location — 삭제(별도 화면 없음)
