@@ -4,6 +4,7 @@
 
 ## v1.8.8 — 2026-11-29
 
+- **4.1 Explore · 4.4 Table 탭 제목 글자색 = 헤더 날씨 제목과 같음**("Today’s Pick" · "Neighbor’s Table"): 항상 fg/default(밤 배경에서 검정이라 안 보임) → 헤더 제목과 같은 wash 잉크 — 밤 배경이면 흰색(fg/on-photo), 아니면 fg/default
 - **탭바 활성 알약 = 눌린 옅은 회색 glass**: bg/accent-subtle 82 % + glass/stroke-strong + Elevation/1(떠 있는 칩, 배경과 구분이 잘 안 됨) → fg/default 7 % 회색 glass + 0.5 fg/default 8 % 테두리 + 위 안쪽 그림자 + 아래 흰 하이라이트, 그림자 없음(눌린 느낌). Figma에는 아직 없음
 - **5.1 큰 링 진행 호 = 오렌지 glass**(단색 Gradient/Dusk → 같은 두께 19 그대로, Gradient/Dusk 88 %로 살짝 비침 + 위쪽 흰 광택(30 % → 55 % 높이에서 0) + 바깥 가장자리 0.75 흰 테두리 50 %). 끝난 상태(검정) · Running 카드 작은 링은 그대로. 코드 `TimerRing` `glassArc`. Figma에는 아직 없음
 - **6.1 · 6.2 프로필 아바타 테두리 = 흰색 glass**(4.4 Table 접시와 같음): 1.2 bg/subtle → 흰색 glass 6(static/white 60 %) + 1 glass/stroke-strong 가장자리. 전체 88 그대로, 사진 76

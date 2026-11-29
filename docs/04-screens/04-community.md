@@ -25,7 +25,7 @@
   1. **ScreenWash + ScreenHeader**(Home과 같은 무드 wash + 날씨 모션 · 로고 · `bell` · 날짜·위치 · 날씨 제목, [02-home](02-home.md) 공통 레이아웃 3 — 네 탭 공통 로고 줄 → 22 → 오버라인 → 13 → 제목, Community는 제목 아래 12)
   2. **UnderlineTabs**(Block · Tabs 1238:16782 — 헤더 아래 **위 14**(헤더 12 + 2) → 탭 43 → 구분선): **Explore**(active) · Table(왼쪽 20, 탭 간격 **16**, 글자 **Title/M** 18/18 — 선택 · 미선택 같은 굵기, 아래 border/default 30 % 줄). 글자색은 wash 55 % 지점 잉크. 한 번 연 탭은 계속 마운트해 둔다(탭을 바꿔도 다시 불러오지 않음).
   3. 본문([1238:16768](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=1238-16768) Frame 48): 위 **21** · 아래 **28**, **섹션 사이 38**. 순서 = Today’s Pick → Popular today → Neighbourhood questions → Trending tags → Special days around the world. (Viral Bites · Explore Together는 Explore에 없다.)
-  4. **Today’s Pick**(좌우 20, gap 16): Display/M **24** "Today’s Pick"(항상 영어, 읽기는 내 언어) → Story Card **350×420**(PhotoCard, padding 24, Card scrim): 오른쪽 위 **⋯**(fg/on-photo, 남의 글일 때 → 신고·차단) · 아래 Statement 요리 이름(2줄) → Body/M 설명(2줄) → Body/S "이름 · 도시 · 시간" + Avatar 40 → Weather Tag · Acorn Tag(도토리 토글). 탭 → 7.1.
+  4. **Today’s Pick**(좌우 20, gap 16): Display/M **24** "Today’s Pick"(항상 영어, 읽기는 내 언어, 글자색 = 헤더 날씨 제목과 같음 — 밤 배경이면 흰색 fg/on-photo, 아니면 fg/default) → Story Card **350×420**(PhotoCard, padding 24, Card scrim): 오른쪽 위 **⋯**(fg/on-photo, 남의 글일 때 → 신고·차단) · 아래 Statement 요리 이름(2줄) → Body/M 설명(2줄) → Body/S "이름 · 도시 · 시간" + Avatar 40 → Weather Tag · Acorn Tag(도토리 토글). 탭 → 7.1.
     - 고르는 규칙(**오늘의 픽**): 공개 게시물 중 **내 지금 날씨와 같은 날씨 + 기온 ±1°C**(`weather_condition` = 내 무드, `temperature_c` 내 기온 −1 ~ +1). 캡션 있는 최근 2일 → 최근 30일 → 캡션 없어도 최신 60개 중 도토리 많은 순. 맞는 게시물이 없거나 날씨를 모르면(위치 꺼짐) 날씨 조건 없이 같은 순서로 고른다.
      - 고르는 규칙: 최근 2일 · 캡션 있는 게시물 중 도토리 최다 → 없으면 최근 30일 → 그래도 없으면 최신 60개 중 도토리 최다(캡션 줄 생략). 섹션이 사라지지 않게 한다.
   5. **Popular today · Neighbourhood questions**(아래 "Our area")
@@ -94,7 +94,7 @@
 
 ### 4.4 Community · Following · Neighbor’s Table — [730:11217](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=730-11217)
 - 4.1과 같은 상단(ScreenHeader + 탭 Explore · **Following**). 세로 스크롤.
-- 제목(Group · Title [813:12215](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=813-12215) — 위 22 · 좌우 20 · 아래 3) **Display/M** "Neighbors’ Table"(항상 영어, Today’s Pick과 같은 자리) → **15**(제목 아래 3 + 6 + 6) → 날짜별 **Table** 카드(좌우 20, 사이 24).
+- 제목(Group · Title [813:12215](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=813-12215) — 위 22 · 좌우 20 · 아래 3) **Display/M** "Neighbors’ Table"(항상 영어, Today’s Pick과 같은 자리 · 같은 글자색 — 밤 배경이면 흰색) → **15**(제목 아래 3 + 6 + 6) → 날짜별 **Table** 카드(좌우 20, 사이 24).
 - **기간 = 최근 2주**(오늘 포함 14일). 오늘 테이블은 항상 맨 위, 그 아래는 게시물이 있는 날만 최신 날짜 순. 제목 = Today's table / Yesterday's table / 날짜.
 - **Table**(730:11437 — **리퀴드 글래스**(Weather Card와 같음: `CardGlass` + 1 glass/stroke-strong 테두리), radius 24, padding 16, gap 16): 헤더(padding 3 6, 양 끝 정렬: 제목 Title/M · **날짜 알약** — 0.6 fg/disabled 테두리, padding 3 8, Caption fg/secondary; 지난 날짜 테이블은 알약 없음) → 접시 3열(gap 16) → 넘치면 **See more**(Caption Strong).
   - 맨 앞 = **내 자리**: 그날 내 게시물(올린 순서대로, 이름 대신 **"My seat"** Caption Strong fg/accent, 1233:11754). 올린 게 없으면 내 자리 없이 이웃 접시만 — **"Place your dish" 빈 접시(730:11395)는 만들지 않는다.**

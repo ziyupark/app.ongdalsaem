@@ -29,6 +29,8 @@ import { WeatherMoodLayer } from './WeatherMoodLayer';
 /** Wash height — the same on Home · Community · Timer · Profile. */
 const WASH_HEIGHT = 420;
 export const WASH_OPACITY = 0.85;
+/** Where the header's date · place and weather title sit in the wash (0–1) — their ink; the Community tab titles use it too. */
+export const HEADER_TEXT_AT = 0.3;
 /** The drawn wash: WASH_OPACITY in light mode, weaker in dark mode (theme/washInk washOpacity), over bg/default. */
 export function useWashLook() {
   const { color, scheme } = useTheme();
@@ -226,7 +228,7 @@ export function ScreenHeader({ right, onBack, onMore, onLogoLongPress, withWeath
   const { forecast: f, on, mood, place, off, here, backdrop } = useScreenWeather();
   const logoInk = useWashInk(on ? backdrop : null, 0.12, WASH_OPACITY);
   // Date · place and the weather title sit about a third of the way down the wash: white on night backgrounds.
-  const textInk = useWashInk(on ? backdrop : null, 0.3, WASH_OPACITY);
+  const textInk = useWashInk(on ? backdrop : null, HEADER_TEXT_AT, WASH_OPACITY);
   const light = !!textInk?.light;
   const [unread, setUnread] = useState(false);
   useFocusEffect(useCallback(() => {

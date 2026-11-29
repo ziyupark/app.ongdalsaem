@@ -10,7 +10,7 @@ import { LoadError } from '../../src/components/LoadError';
 import { OurArea } from '../../src/components/community/Nearby';
 import { upcomingFestive } from '../../src/lib/holidays';
 import { FestiveCard } from '../../src/components/community/FestiveCard';
-import { ScreenHeader, ScreenWash, useScreenInk } from '../../src/components/ScreenHeader';
+import { HEADER_TEXT_AT, ScreenHeader, ScreenWash, useScreenInk } from '../../src/components/ScreenHeader';
 import Animated, {
   scrollTo, useAnimatedRef, useAnimatedScrollHandler, useAnimatedStyle, useReducedMotion, useSharedValue, type SharedValue,
 } from 'react-native-reanimated';
@@ -282,13 +282,15 @@ function Page({ index, width, height, sy, top, active, saved, onHeight, children
 // ------------------------------------------------------------------------------------------------ Explore (4.1 Global + Nearby)
 
 /**
- * Tab hero title (Story of the day · Neighbor’s Table) — Display/M fg/default (Fraunces like the header weather title),
- * always English; screen readers get the local string.
+ * Tab hero title (Story of the day · Neighbor’s Table) — Display/M (Fraunces like the header weather title), in the same
+ * ink as the header's weather title (white on night backgrounds, else fg/default), always English; screen readers get
+ * the local string.
  */
 function HeroTitle({ k }: { k: string }) {
   const { t, i18n } = useTranslation();
   const en = useMemo(() => i18n.getFixedT('en'), [i18n]);
-  return <Text variant="Display/M" accessibilityRole="header" accessibilityLabel={t(k)} numberOfLines={1}>{en(k)}</Text>;
+  const ink = useScreenInk(HEADER_TEXT_AT);
+  return <Text variant="Display/M" color={ink?.strong} accessibilityRole="header" accessibilityLabel={t(k)} numberOfLines={1}>{en(k)}</Text>;
 }
 
 function Global() {
