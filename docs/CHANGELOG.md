@@ -4,6 +4,7 @@
 
 ## v1.8.8 — 2026-11-29
 
+- **검색 버튼 = 모든 탭 같은 자리 · 흰색 glass 원**: 홈에만 있던 맨 `search` 24 → ScreenHeader 공통(Home · Community · Timer · Profile · 다른 요리사 프로필) 40 원 흰색 glass(static/white 60 %) + `search` 20 static/ink, 제목 글자 가운데에 맞춰 6 내림. 2.9 키보드는 화면 이동 애니메이션이 끝난 뒤 열림(전: 이동과 동시 → 끊김)
 - **2.9 Search 새 화면 + 홈 검색 아이콘**: 홈 대제목 줄 오른쪽에 `search` 24 → 2.9(검색 바 pill 48 · 최근 검색 최대 10개(날짜 · 하나 지우기 · Clear all) · 입력 중 제안 · 모든 공개 게시물 결과 그리드 · 0개면 3.3 빈 상태). Figma 프레임은 아직 없음. 새 i18n 키 `search.*`(9개 언어)
 - **댓글 · 답변 작성자 → 프로필**: 7.1 댓글 · 3.8 답변의 아바타 · 이름을 누르면 작성자 프로필(4.5, 내 것 → 6.1 탭)로 이동. 전에는 누를 수 없었음(`CommentRow` `onAuthor`)
 - **노을 wash 핑크 줄임**: sunny_sunset 아래 색 `#FF8FA3` → **`#FFA98A`**(피치), 흐린 원 `#FF9E7A` → `#FFA472` · snow_sunset 위 색 `#F2D4DC` → **`#F2D8CE`**, 흐린 원 `#FBE3E6` → `#FBE6DC`. cloudy · rain 노을은 그대로

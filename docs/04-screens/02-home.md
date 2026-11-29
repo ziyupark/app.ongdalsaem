@@ -11,7 +11,7 @@
    - 헤더 행(높이 40): 좌 Logo(Compact) "ongdalsaem"(길게 누르면 개발용 메뉴), 우 IconButton(Soft, M) `bell`(알림 → **2.8**, 안 읽은 알림이 있으면 6px 점). *Map 버튼 없음.*
    - **22** → **날짜·위치 오버라인**: "Tue, Oct 27 · Mapo, Seoul"(제목과 같은 왼쪽 선).
    - **13** → **대제목** Display/XL 두 톤: "Rainy evening"(날씨 단어 강조 + 시간대는 fg/disabled 톤) — 날씨 무드 + 시간대(morning/afternoon/evening/night) 조합. 시간대 · 날짜는 **날씨 장소의 시계**(OpenWeather `timezone`, 없으면 기기 시계)로 5–12 morning · 12–17 afternoon · 17–21 evening · 그 외 night이고, 분이 바뀔 때마다 다시 계산한다(배경 낮 · 노을 · 밤과 같은 장소 기준). 한 줄, 넘치면 글자 크기를 줄여 맞춘다.
-   - **홈만**: 대제목 줄 오른쪽 끝에 `search` 24(탭 영역 40, 가운데가 위 `bell`과 같은 세로선, 색 = 날짜 오버라인과 같은 wash 잉크) → **2.9 Search**. 제목은 남은 폭에 맞춰 줄어든다.
+   - **대제목 줄 오른쪽 끝 = 검색 버튼**(ScreenHeader 공통 — Home · Community · Timer · Profile · 다른 요리사 프로필 · 위치 꺼짐 상태 모두 같은 자리): 40 원, **흰색 glass**(static/white 60 % + 블러 20, 링 border/default — 프로필 도토리 칩과 같은 면) + `search` 20 static/ink(다크 모드에서도 같은 모양). 가운데가 위 `bell`과 같은 세로선. 세로는 제목 글자 가운데(대문자 높이 중간과 x-height 중간의 사이 — 제목 상자 가운데보다 3 아래, 위 여백 6)에 맞춘다. 누르면 **2.9 Search**. 제목은 남은 폭에 맞춰 줄어든다.
    - 글자색은 **배경 밝기에 따라** 정한다(theme/washInk, wash 30 % 높이의 대비): 낮 · 노을 = fg/default, **밤 배경(그리고 비 · 흐림 노을처럼 어두운 배경)** = 흰색 계열 fg/on-photo. 제목 둘째 단어(시간대)는 **반투명 유리** — 글자 안으로 뒤 wash가 흐리게 비치고(블러 24, 밤은 어두운 블러), 틴트 = wash 잉크의 disabled 단계(fg/disabled, 그 색이 묻히는 배경에서는 fg/muted 등 한 단계 진하게 · 밤은 fg/on-photo-tertiary) 75 %. 로고 · 뒤로 버튼도 wash 밝기에 맞춘 잉크. 상태 바 글자도 같은 규칙.
 4. **Weather card**([136:4716](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=136-4716) — glass/surface + blur, 1px bg/subtle 테두리, Elevation/3, radius 2xl 32, 350×308, padding 위 18 · 좌우 20 · 아래 14, gap 14, 가운데 정렬 — **리퀴드 글래스**: 효과 스타일 Surface/Liquid glass card, 코드 `GlassSurface`; 끼니 슬롯의 움직이는 강조(slot fill [136:4513](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=136-4513)) = bg/subtle 100 % + Surface/Liquid glass slot):
    - 큰 기온 XXL 80 "12°"(padding 위 0 · 좌우 8 · 아래 2) → 4 → 상태 Title/M "Light rain"(3D 아이콘과 같은 말 — 운량 · 어는 비 등, [§2.4](../01-foundations.md) Weather Card 상태 문구. 한 줄, 자리보다 길면 잘리지 않고 **왼쪽으로 흐른다** — 32 pt/s, 바퀴마다 1.2초 멈춤, 끝 뒤 40 띄워 다시 이어짐, Reduce Motion에서는 …로 줄임) → 6 → Body/S 두 줄 "H 14° · L 8°" / "until 9 PM"(줄 간격 2 — 24시간 안에 날씨가 바뀌는 첫 3시간 예보 시각, 맑음 → 맑은 밤은 바뀜으로 치지 않음) → 14 → **3D 날씨 아이콘 64**(우측, 원형 배경 없음 — [§2.4](../01-foundations.md)). 날씨가 없으면 bg/muted 원 + `cloud`.
@@ -143,7 +143,7 @@
 - OS 알림이 꺼져 있으면 9.4와 같은 Inline Banner "Notifications are off in system settings · Turn on"을 맨 위에 둔다.
 
 ### 2.9 Search — (Figma 프레임 없음, 코드 기준)
-- 여는 곳: 홈 대제목 줄 `search`. 푸시 화면, TabBar 없음. 들어오면 키보드가 바로 열린다.
+- 여는 곳: 탭 화면 ScreenHeader 대제목 줄의 검색 버튼(모든 탭 같은 자리). 푸시 화면, TabBar 없음. 키보드는 들어오는 애니메이션이 끝난 뒤 열린다(동시에 열면 화면 이동이 끊겨 보임).
 - **검색 바**(위 safe area + 8, 좌우 20): 높이 48 pill(radius full, bg/muted, 안쪽 좌우 12, gap 8) — `chevron-left` 22(→ Back) · 입력칸 Body/M "Dishes, ingredients, moods" · 글자가 있으면 `x` 18(입력 비움) · `search` 22 fg/accent(검색 실행, Return과 같음).
 - **입력칸이 비었거나 2글자 미만 · 검색 전**: "Recent searches"(Title/S) + 오른쪽 "Clear all"(Body/S fg/muted, 있을 때만) → 행(위아래 12, 구분선 border/default): 36 원(bg/muted) + `clock` 18 · 검색어 Body/L · 날짜(Body/S fg/muted, 언어별 월·일) · `x` 18(하나 지우기). 최대 10개, 기기에만 저장(`search.recent` — 3.4의 Community 최근 검색과 따로). 없으면 "No recent searches yet."
 - **2글자 이상 입력 중**: 제안 행(같은 모양, 원 안 `search`) — 모든 공개 게시물 이름에서 많이 나온 순 5개, 입력한 부분 fg/accent, 오른쪽 "{n} dishes"(Caption fg/muted). 누르면 그 이름으로 검색.

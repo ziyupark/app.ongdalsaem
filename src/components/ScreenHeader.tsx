@@ -16,8 +16,9 @@ import { placeLabel, useHere } from '../lib/useHere';
 import { hasUnread } from '../services/activity';
 import { WASH_BASE_HEIGHT, WASH_LONG_HEIGHT, washScrollY } from '../lib/weatherBackdrop';
 import type { WashScroll } from '../lib/useWashScroll';
-import { BACKDROPS, backdropKey, FX_TIMING, space, useTheme, type ColorToken, type TimeOfDay, type WeatherMood } from '../theme';
+import { BACKDROPS, backdropKey, FX_TIMING, iconRing, radius, space, useTheme, type ColorToken, type TimeOfDay, type WeatherMood } from '../theme';
 import { FROST_OPACITY, useWashInk, washOpacity } from '../theme/washInk';
+import { GlassSurface } from './GlassSurface';
 import { Icon } from './Icon';
 import { IconButton } from './IconButton';
 import { Logo } from './Logo';
@@ -212,10 +213,8 @@ type Right = 'settings' | 'notifications' | 'more' | 'none';
 /**
  * `withWeather`: Home · Profile — title → 20 → the Weather card below. Without it (Community · Timer): 12.
  */
-export function ScreenHeader({ right, onBack, onMore, onLogoLongPress, onSearch, withWeather, profile, backBar }: {
+export function ScreenHeader({ right, onBack, onMore, onLogoLongPress, withWeather, profile, backBar }: {
   right: Right; onBack?: () => void; onMore?: () => void; onLogoLongPress?: () => void; withWeather?: boolean;
-  /** Home: `search` 24 at the end of the weather title row (40 tap area, wash ink) → 2.9 Search. */
-  onSearch?: () => void;
   /** Kept for the profile screens; same spacing as Home (title → 20 → the card). */
   profile?: boolean;
   /** TopBar Type=timer (1219:18314): plain back 40 · centred Compact logo · empty 40, 52 high, px 12 — 5.1_0 from a recipe step. */
@@ -242,6 +241,19 @@ export function ScreenHeader({ right, onBack, onMore, onLogoLongPress, onSearch,
   // The big weather title always shows the English copy; screen readers get the user's language.
   const en = useMemo(() => i18n.getFixedT('en'), [i18n]);
   const part = dayPart(now);
+
+  // Search (2.9) — a 40 white-glass circle at the end of the weather title row, the same place on every tab.
+  const searchBtn = (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={t('search.open')}
+      onPress={() => router.push('/search')}
+      style={({ pressed }) => [styles.searchBtn, { borderColor: color('border/default') }, pressed && { opacity: 0.8 }]}
+    >
+      <GlassSurface tint="static/white" glassAlpha={0.6} fallbackAlpha={0.6} blur={20} />
+      <Icon icon={Search} size={20} color="static/ink" />
+    </Pressable>
+  );
 
   return (
     <View style={[styles.root, withWeather && styles.rootWeather, profile && styles.rootProfile, { paddingTop: insets.top }]}>
@@ -277,7 +289,12 @@ export function ScreenHeader({ right, onBack, onMore, onLogoLongPress, onSearch,
         {off ? (
           <>
             <Text variant="Overline">{t('home.locationOff.overline', { city: city || 'Seoul' })}</Text>
-            <WeatherTitle a={en('home.locationOff.titleA')} b={en('home.locationOff.titleB')} label={`${t('home.locationOff.titleA')}${t('home.locationOff.titleB')}`} />
+            <View style={styles.titleRow}>
+              <View style={styles.flex}>
+                <WeatherTitle a={en('home.locationOff.titleA')} b={en('home.locationOff.titleB')} label={`${t('home.locationOff.titleA')}${t('home.locationOff.titleB')}`} />
+              </View>
+              {searchBtn}
+            </View>
           </>
         ) : (
           <>
@@ -286,11 +303,7 @@ export function ScreenHeader({ right, onBack, onMore, onLogoLongPress, onSearch,
               <View style={styles.flex}>
                 <WeatherTitle light={light} frost={textInk?.disabled} a={f ? `${en(`home.titleMood.${mood}`)} ` : ''} b={en(`home.dayPart.${part}`)} label={`${f ? `${t(`home.titleMood.${mood}`)} ` : ''}${t(`home.dayPart.${part}`)}`} />
               </View>
-              {onSearch ? (
-                <Pressable accessibilityRole="button" accessibilityLabel={t('search.open')} onPress={onSearch} hitSlop={space[8]} style={({ pressed }) => [styles.slotCenter, pressed && styles.pressed]}>
-                  <Icon icon={Search} size={24} color={textInk?.strong ?? 'fg/default'} />
-                </Pressable>
-              ) : null}
+              {searchBtn}
             </View>
           </>
         )}
@@ -312,7 +325,10 @@ const styles = StyleSheet.create({
   titleBlock: { paddingTop: 22, gap: 13 },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: space[8] },
   flex: { flex: 1 },
-  pressed: { opacity: 0.5 },
+  // Same 40 circle + ring as the bell (IconButton Soft M), white glass (static/white 60 %, like the profile acorn chip).
+  // Centred on the title's letters, not its box: Display/XL's box centre is the capital-height middle (baseline 41 of 49,
+  // caps 32), but the lowercase-heavy title reads lower — the middle of caps and x-height (x 22) is 3 below, so 6 on top.
+  searchBtn: { width: 40, height: 40, borderRadius: radius.full, borderWidth: iconRing, overflow: 'hidden', alignItems: 'center', justifyContent: 'center', marginTop: space[6] },
   // Title → 20 → the Weather card — Home and Profile alike (card at y 212 in 2.1 · 6.1).
   rootWeather: { paddingBottom: space[20] },
   rootProfile: { paddingBottom: space[20] },

@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { router } from 'expo-router';
+import { router, useNavigation } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Keyboard, Pressable, ScrollView, StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
@@ -22,7 +22,7 @@ type Dishes = Awaited<ReturnType<typeof fetchNearby>>;
 /**
  * 2.9 Search (Home → `search` in the weather title row). Search bar: pill 48 bg/muted — back `chevron-left` · field ·
  * clear `x` · `search` fg/accent (submit). Empty field → RECENT SEARCHES (max 10, on the device: clock in a 36 bg/muted
- * circle · term · date · `x`; Clear all). Typing 2+ letters → suggestions from every public dish name. Submit → Dish grid
+ * circle · term · date · `x`; Clear all). Typing 2+ letters → suggestions from every public dish name. Keyboard opens after the push animation. Submit → Dish grid
  * of every public dish matching name · description · mood tag, or 3.3-style no results.
  */
 export default function SearchScreen() {
@@ -38,6 +38,15 @@ export default function SearchScreen() {
   const [suggest, setSuggest] = useState<{ name: string; n: number }[]>([]);
   const [dishes, setDishes] = useState<Dishes | null>(null);
 
+  // Open the keyboard once the push animation has finished: autoFocus raised it during the slide-in, and the two
+  // animations together made the transition stutter.
+  const navigation = useNavigation();
+  useEffect(() => {
+    const focus = () => input.current?.focus();
+    const off = navigation.addListener('transitionEnd' as never, (e: { data?: { closing?: boolean } }) => { if (!e.data?.closing) focus(); });
+    const fallback = setTimeout(focus, 600);
+    return () => { off(); clearTimeout(fallback); };
+  }, [navigation]);
   useEffect(() => {
     AsyncStorage.getItem(RECENT_KEY).then((v) => v && setRecent(JSON.parse(v))).catch(() => undefined);
   }, []);
@@ -87,7 +96,6 @@ export default function SearchScreen() {
           placeholder={t('search.placeholder')}
           placeholderTextColor={color('fg/muted')}
           returnKeyType="search"
-          autoFocus
           autoCorrect={false}
           style={[fieldText, styles.flex, { color: color('fg/default') }]}
         />
