@@ -4,7 +4,8 @@ import { ChevronLeft, MoreHorizontal } from '../icons/ongdal';
 import { Bookmark, MessageCircle, Share } from '../icons/ongdal';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { FlatList, Pressable, StyleSheet, useWindowDimensions, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import Animated, { useAnimatedScrollHandler, type SharedValue } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { radius, space, useTheme, type ColorToken } from '../../theme';
 import { AcornIcon } from '../AcornIcon';
@@ -40,8 +41,8 @@ type Props = {
   top?: ReactNode;
   /** Extra space under the content (8.3 fixed share bar). */
   bottomInset?: number;
-  /** Vertical scroll offset — drives the weather wash behind the screen (7.1). */
-  onScrollY?: (y: number) => void;
+  /** Vertical scroll offset, written on the UI thread — drives the weather wash behind the screen (7.1). */
+  scrollY?: SharedValue<number>;
   /** Inks for the back button and cook row when they sit on the weather wash (theme/washInk). */
   topInk?: { strong: ColorToken; muted: ColorToken; secondary: ColorToken; light?: boolean };
 };
@@ -54,14 +55,15 @@ const MEDIA_INSET = space[20];
  * 7.1 Post detail (Figma 601:12935) — Cook row → photos 350×402 r32 (Weather Tag + counter) → actions → title (Display/L) · caption
  * → tags → recipe → action bar → comments → More from.
  */
-export function PostView({ dish, given, saved, onAcorn, onComments, onShare, onSave, onMore, onAuthor, onBack, onStartTimer, onAddedToShopping, actionBar, comments, more, scrollToComments, banner, top, bottomInset, onScrollY, topInk }: Props) {
+export function PostView({ dish, given, saved, onAcorn, onComments, onShare, onSave, onMore, onAuthor, onBack, onStartTimer, onAddedToShopping, actionBar, comments, more, scrollToComments, banner, top, bottomInset, scrollY, topInk }: Props) {
   const { width: screenW } = useWindowDimensions();
   const width = screenW - MEDIA_INSET * 2;
   const insets = useSafeAreaInsets();
   const { color } = useTheme();
   const { t } = useTranslation();
   const [page, setPage] = useState(0);
-  const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  const scroll = useRef<React.ComponentRef<typeof Animated.ScrollView>>(null);
+  const onScroll = useAnimatedScrollHandler({ onScroll: (e) => { if (scrollY) scrollY.value = e.contentOffset.y; } });
   const commentsY = useRef(0);
   const tags = useDishTags(dish);
   const total = dish.photos.length;
@@ -75,7 +77,7 @@ export function PostView({ dish, given, saved, onAcorn, onComments, onShare, onS
   const onPage = (e: NativeSyntheticEvent<NativeScrollEvent>) => setPage(Math.round(e.nativeEvent.contentOffset.x / width));
 
   return (
-    <ScrollView ref={scroll} onScroll={onScrollY ? (e) => onScrollY(e.nativeEvent.contentOffset.y) : undefined} scrollEventThrottle={16} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets contentContainerStyle={{ paddingTop: insets.top, paddingBottom: bottomInset ?? insets.bottom + space[24] }}>
+    <Animated.ScrollView ref={scroll} onScroll={scrollY ? onScroll : undefined} scrollEventThrottle={16} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets contentContainerStyle={{ paddingTop: insets.top, paddingBottom: bottomInset ?? insets.bottom + space[24] }}>
       {top}
       {banner ? <View style={styles.banner}>{banner}</View> : null}
       {top ? null : (
@@ -158,7 +160,7 @@ export function PostView({ dish, given, saved, onAcorn, onComments, onShare, onS
       {actionBar ? <View style={styles.actionBar}>{actionBar}</View> : <View style={{ height: space[24] }} />}
       <View onLayout={(e) => { commentsY.current = e.nativeEvent.layout.y; }}>{comments}</View>
       {more}
-    </ScrollView>
+    </Animated.ScrollView>
   );
 }
 

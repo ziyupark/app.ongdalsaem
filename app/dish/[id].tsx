@@ -355,7 +355,7 @@ export default function PostDetail() {
         comments={comments}
         more={made || moreFrom ? <>{made}{moreFrom}</> : null}
         scrollToComments={openComments === '1'}
-        onScrollY={wash.onY}
+        scrollY={wash.y}
         topInk={cookInk ? { strong: cookInk.strong, muted: cookInk.muted, secondary: cookInk.secondary, light: backInk?.light } : undefined}
         banner={offline ? (
           <InlineBanner text={t('dish.offlineCopy')} />
