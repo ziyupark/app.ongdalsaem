@@ -98,7 +98,7 @@
   "weather": {
     "clear": "Céu limpo",
     "clear-night": "Noite limpa",
-    "cloudy": "Parcialmente nublado",
+    "cloudy": "Muitas nuvens",
     "overcast": "Nublado",
     "drizzle": "Garoa",
     "rain": "Chuva",
@@ -123,10 +123,10 @@
     "mostly-cloudy-night": "Noite predominantemente nublada",
     "rain-snow": "Chuva e neve",
     "hail": "Granizo",
-    "hurricane": "Furacão",
+    "hurricane": "Ventania",
     "rain-thunder": "Chuva e trovoada",
     "partly-sunny-thunder": "Sol com trovoada",
-    "ice": "Gelo",
+    "ice": "Chuva congelante",
     "drizzle-night": "Garoa à noite",
     "shower-night": "Pancadas à noite",
     "rain-night": "Chuva à noite",
@@ -170,7 +170,7 @@
     "condition": {
       "clear": "Céu limpo",
       "clear-night": "Noite limpa",
-      "cloudy": "Parcialmente nublado",
+      "cloudy": "Muitas nuvens",
       "overcast": "Nublado",
       "drizzle": "Chuva fraca",
       "rain": "Chuva",
@@ -185,7 +185,13 @@
       "dust": "Névoa seca",
       "heat": "Calor",
       "cold": "Muito frio",
-      "windy": "Ventania"
+      "windy": "Ventania",
+      "mostly-sunny": "Poucas nuvens",
+      "partly-cloudy": "Parcialmente nublado",
+      "mostly-clear": "Poucas nuvens",
+      "freezing-rain": "Chuva congelante",
+      "rain-snow": "Chuva e neve",
+      "extreme-wind": "Ventania"
     },
     "meal": {
       "breakfast": "Café da manhã",

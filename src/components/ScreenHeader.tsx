@@ -70,6 +70,25 @@ function useSkyPhase(f: Forecast | null, forced?: SkyPhase): SkyPhase {
   return forced ?? skyPhaseAt(now, sun);
 }
 
+/**
+ * Now at the weather's place, as a Date whose local fields read that place's wall clock (for dayPart and the date line).
+ * `offset` = seconds from UTC there (OpenWeather `timezone`); without it the device clock. Re-renders at each new minute.
+ */
+function usePlaceNow(offset?: number): Date {
+  const [t, setT] = useState(() => Date.now());
+  useEffect(() => {
+    const h = setTimeout(() => setT(Date.now()), 60_000 - (Date.now() % 60_000) + 50);
+    const sub = AppState.addEventListener('change', (st) => { if (st === 'active') setT(Date.now()); });
+    return () => { clearTimeout(h); sub.remove(); };
+  }, [t]);
+  const minute = Math.floor(t / 60_000);
+  return useMemo(() => {
+    const ms = minute * 60_000;
+    if (typeof offset !== 'number') return new Date(ms);
+    return new Date(ms + offset * 1000 + new Date(ms).getTimezoneOffset() * 60_000);
+  }, [minute, offset]);
+}
+
 /** Motion time of day: night = the night phase, or a clear-night sky. */
 export function timeOfDayFor(mood: WeatherMood, phase: SkyPhase): TimeOfDay {
   return mood === 'clear-night' || phase === 'night' ? 'night' : 'day';
@@ -211,7 +230,9 @@ export function ScreenHeader({ right, onBack, onMore, onLogoLongPress, withWeath
     if (right === 'notifications') hasUnread().then(setUnread).catch(() => undefined);
   }, [right]));
 
-  const now = useMemo(() => new Date(), [f]);
+  // The place's clock (its timezone offset from the reading; the device clock without one), so "morning / evening" and
+  // the date agree with the background's day / sunset / night, which follow that place's sunrise and sunset.
+  const now = usePlaceNow(f?.timezoneOffset);
   const dateLabel = now.toLocaleDateString(i18n.language, { weekday: 'short', month: 'short', day: 'numeric' });
   const city = here.place?.city ?? f?.city ?? '';
   // The big weather title always shows the English copy; screen readers get the user's language.

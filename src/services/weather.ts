@@ -101,14 +101,24 @@ function iconFromOwm(r: OwmResponse, mood: WeatherMood): Weather3DKey {
   const id = r.weather[0]?.id ?? 800;
   const night = r.weather[0]?.icon?.endsWith('n') ?? false;
   if (id === 781 || (r.wind?.speed ?? 0) >= 32.7) return 'hurricane';
+  /** The sky by cloud amount (801 few · 802 scattered · 803 broken · 804 overcast), day or night. */
+  const sky = (): Weather3DKey =>
+    id === 801 ? (night ? 'mostly-clear' : 'mostly-sunny')
+      : id === 802 ? (night ? 'partly-cloudy-night' : 'partly-cloudy')
+        : id === 803 ? (night ? 'mostly-cloudy-night' : 'cloudy')
+          : id === 804 ? 'overcast'
+            : night ? 'clear-night' : 'clear';
   let key: Weather3DKey = mood;
   switch (mood) {
     case 'clear':
     case 'clear-night':
-      key = id === 801 ? (night ? 'mostly-clear' : 'mostly-sunny') : id === 802 ? (night ? 'partly-cloudy-night' : 'partly-cloudy') : night ? 'clear-night' : 'clear';
-      return key;
     case 'cloudy':
-      return night ? 'mostly-cloudy-night' : 'cloudy';
+      return sky();
+    // Heat / haze have only a sun drawing: after sunset the night sky (haze → the moon behind bands, fog-night).
+    case 'heat':
+      return night ? (id >= 700 && id < 800 ? 'fog-night' : sky()) : 'heat';
+    case 'dust':
+      return night ? 'fog-night' : 'dust';
     case 'thunder':
       key = (id >= 200 && id <= 202) || (id >= 230 && id <= 232) ? 'rain-thunder' : id === 210 && !night ? 'partly-sunny-thunder' : 'thunder';
       break;
@@ -118,6 +128,9 @@ function iconFromOwm(r: OwmResponse, mood: WeatherMood): Weather3DKey {
   }
   return night && NIGHT_VARIANT.has(key) ? (`${key}-night` as Weather3DKey) : key;
 }
+
+/** Day and night of a clear sky are the same weather (for "until"). */
+const sameWeather = (a: WeatherMood, b: WeatherMood) => a === b || (a.startsWith('clear') && b.startsWith('clear'));
 
 export async function fetchCurrentWeather(where: Where): Promise<CurrentWeather | null> {
   const json = await owm<OwmResponse>({ kind: 'current', ...at(where) });
@@ -160,7 +173,8 @@ export async function fetchForecast(where: Where): Promise<Forecast | null> {
     const today = new Date();
     const todays = points.filter((p) => p.at.toDateString() === today.toDateString());
     const temps = [now.tempC, ...todays.map((p) => p.tempC)];
-    const change = points.find((p) => p.mood !== now.mood);
+    // The first step with another weather, within 24 h (clear → clear night is not a change).
+    const change = points.find((p) => !sameWeather(p.mood, now.mood) && +p.at - Date.now() <= 24 * 3600_000);
     return { ...now, hi: Math.max(...temps), lo: Math.min(...temps), until: change?.at, points };
   } catch {
     return { ...now, hi: now.tempC, lo: now.tempC, points: [] };

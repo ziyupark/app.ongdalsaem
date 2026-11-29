@@ -14,19 +14,14 @@ import { hasLocationPermission, requestDeviceLocation, reverseGeocodeCity } from
 import { refreshHere } from '../../src/lib/useHere';
 import { saveLocationChoice } from '../../src/services/profile';
 import { fetchCurrentWeather, type CurrentWeather } from '../../src/services/weather';
-import { radius, space, useTheme, type WeatherMood } from '../../src/theme';
+import { displayTemp } from '../../src/lib/prefs';
+import { radius, space, useTheme, WEATHER_3D, type Weather3DKey } from '../../src/theme';
 
 /** Default city when location is not known yet (docs/05-behavior.md 2.5 = Seoul). */
 const DEFAULT_CITY = 'Seoul';
 
-/**
- * 3D weather icons for the orb (guides/weather-3d-icon-prompts.pdf, assets/weather3d/weather3d_{mood}.png).
- * Only `clear` exists so far; the other moods use it until their PNGs are added here.
- */
-const WEATHER_3D: Partial<Record<WeatherMood, number>> = {
-  clear: require('../../assets/weather3d/weather3d_clear.png'),
-};
-const orbFor = (mood?: WeatherMood) => (mood && WEATHER_3D[mood]) ?? WEATHER_3D.clear!;
+/** Weather 3D of the weather shown (the same images as the Weather Card and 1.2 Sign in); clear until it's known. */
+const orbFor = (w: CurrentWeather | null): Weather3DKey => (w?.icon && WEATHER_3D[w.icon] ? w.icon : w?.mood) ?? 'clear';
 
 /** 1.4 Location — 14:314. Only the city is stored; coordinates never leave the device. */
 export default function LocationStep() {
@@ -94,19 +89,19 @@ export default function LocationStep() {
         </View>
         <View style={styles.orbBlock}>
           <View style={styles.orb}>
-            <Image source={orbFor(weather?.mood)} style={StyleSheet.absoluteFill} contentFit="cover" accessibilityIgnoresInvertColors />
+            <Image source={WEATHER_3D[orbFor(weather)]} style={StyleSheet.absoluteFill} contentFit="contain" transition={300} accessibilityIgnoresInvertColors />
           </View>
         </View>
         <View style={styles.cityBlock}>
           {weather ? (
             <View
               accessible
-              accessibilityLabel={`${weather.city}, ${weather.countryCode}, ${weather.tempC}°, ${t(`weather.${weather.mood}`)}`}
+              accessibilityLabel={`${weather.city}, ${weather.countryCode}, ${displayTemp(weather.tempC)}°, ${t(`weather.${weather.mood}`)}`}
               style={[styles.city, { backgroundColor: color('bg/default'), borderColor: color('border/default') }]}
             >
               <Icon icon={MapPin} size={20} color="fg/accent" />
               <Text variant="Body/M Strong">{`${weather.city}, ${weather.countryCode}`}</Text>
-              <Text variant="Body/S" color="fg/muted">{t('location.now', { temp: weather.tempC, condition: t(`weather.${weather.mood}`) })}</Text>
+              <Text variant="Body/S" color="fg/muted">{t('location.now', { temp: displayTemp(weather.tempC), condition: t(`weather.${weather.mood}`) })}</Text>
             </View>
           ) : (
             <View style={styles.cityPlaceholder} />
@@ -135,7 +130,7 @@ const styles = StyleSheet.create({
   root: { flex: 1 },
   heading: { paddingTop: space[12], paddingHorizontal: space[20], gap: space[12] },
   orbBlock: { paddingTop: space[40], alignItems: 'center' },
-  orb: { width: 220, height: 220, borderRadius: radius.full, overflow: 'hidden' },
+  orb: { width: 220, height: 220 },
   cityBlock: { paddingTop: space[24], alignItems: 'center' },
   city: { flexDirection: 'row', alignItems: 'center', gap: space[10], paddingHorizontal: space[16], paddingVertical: space[12], borderRadius: radius.full, borderWidth: 1 },
   cityPlaceholder: { height: 46 },

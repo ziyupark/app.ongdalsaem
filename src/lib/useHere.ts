@@ -1,11 +1,12 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { AppState } from 'react-native';
 import { getMyProfile } from '../services/profile';
 import { supabase } from './supabase';
 import { hasLocationPermission, requestDeviceLocation, reverseGeocodeCity, type Coordinates, type Place } from '../services/location';
 import { fetchForecast, type Forecast } from '../services/weather';
 import { geohash } from './geohash';
+import { useDevWeather } from './devWeather';
 
 export type Here = {
   /** loading → ready (device location) · off (no location: the chosen city, or nothing when none was chosen). */
@@ -151,6 +152,13 @@ export function useHere() {
     load();
     return () => { subs.delete(setHere); };
   }, []);
-  return { here, allow: () => load({ ask: true }), reload: () => load({ force: true }) };
+  // Dev builds only: the mood forced in app/dev/weather.tsx reaches the Weather cards as well as the header and wash
+  // (its own 3D image — the finer icon of the real reading would no longer match).
+  const dev = useDevWeather();
+  const shown = useMemo(
+    () => (dev && here.forecast ? { ...here, forecast: { ...here.forecast, mood: dev.mood, icon: undefined } } : here),
+    [here, dev],
+  );
+  return { here: shown, allow: () => load({ ask: true }), reload: () => load({ force: true }) };
 }
 

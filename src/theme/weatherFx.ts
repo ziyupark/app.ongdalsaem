@@ -112,21 +112,20 @@ export const WEATHER_FX: Record<WeatherMood, WeatherFxSpec> = {
     glow: { cx: 0.5, cy: 0.02, r: 0.42, color: '#FFF4E0', alpha: [0.35, 0.6], period: 8000 },
     puffs: { y: [0.3, 0.45], w: [1.2, 1.6], h: [0.05, 0.08], durs: [40000, 60000], alpha: 0.3, color: WHITE },
   },
-  cold: {
-    twinkle: { ...stars(12), band: 0.55, glow: undefined },
-    flakes: snow(8, [2, 3.5], [0.45, 0.75]),
-  },
+  // Cold = a dry, freezing sky (≤ −12 °C): frost glints only — snow falls only when it actually snows (snow moods).
+  cold: { twinkle: { ...stars(12), band: 0.55, glow: undefined } },
   windy: { gusts: { count: 10, w: [50, 110], dur: [3200, 5200], alpha: 0.5 }, puffs: clouds(0.35, [40000, 60000]) },
 };
 
 /**
  * The effect for a mood at a time of day. Night dims every particle; a clear sky at night also gets stars
- * (the light motes are a daytime thing).
+ * (the light motes are a daytime thing); the sun glow of showers and heat goes (no sun after dark).
  */
 export function weatherFxFor(mood: WeatherMood, timeOfDay: TimeOfDay): { spec: WeatherFxSpec; dim: number } {
   const base = WEATHER_FX[mood];
   if (timeOfDay !== 'night') return { spec: base, dim: 1 };
   const spec: WeatherFxSpec = { ...base };
+  if (mood === 'shower' || mood === 'heat') delete spec.glow;
   if (mood === 'clear') {
     delete spec.motes;
     spec.twinkle = stars(12);

@@ -98,7 +98,7 @@
   "weather": {
     "clear": "晴れ",
     "clear-night": "晴れた夜",
-    "cloudy": "晴れ時々くもり",
+    "cloudy": "くもりがち",
     "overcast": "くもり",
     "drizzle": "霧雨",
     "rain": "雨",
@@ -121,12 +121,12 @@
     "mostly-clear": "おおむね晴れた夜",
     "partly-cloudy-night": "ところにより曇りの夜",
     "mostly-cloudy-night": "くもりがちな夜",
-    "rain-snow": "雨か雪",
+    "rain-snow": "雨と雪",
     "hail": "ひょう",
-    "hurricane": "台風",
+    "hurricane": "暴風",
     "rain-thunder": "雨と雷",
     "partly-sunny-thunder": "晴れ間と雷",
-    "ice": "凍結",
+    "ice": "着氷性の雨",
     "drizzle-night": "夜の霧雨",
     "shower-night": "夜のにわか雨",
     "rain-night": "夜の雨",
@@ -136,7 +136,7 @@
     "flurries-night": "夜の小雪",
     "snow-night": "夜の雪",
     "heavy-snow-night": "夜の大雪",
-    "rain-snow-night": "夜の雨か雪",
+    "rain-snow-night": "夜の雨と雪",
     "hail-night": "夜のひょう",
     "fog-night": "夜の霧"
   },
@@ -170,7 +170,7 @@
     "condition": {
       "clear": "晴れ",
       "clear-night": "晴れた夜",
-      "cloudy": "晴れ時々くもり",
+      "cloudy": "くもりがち",
       "overcast": "くもり",
       "drizzle": "小雨",
       "rain": "雨",
@@ -185,7 +185,13 @@
       "dust": "もや",
       "heat": "猛暑",
       "cold": "極寒",
-      "windy": "強風"
+      "windy": "強風",
+      "mostly-sunny": "おおむね晴れ",
+      "partly-cloudy": "晴れ時々くもり",
+      "mostly-clear": "おおむね晴れ",
+      "freezing-rain": "着氷性の雨",
+      "rain-snow": "雨と雪",
+      "extreme-wind": "暴風"
     },
     "meal": {
       "breakfast": "朝食",

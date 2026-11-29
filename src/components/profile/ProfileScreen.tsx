@@ -29,7 +29,7 @@ import { myUserId, supabase } from '../../lib/supabase';
 import { follow } from '../../services/activity';
 import { startThread } from '../../services/messages';
 import { isObjectionable, reportUser } from '../../services/moderation';
-import { elevation, radius, space, text, useTheme, type Weather3DKey, type WeatherMood, FONT_SCALE_MAX } from '../../theme';
+import { conditionKey, elevation, radius, space, text, useTheme, type Weather3DKey, type WeatherMood, FONT_SCALE_MAX } from '../../theme';
 
 /** Grid 670:20275 — x20 · 2 columns · gap 16 · rows 20 apart. */
 const GAP = 16;
@@ -246,7 +246,7 @@ export function ProfileScreen({ userId, showButton = true }: { userId?: string; 
               <Text variant="XXL 80" style={styles.tabular}>{now ? `${displayTemp(now.tempC)}°` : '--°'}</Text>
             </View>
             <View style={styles.nowText}>
-              <Text variant="Title/M" numberOfLines={1}>{now ? t(`home.condition.${now.mood}`) : t('home.noWeather')}</Text>
+              <Text variant="Title/M" numberOfLines={1}>{now ? t(conditionKey(now.mood, now.icon)) : t('home.noWeather')}</Text>
               <View style={styles.details}>
                 <Text variant="Body/S" color="fg/muted" numberOfLines={1}>{nowDetail}</Text>
                 {nowUntil ? <Text variant="Body/S" color="fg/muted" numberOfLines={1}>{nowUntil}</Text> : null}

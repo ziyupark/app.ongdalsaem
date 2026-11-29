@@ -98,7 +98,7 @@
   "weather": {
     "clear": "晴天",
     "clear-night": "晴朗夜晚",
-    "cloudy": "晴時多雲",
+    "cloudy": "多雲",
     "overcast": "陰天",
     "drizzle": "毛毛雨",
     "rain": "下雨",
@@ -123,10 +123,10 @@
     "mostly-cloudy-night": "多雲的夜晚",
     "rain-snow": "雨夾雪",
     "hail": "冰雹",
-    "hurricane": "颶風",
+    "hurricane": "暴風",
     "rain-thunder": "雷陣雨",
     "partly-sunny-thunder": "晴時雷雨",
-    "ice": "結冰",
+    "ice": "凍雨",
     "drizzle-night": "夜間毛毛雨",
     "shower-night": "夜間陣雨",
     "rain-night": "夜間下雨",
@@ -170,7 +170,7 @@
     "condition": {
       "clear": "晴天",
       "clear-night": "晴朗夜晚",
-      "cloudy": "晴時多雲",
+      "cloudy": "多雲",
       "overcast": "陰天",
       "drizzle": "小雨",
       "rain": "下雨",
@@ -185,7 +185,13 @@
       "dust": "霧霾",
       "heat": "炎熱",
       "cold": "嚴寒",
-      "windy": "強風"
+      "windy": "強風",
+      "mostly-sunny": "大致晴朗",
+      "partly-cloudy": "晴時多雲",
+      "mostly-clear": "大致晴朗",
+      "freezing-rain": "凍雨",
+      "rain-snow": "雨夾雪",
+      "extreme-wind": "暴風"
     },
     "meal": {
       "breakfast": "早餐",

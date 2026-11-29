@@ -98,7 +98,7 @@
   "weather": {
     "clear": "Clear",
     "clear-night": "Clear night",
-    "cloudy": "Partly cloudy",
+    "cloudy": "Mostly cloudy",
     "overcast": "Cloudy",
     "drizzle": "Drizzle",
     "rain": "Rain",
@@ -123,10 +123,10 @@
     "mostly-cloudy-night": "Mostly cloudy night",
     "rain-snow": "Rain and snow",
     "hail": "Hail",
-    "hurricane": "Hurricane",
+    "hurricane": "Extreme wind",
     "rain-thunder": "Rain and thunder",
     "partly-sunny-thunder": "Partly sunny with thunder",
-    "ice": "Ice",
+    "ice": "Freezing rain",
     "drizzle-night": "Drizzle at night",
     "shower-night": "Showers at night",
     "rain-night": "Rain at night",
@@ -170,7 +170,7 @@
     "condition": {
       "clear": "Clear",
       "clear-night": "Clear night",
-      "cloudy": "Partly cloudy",
+      "cloudy": "Mostly cloudy",
       "overcast": "Cloudy",
       "drizzle": "Light rain",
       "rain": "Rain",
@@ -185,7 +185,13 @@
       "dust": "Haze",
       "heat": "Hot",
       "cold": "Freezing",
-      "windy": "Windy"
+      "windy": "Windy",
+      "mostly-sunny": "Mostly sunny",
+      "partly-cloudy": "Partly cloudy",
+      "mostly-clear": "Mostly clear",
+      "freezing-rain": "Freezing rain",
+      "rain-snow": "Rain and snow",
+      "extreme-wind": "Extreme wind"
     },
     "meal": {
       "breakfast": "Breakfast",

@@ -23,7 +23,7 @@ import { loadMaps } from '../src/lib/optionalNative';
 import { useTemp } from '../src/lib/prefs';
 import { placeLabel, useHere } from '../src/lib/useHere';
 import { foodFamily, formatDistance, PlacesError, searchNearbyPlaces, type NearbyPlace } from '../src/services/places';
-import { elevation, radius, space, useTheme } from '../src/theme';
+import { conditionKey, elevation, radius, space, useTheme } from '../src/theme';
 
 // Loaded lazily: a build without react-native-maps keeps the list (no map button).
 const Maps = loadMaps();
@@ -283,7 +283,7 @@ export default function EatNearby() {
                   <Text variant="Numeric/XL" style={styles.tabular}>{f ? `${temp(f.tempC)}°` : '--°'}</Text>
                 </View>
                 <View style={styles.nowText}>
-                  <Text variant="Title/M" numberOfLines={1}>{f ? t(`home.condition.${f.mood}`) : t('home.noWeather')}</Text>
+                  <Text variant="Title/M" numberOfLines={1}>{f ? t(conditionKey(f.mood, f.icon)) : t('home.noWeather')}</Text>
                   {detail ? (
                     <View style={styles.details}>
                       <Text variant="Body/S" color="fg/muted" numberOfLines={1}>{detail}</Text>

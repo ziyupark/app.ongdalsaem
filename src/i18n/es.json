@@ -98,7 +98,7 @@
   "weather": {
     "clear": "Despejado",
     "clear-night": "Noche despejada",
-    "cloudy": "Parcialmente nublado",
+    "cloudy": "Mayormente nublado",
     "overcast": "Nublado",
     "drizzle": "Llovizna",
     "rain": "Lluvia",
@@ -123,10 +123,10 @@
     "mostly-cloudy-night": "Noche mayormente nublada",
     "rain-snow": "Lluvia y nieve",
     "hail": "Granizo",
-    "hurricane": "Huracán",
+    "hurricane": "Viento huracanado",
     "rain-thunder": "Lluvia y truenos",
     "partly-sunny-thunder": "Sol con tormenta",
-    "ice": "Hielo",
+    "ice": "Lluvia helada",
     "drizzle-night": "Llovizna nocturna",
     "shower-night": "Chubascos nocturnos",
     "rain-night": "Lluvia nocturna",
@@ -170,7 +170,7 @@
     "condition": {
       "clear": "Despejado",
       "clear-night": "Noche despejada",
-      "cloudy": "Parcialmente nublado",
+      "cloudy": "Mayormente nublado",
       "overcast": "Nublado",
       "drizzle": "Lluvia ligera",
       "rain": "Lluvia",
@@ -185,7 +185,13 @@
       "dust": "Bruma",
       "heat": "Calor",
       "cold": "Helada",
-      "windy": "Viento"
+      "windy": "Viento",
+      "mostly-sunny": "Mayormente soleado",
+      "partly-cloudy": "Parcialmente nublado",
+      "mostly-clear": "Mayormente despejado",
+      "freezing-rain": "Lluvia helada",
+      "rain-snow": "Lluvia y nieve",
+      "extreme-wind": "Viento huracanado"
     },
     "meal": {
       "breakfast": "Desayuno",

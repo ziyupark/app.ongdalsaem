@@ -22,7 +22,7 @@ import { useTemp } from '../src/lib/prefs';
 import { placeLabel } from '../src/lib/useHere';
 import { requestDeviceLocation, reverseGeocodeCity, type Place } from '../src/services/location';
 import { fetchForecast, type Forecast } from '../src/services/weather';
-import { radius, space, useTheme, WEATHER_3D, withAlpha } from '../src/theme';
+import { conditionKey, radius, space, useTheme, WEATHER_3D, withAlpha } from '../src/theme';
 
 const FREE_TEAM = !!Constants.expoConfig?.extra?.freeTeam;
 
@@ -165,12 +165,12 @@ export default function SignIn() {
           {/* Weather card · small 1268:17827 — the space stays while loading / without weather, so nothing jumps.
               Location off → "Turn on location" (Button Outline M, navigation) in its place → iOS Settings. */}
           <View style={styles.cardSlot}>
-            <View pointerEvents="none" style={[styles.card, { opacity: f ? 1 : 0 }]} accessible={!!f} accessibilityLabel={f ? [`${temp(f.tempC)}°`, t(`home.condition.${f.mood}`), t('home.hiLo', { hi: temp(f.hi), lo: temp(f.lo) }), until].filter(Boolean).join(', ') : undefined}>
+            <View pointerEvents="none" style={[styles.card, { opacity: f ? 1 : 0 }]} accessible={!!f} accessibilityLabel={f ? [`${temp(f.tempC)}°`, t(conditionKey(f.mood, f.icon)), t('home.hiLo', { hi: temp(f.hi), lo: temp(f.lo) }), until].filter(Boolean).join(', ') : undefined}>
               <View style={styles.tempBox}>
                 <Text variant="Numeric/XL" style={styles.tabular}>{f ? `${temp(f.tempC)}°` : '--°'}</Text>
               </View>
               <View style={styles.condition}>
-                <Text variant="Title/M" numberOfLines={1}>{f ? t(`home.condition.${f.mood}`) : ' '}</Text>
+                <Text variant="Title/M" numberOfLines={1}>{f ? t(conditionKey(f.mood, f.icon)) : ' '}</Text>
                 <View style={styles.details}>
                   <Text variant="Body/S" color="fg/muted" numberOfLines={1}>{f ? t('home.hiLo', { hi: temp(f.hi), lo: temp(f.lo) }) : ' '}</Text>
                   {until ? <Text variant="Body/S" color="fg/muted" numberOfLines={1}>{until}</Text> : null}

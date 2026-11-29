@@ -32,7 +32,7 @@ import { postPlaceLine } from '../../src/services/location';
 import { alertOpenSettings, locationBlocked } from '../../src/lib/permissions';
 import { saveLocationChoice } from '../../src/services/profile';
 import { tempAt, type Forecast } from '../../src/services/weather';
-import { space } from '../../src/theme';
+import { conditionKey, space } from '../../src/theme';
 
 type HomeState =
   | { kind: 'loading' }
@@ -271,7 +271,7 @@ export default function HomeScreen() {
                 tempC={f?.tempC}
                 mood={f?.mood}
                 icon={f?.icon}
-                condition={f ? t(`home.condition.${f.mood}`) : t('home.noWeather')}
+                condition={f ? t(conditionKey(f.mood, f.icon)) : t('home.noWeather')}
                 detail={detail}
                 until={until}
                 slots={slots}

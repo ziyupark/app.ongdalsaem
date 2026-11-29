@@ -73,3 +73,20 @@ export const WEATHER_3D: Record<Weather3DKey, number> = {
   'hail-night': require('../../assets/weather3d/hail-night.png'),
   'fog-night': require('../../assets/weather3d/fog-night.png'),
 };
+
+/**
+ * The Weather Card's condition line (`home.condition.<key>`) for what the 3D icon shows, so the words and the picture
+ * agree: the finer sky by cloud amount (801 mostly sunny / clear · 802 partly cloudy · 803 mostly cloudy), freezing rain,
+ * rain and snow, extreme wind. Night icons keep the mood's words (the moon says it's night); otherwise the mood.
+ */
+const CONDITION_BY_ICON: Partial<Record<Weather3DKey, string>> = {
+  'mostly-sunny': 'mostly-sunny', 'mostly-clear': 'mostly-clear', 'partly-cloudy': 'partly-cloudy', 'partly-cloudy-night': 'partly-cloudy',
+  'mostly-cloudy-night': 'cloudy', ice: 'freezing-rain', 'rain-snow': 'rain-snow', 'rain-snow-night': 'rain-snow', hurricane: 'extreme-wind',
+};
+const SKY_ICONS = new Set<Weather3DKey>(['mostly-sunny', 'mostly-clear', 'partly-cloudy', 'partly-cloudy-night', 'mostly-cloudy-night']);
+export function conditionKey(mood: WeatherMood, icon?: Weather3DKey) {
+  // A sky picture only names the weather when the mood is the sky itself (not heat at night over a partly cloudy sky).
+  const skyMood = mood === 'clear' || mood === 'clear-night' || mood === 'cloudy';
+  const finer = icon && (skyMood || !SKY_ICONS.has(icon)) ? CONDITION_BY_ICON[icon] : undefined;
+  return `home.condition.${finer ?? mood}`;
+}

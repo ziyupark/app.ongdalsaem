@@ -98,7 +98,7 @@
   "weather": {
     "clear": "맑음",
     "clear-night": "맑은 밤",
-    "cloudy": "구름 조금",
+    "cloudy": "구름 많음",
     "overcast": "흐림",
     "drizzle": "이슬비",
     "rain": "비",
@@ -121,12 +121,12 @@
     "mostly-clear": "대체로 맑은 밤",
     "partly-cloudy-night": "구름 조금 낀 밤",
     "mostly-cloudy-night": "구름 많은 밤",
-    "rain-snow": "비 또는 눈",
+    "rain-snow": "비와 눈",
     "hail": "우박",
-    "hurricane": "태풍",
+    "hurricane": "폭풍",
     "rain-thunder": "비와 천둥",
     "partly-sunny-thunder": "햇살 사이 천둥",
-    "ice": "결빙",
+    "ice": "어는 비",
     "drizzle-night": "밤 이슬비",
     "shower-night": "밤 소나기",
     "rain-night": "밤비",
@@ -136,7 +136,7 @@
     "flurries-night": "밤 눈날림",
     "snow-night": "밤 눈",
     "heavy-snow-night": "밤 폭설",
-    "rain-snow-night": "밤 비 또는 눈",
+    "rain-snow-night": "밤 비와 눈",
     "hail-night": "밤 우박",
     "fog-night": "밤 안개"
   },
@@ -170,7 +170,7 @@
     "condition": {
       "clear": "맑음",
       "clear-night": "맑은 밤",
-      "cloudy": "구름 조금",
+      "cloudy": "구름 많음",
       "overcast": "흐림",
       "drizzle": "약한 비",
       "rain": "비",
@@ -185,7 +185,13 @@
       "dust": "황사",
       "heat": "더움",
       "cold": "강추위",
-      "windy": "강한 바람"
+      "windy": "강한 바람",
+      "mostly-sunny": "대체로 맑음",
+      "partly-cloudy": "구름 조금",
+      "mostly-clear": "대체로 맑음",
+      "freezing-rain": "어는 비",
+      "rain-snow": "비와 눈",
+      "extreme-wind": "폭풍"
     },
     "meal": {
       "breakfast": "아침",
