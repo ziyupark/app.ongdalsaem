@@ -32,8 +32,8 @@
   6. **Trending tags**(1113:25982, gap 16): SectionHeader "Trending tags" + ›(20, fg/default → 선택한 태그의 4.2) → 태그 칩(아이콘) 가로 스크롤(좌우 inset 20, 게시물에 많은 무드 태그 6개, 첫 태그 Selected) → Food Card Row 최대 3개(그 태그 게시물).
   7. **Special days around the world**(1113:25999, gap 16): 제목(Title/L) + ›(**24**, fg/default → **4.3-1** 전체 목록) → **Festive Card** 168×196 가로 스크롤(gap 12, 좌우 inset 20), **가까운 명절 8개**. 카드 → 그 명절의 **4.3-2**.
   8. TabBar(Community, CreateFAB) — 바닥 여백 **110**(Tab bar spacer).
-- Food Card Row(12:384): 썸네일 80 radius 16 · 14 · [Overline "끼니 · 기온°" → 4 → (Title/S 제목 → 3 → Caption "핸들 · 도시 · 시간")] · `bookmark` **24 fg/default**(저장 토글, 채움 = 저장됨) · **⋯**(남의 글일 때 → 신고·차단). 글자는 모두 fg/default.
-- **⋯ 메뉴**(Story · Question · Food Card): 7.3 ReportSheet — 신고(게시물 / 질문) · "{이름} 차단". 내 글에는 ⋯가 없다. 차단하면 화면 전체를 다시 불러오고, 차단한 사람의 글·질문은 RLS(`is_blocked_between`)로 모든 섹션에서 빠진다.
+- Food Card Row(12:384): 썸네일 80 radius 16 · 14 · [Overline "끼니 · 기온°" → 4 → (Title/S 제목 → 3 → Caption "핸들 · 도시 · 시간")] · `bookmark` **24 fg/default**(저장 토글, 채움 = 저장됨). ⋯ 없음(Trending tags — 신고·차단은 7.1에서). 글자는 모두 fg/default.
+- **⋯ 메뉴**(Story · Question): 7.3 ReportSheet — 신고(게시물 / 질문) · "{이름} 차단". 내 글에는 ⋯가 없다. 차단하면 화면 전체를 다시 불러오고, 차단한 사람의 글·질문은 RLS(`is_blocked_between`)로 모든 섹션에서 빠진다.
 - 상태: Popular today · 질문은 불러오는 동안 스피너, 실패·없음이면 안내 문구(무한 로딩 없음). 게시물 목록이 실패하면 맨 위 LoadError(Try again).
 - 위치 표시는 시 · 구까지(동 이름은 쓰지 않음).
 

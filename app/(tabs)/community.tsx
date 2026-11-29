@@ -363,7 +363,6 @@ function Global() {
       saved={saved.has(d.id)}
       onSave={() => toggleSave(d.id)}
       onPress={() => router.push(`/dish/${d.id}`)}
-      onMore={d.creator.id !== me ? () => report.open({ kind: 'dish', id: d.id, owner: d.creator }) : undefined}
     />
   );
 
