@@ -2,6 +2,7 @@ import { Image } from 'expo-image';
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { elevation, radius, space, useTheme } from '../../theme';
+import { GlassSurface } from '../GlassSurface';
 import { Text } from '../Text';
 import { Avatar } from './Parts';
 
@@ -14,7 +15,7 @@ const BADGE = 24;
 const BADGE_RING = 2;
 
 /**
- * Table · <day> (Figma 4.4 Community · Table 730:11437) — bg/subtle card r24 · p16 · gap 16:
+ * Table · <day> (Figma 4.4 Community · Table 730:11437) — liquid glass card (glass/surface, 1 bg/subtle border) r24 · p16 · gap 16:
  * Header 730:11438 (p 3 6, space-between: Title/M · date pill — 0.6 fg/disabled border, p 3 8, Caption fg/secondary)
  * → 3-column grid of round plates (gap 16) → optional "See more" (Caption Strong).
  */
@@ -23,7 +24,9 @@ export function PlateTable({ title, subtitle, children, onMore, moreLabel }: {
 }) {
   const { color } = useTheme();
   return (
-    <View style={[styles.table, { backgroundColor: color('bg/subtle') }]}>
+    <View style={[styles.table, { borderColor: color('bg/subtle') }]}>
+      {/* Liquid glass, as the Weather Card (Figma Surface/Liquid glass card). */}
+      <GlassSurface tint="glass/surface" radius={radius.xl - 1} />
       <View style={styles.header}>
         <Text variant="Title/M" numberOfLines={1} style={styles.title}>{title}</Text>
         {subtitle ? (
@@ -83,7 +86,7 @@ export function Plate({ item, mine, onPress, onCook }: { item: PlateItem; mine?:
 }
 
 const styles = StyleSheet.create({
-  table: { borderRadius: radius.xl, padding: space[16], gap: space[16] },
+  table: { borderRadius: radius.xl, borderWidth: 1, overflow: 'hidden', padding: space[16], gap: space[16] },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space[8], paddingHorizontal: space[6], paddingVertical: 3 },
   title: { flexShrink: 1 },
   datePill: { borderWidth: 0.6, borderRadius: radius.full, paddingHorizontal: space[8], paddingVertical: 3 },
