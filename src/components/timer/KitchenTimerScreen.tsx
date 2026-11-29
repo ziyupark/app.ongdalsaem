@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import { Alert, Pressable, ScrollView, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { Chip } from '../Chip';
+import { GlassSurface } from '../GlassSurface';
 import { Icon } from '../Icon';
 import { ScreenHeader, ScreenWash } from '../ScreenHeader';
 import { TimerSheet } from '../share/TimerSheet';
@@ -207,6 +208,7 @@ export function KitchenTimerScreen({ onBack }: { onBack?: () => void } = {}) {
           <TimerRing
             mirror
             knob
+            glass={!featured}
             size={RING}
             stroke={RING_STROKE}
             endAt={dragging ? null : featured?.endAt ?? null}
@@ -294,7 +296,8 @@ export function KitchenTimerScreen({ onBack }: { onBack?: () => void } = {}) {
           {others.length === 0 ? (
             // Empty state only (676:22674) — gone once a second timer is running.
             // Placeholder only — not tappable (Add Timer above starts one).
-            <View style={[styles.addCard, { backgroundColor: color('bg/default'), borderColor: color('border/default') }]}>
+            <View style={[styles.addCard, { borderColor: color('glass/stroke-strong') }]}>
+              <RunGlass />
               <View style={styles.addPlus}>
                 <View style={[styles.addLineH, { backgroundColor: color('border/strong') }]} />
                 <View style={[styles.addLineV, { backgroundColor: color('border/strong') }]} />
@@ -306,7 +309,8 @@ export function KitchenTimerScreen({ onBack }: { onBack?: () => void } = {}) {
               const on = x.endAt != null && l > 0;
               const finished = l === 0;
               return (
-                <Pressable key={x.id} accessibilityRole="button" onPress={() => setFeaturedId(x.id)} onLongPress={() => removeAsk(x)} style={[styles.card, { backgroundColor: color('bg/default'), borderColor: color(finished ? 'fg/default' : 'border/default') }]}>
+                <Pressable key={x.id} accessibilityRole="button" onPress={() => setFeaturedId(x.id)} onLongPress={() => removeAsk(x)} style={[styles.card, { borderColor: color(finished ? 'fg/default' : 'glass/stroke-strong') }]}>
+                  <RunGlass />
                   <TimerRing size={52} stroke={9} endAt={x.endAt} leftSec={l} totalSec={x.totalSec} done={finished} doneColor="fg/default" onComplete={() => onRingEnd(x.id)} />
                   <View style={styles.flex}>
                     <View style={styles.nameRow}>
@@ -371,6 +375,11 @@ function RoundBtn({ icon, label, onPress, primary, disabled }: { icon: typeof Pl
   );
 }
 
+/** Running card background — white glass (same recipe as the header's glass buttons). */
+function RunGlass() {
+  return <GlassSurface tint="static/white" glassAlpha={0.6} fallbackAlpha={0.6} blur={20} radius={radius.xl} />;
+}
+
 const styles = StyleSheet.create({
   root: { flex: 1 },
   active: { alignItems: 'center', paddingHorizontal: space[20] },
@@ -400,12 +409,12 @@ const styles = StyleSheet.create({
   addBtn: { height: 52, borderRadius: radius.full, borderWidth: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space[8] },
   running: { paddingHorizontal: space[20], gap: space[10] },
   // Figma 676:22674 — dashed placeholder card with a thin 48px plus
-  addCard: { height: 88, borderRadius: radius.xl, borderWidth: 1, borderStyle: 'dashed', alignItems: 'center', justifyContent: 'center' },
+  addCard: { height: 88, borderRadius: radius.xl, overflow: 'hidden', borderWidth: 1, borderStyle: 'dashed', alignItems: 'center', justifyContent: 'center' },
   addPlus: { width: 62, height: 62, alignItems: 'center', justifyContent: 'center' },
   addLineH: { position: 'absolute', width: 48, height: 1.6, borderRadius: 1 },
   addLineV: { position: 'absolute', width: 1.6, height: 48, borderRadius: 1 },
   sectionHead: { flexDirection: 'row', alignItems: 'flex-end', marginBottom: -2 },
-  card: { height: 88, flexDirection: 'row', alignItems: 'center', gap: space[14], paddingHorizontal: 18, borderRadius: radius.xl, borderWidth: 1 },
+  card: { height: 88, flexDirection: 'row', alignItems: 'center', gap: space[14], paddingHorizontal: 18, borderRadius: radius.xl, overflow: 'hidden', borderWidth: 1 },
   nameRow: { flexDirection: 'row', alignItems: 'center', gap: space[6] },
   shrink: { flexShrink: 1 },
   doneBadge: { paddingHorizontal: space[6], paddingVertical: space[2], borderRadius: radius.xs },

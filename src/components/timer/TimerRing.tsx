@@ -1,9 +1,14 @@
 import { useCallback, useEffect, useRef, type ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
+import MaskedViewBase from '@react-native-masked-view/masked-view';
+import { BlurView } from 'expo-blur';
+import { StyleSheet, View, type ViewProps } from 'react-native';
 import Animated, { useAnimatedProps, useAnimatedStyle, useFrameCallback, useReducedMotion, useSharedValue, type SharedValue } from 'react-native-reanimated';
 import Svg, { Circle, Defs, LinearGradient, RadialGradient, Stop } from 'react-native-svg';
 import { scheduleOnRN } from 'react-native-worklets';
-import { gradients, useTheme, type ColorToken } from '../../theme';
+import { gradients, useTheme, withAlpha, type ColorToken } from '../../theme';
+
+/** The package's class typings predate React 19's JSX types — same props, typed as a function component. */
+const MaskedView = MaskedViewBase as unknown as (p: ViewProps & { maskElement: React.ReactElement }) => React.ReactElement;
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
@@ -21,6 +26,8 @@ type Props = {
   mirror?: boolean;
   /** Big ring only: a glowing knob + a short needle toward the centre ride the arc's moving end (TimerKnob). */
   knob?: boolean;
+  /** White glass track (idle big ring): the backdrop blurred inside the donut, white tint, light rims on both edges. */
+  glass?: boolean;
   /** Called once when a running ring reaches 0 (on the frame it empties). */
   onComplete?: () => void;
   children?: ReactNode;
@@ -31,7 +38,7 @@ type Props = {
  * `mirror` (5.1 active ring 20:796): the spent part opens clockwise from 12 o'clock, so the remaining arc ends at the top.
  * While running, the arc is recomputed every frame on the UI thread from `endAt`, so it drains smoothly (not once a second).
  */
-export function TimerRing({ size, stroke, endAt, leftSec, totalSec, done, doneColor, mirror, knob, onComplete, children }: Props) {
+export function TimerRing({ size, stroke, endAt, leftSec, totalSec, done, doneColor, mirror, knob, glass, onComplete, children }: Props) {
   const { color } = useTheme();
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
@@ -89,6 +96,7 @@ export function TimerRing({ size, stroke, endAt, leftSec, totalSec, done, doneCo
 
   return (
     <View style={{ width: size, height: size }}>
+      {glass ? <GlassTrack size={size} stroke={stroke} /> : null}
       <Svg width={size} height={size} style={mirror ? styles.mirror : undefined}>
         <Defs>
           <LinearGradient id={id} x1="0" y1="0" x2="1" y2="1">
@@ -99,7 +107,7 @@ export function TimerRing({ size, stroke, endAt, leftSec, totalSec, done, doneCo
             {gradients['Gradient/Done'].map((s, i) => <Stop key={s.offset} offset={s.offset} stopColor={i === 0 ? color('fg/done') : s.color} />)}
           </LinearGradient>
         </Defs>
-        <Circle cx={size / 2} cy={size / 2} r={r} stroke={color('bg/emphasis')} strokeWidth={stroke} fill="none" />
+        {glass ? null : <Circle cx={size / 2} cy={size / 2} r={r} stroke={color('bg/emphasis')} strokeWidth={stroke} fill="none" />}
         <AnimatedCircle
           cx={size / 2}
           cy={size / 2}
@@ -115,6 +123,33 @@ export function TimerRing({ size, stroke, endAt, leftSec, totalSec, done, doneCo
       </Svg>
       {knob && !done ? <TimerKnob size={size} stroke={stroke} p={p} leftMs={leftMs} mirror={!!mirror} /> : null}
       <View style={[StyleSheet.absoluteFill, styles.center]}>{children}</View>
+    </View>
+  );
+}
+
+/** Glass donut: blur + white tint masked to the ring, with a bright outer rim and a softer inner rim. */
+function GlassTrack({ size, stroke }: { size: number; stroke: number }) {
+  const { color } = useTheme();
+  const r = (size - stroke) / 2;
+  const mid = size / 2;
+  const rim = 1;
+  return (
+    <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+      <MaskedView
+        style={StyleSheet.absoluteFill}
+        maskElement={
+          <Svg width={size} height={size}>
+            <Circle cx={mid} cy={mid} r={r} stroke={color('static/white')} strokeWidth={stroke} fill="none" />
+          </Svg>
+        }
+      >
+        <BlurView intensity={30} tint="light" style={StyleSheet.absoluteFill} />
+        <View style={[StyleSheet.absoluteFill, { backgroundColor: withAlpha(color('static/white'), 0.45) }]} />
+      </MaskedView>
+      <Svg width={size} height={size} style={StyleSheet.absoluteFill}>
+        <Circle cx={mid} cy={mid} r={mid - rim / 2} stroke={color('glass/stroke-strong')} strokeWidth={rim} fill="none" />
+        <Circle cx={mid} cy={mid} r={mid - stroke + rim / 2} stroke={color('glass/stroke')} strokeWidth={rim} fill="none" />
+      </Svg>
     </View>
   );
 }
