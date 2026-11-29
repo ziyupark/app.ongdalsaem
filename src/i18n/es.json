@@ -73,12 +73,6 @@
       "add": "Añadir",
       "removeTitle": "¿Quitar «{{label}}»?",
       "remove": "Quitar"
-    },
-    "consent": {
-      "disclaimerTitle": "Aviso sobre alergias",
-      "disclaimerBody": "La información sobre alergias de ongdalsaem es solo orientativa. Se basa en los nombres de los platos y las listas de ingredientes, así que puede estar incompleta o ser incorrecta. Tú eres el único responsable de decidir qué comes. Pregunta siempre a quien lo cocinó antes de comer. En la máxima medida permitida por la ley, el operador no se hace responsable de reacciones alérgicas ni de otros daños por comer cualquier plato.",
-      "healthTitle": "Consentimiento para usar datos de salud",
-      "healthBody": "Acepto que se recopile y use mi información sobre alergias (datos de salud) para filtrar platos. Se conserva hasta que la borre o elimine mi cuenta. Puedo negarme, pero entonces no podré filtrar por alergias."
     }
   },
   "notify": {

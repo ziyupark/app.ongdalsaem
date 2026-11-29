@@ -14,12 +14,12 @@ For users in Korea, the Korean version (한국어) is the official one.
 | Profile | Username (@handle), profile photo, bio, chosen city, temperature unit and language | Showing your profile, your settings |
 | Location | Approximate device location (only if you allow it), neighbourhood and city names | Showing the weather where you are, nearby dishes, places and questions |
 | Posts · activity | Dish photos, text, ingredients and steps, when the photo was taken and the weather then, the area of the post (neighbourhood, city or country, as you set), acorns, comments, questions and answers, messages, saves and collections, follows | Sharing dishes, talking with others, recommendations |
-| Diet · allergies (optional) | Diet preferences, allergies | Leaving unsuitable dishes out of your recommendations |
 | Notifications | Push token, notification times | Sending daily picks and activity alerts |
 | Support · reports | Your message, an optional screenshot, app version, OS and language, report details | Answering you, handling reports |
 | Generated automatically | Usage records, sign-in times | Finding bugs, preventing abuse |
 
-- Allergy information is health information. We ask for separate consent when you enter it, and you can use the Service without it.
+- We don't collect health information such as allergies. Your diet and allergy settings stay on your device and are used only to leave unsuitable dishes out, on the device.
+- If you write health information such as allergies in a post, comment or question, it may be seen by other users, depending on who can see that content. Don't write anything you don't want others to see.
 - Your exact coordinates are never shown to other users. Posts show only the area name at the level you choose.
 - Your meal plan, fridge memo and shopping list stay on your device and are never sent to our servers.
 - We don't use advertising tracking or cookies.

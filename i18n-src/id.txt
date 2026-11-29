@@ -1147,10 +1147,6 @@ add.duplicate=Kamu sudah punya ini.
 add.add=Tambah
 add.removeTitle=Hapus “{{label}}”?
 add.remove=Hapus
-consent.disclaimerTitle=Penafian alergi
-consent.disclaimerBody=Informasi alergi di ongdalsaem hanya sebagai referensi. Informasi ini berdasarkan nama masakan dan daftar bahan, jadi bisa tidak lengkap atau keliru. Kamu sepenuhnya bertanggung jawab memutuskan apa yang kamu makan. Selalu tanyakan kepada yang memasak sebelum makan. Sejauh diizinkan oleh hukum, operator tidak bertanggung jawab atas reaksi alergi atau kerugian lain akibat memakan masakan apa pun.
-consent.healthTitle=Persetujuan penggunaan data kesehatan
-consent.healthBody=Saya setuju informasi alergi saya (data kesehatan) dikumpulkan dan digunakan untuk menyaring masakan. Disimpan sampai saya menghapusnya atau menghapus akun. Saya boleh menolak, tetapi penyaringan alergi tidak akan tersedia.
 [notify]
 title=Jam berapa kami kirim\nrekomendasi harianmu?
 body=Satu hidangan untuk cuaca hari ini, setiap hari di jam ini. Bisa diubah di Pengaturan.

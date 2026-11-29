@@ -1,8 +1,9 @@
 // What a device keeps for the signed-in person (AsyncStorage), cleared when they leave.
 // Keys are the ones the modules use (lib/cache · community/Nearby · services/activity · lib/useHere · lib/mealPlan ·
-// lib/shopping · lib/fridge · lib/shareDraft).
+// lib/shopping · lib/fridge · lib/shareDraft · lib/dietPrefs).
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { resetRecipeCandidates } from '../services/foods';
+import { resetDietPrefs } from './dietPrefs';
 import { resetFridge } from './fridge';
 import { resetMealPlan } from './mealPlan';
 import { resetShareDraft } from './shareDraft';
@@ -13,7 +14,7 @@ import { resetHere } from './useHere';
 const ON_SIGN_OUT = ['community.recentSearches', 'ongdalsaem.activitySeenAt'];
 /** Deleting the account also removes what was only on this phone. Device settings (language, map app,
  *  running timers) stay. */
-const ON_DELETE = [...ON_SIGN_OUT, 'here.last', 'ongdalsaem.mealPlan', 'ongdalsaem.shopping', 'ongdalsaem.fridge', 'ongdalsaem.customMoods'];
+const ON_DELETE = [...ON_SIGN_OUT, 'here.last', 'ongdalsaem.mealPlan', 'ongdalsaem.shopping', 'ongdalsaem.fridge', 'ongdalsaem.customMoods', 'ongdalsaem.dietPrefs'];
 
 export async function clearLocalUserData(reason: 'signOut' | 'deleteAccount') {
   try {
@@ -32,5 +33,6 @@ export async function clearLocalUserData(reason: 'signOut' | 'deleteAccount') {
     resetMealPlan();
     resetShopping();
     resetFridge();
+    resetDietPrefs();
   }
 }

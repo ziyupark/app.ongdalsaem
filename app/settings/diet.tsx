@@ -6,7 +6,7 @@ import { SettingsScreen } from '../../src/components/settings/Settings';
 import { saveDietPrefs, useDietPrefs, type DietPrefs } from '../../src/lib/dietPrefs';
 import { space } from '../../src/theme';
 
-/** Settings › Diet & allergies — saved as you tap (profiles.diet · allergies). */
+/** Settings › Diet & allergies — saved as you tap, on this device only (lib/dietPrefs). */
 export default function DietSettings() {
   const { t } = useTranslation();
   const saved = useDietPrefs();

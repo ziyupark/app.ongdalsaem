@@ -4,7 +4,8 @@
 
 ## v1.8.8 — 2026-11-29
 
-- **온보딩 Continue 활성 조건**: 1.3 Name = 이름 1자 이상 · 1.3b Taste = 칩 1개 이상 · 1.5 Daily pick time = 휠을 움직이거나 시간을 탭(시간 줄 탭 추가) · 1.3c Diet = 알레르기를 안 골랐으면 바로, 1개 이상 고르면 새 **동의 박스 2개**(Allergy disclaimer · Consent to use health data, Figma 1363:21586, `diet.consent.*` 9개 언어)를 둘 다 체크해야 켜짐 — 알레르기를 모두 해제하면 박스 숨김 · 체크 초기화. Skip은 그대로(항상 켜짐). 동의하면 Continue 때 새 테이블 `allergy_consent_log`에 기록(시각 · 문구 버전 · 언어, 마이그레이션 20261204000000)
+- **온보딩 Continue 활성 조건**: 1.3 Name = 이름 1자 이상 · 1.3b Taste = 칩 1개 이상 · 1.5 Daily pick time = 휠을 움직이거나 시간을 탭(시간 줄 탭 추가) · Skip은 그대로(항상 켜짐)
+- **식단 · 알레르기 = 기기에만 저장(운영자는 건강 정보를 수집하지 않음)**: `profiles.diet · allergies · custom_diet · custom_allergies` → AsyncStorage `ongdalsaem.dietPrefs`(계정 삭제 시 지움), 서버 컬럼은 마이그레이션 20261204000000에서 삭제. 1.3c 동의 박스 2개 삭제(Figma 1363:21586도 삭제) — Continue 항상 켜짐. 개인정보처리방침: 식단 · 알레르기 수집 항목과 "민감정보 별도 동의" 문장 삭제, 게시물에 직접 적은 건강 정보는 공개될 수 있다는 안내 추가. 이용약관 5조 3항: 추천 · 레시피는 참고용 · 알레르기 판단은 이용자 몫 면책 문구로 보강
 - **위치 허용 직후 바로 전환(한 번 더 누를 필요 없음)**: 시스템 창에서 허용한 직후 iOS가 아직 위치를 못 잡아 첫 요청이 실패하면 "위치 없음"으로 끝나 버튼을 다시 눌러야 했다 → 0.8초 뒤 한 번 더, 그래도 없으면 마지막으로 알려진 위치를 씀(`requestDeviceLocation`) — 홈 2.5 · 커뮤니티 · 질문 · 1.2 모두
 - **1.3 Name & photo에 Continue 버튼 · 풍경 크기 조정(Figma 1350:21020)**: 아래 고정 Button Primary L "Continue" 추가(키보드 위로 올라감) · 풍경 이미지 188.64 % × 67.27 % at 43.2 % → **254.2 % × 90.65 % at −15.53 % / 9.38 %**, Fade = 박스 y 76부터 150(투명 → bg/default)
 - **1.3 이름 칸 커서 깜빡임**: 화면이 열리면 "Your Nickname" 칸에 바로 포커스(키보드 · 커서 border/focus)

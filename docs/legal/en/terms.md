@@ -25,7 +25,7 @@ These terms set out how you may use the ongdalsaem mobile app (the "Service"), r
 ## 5. The Service
 1. The Service is free. It offers dish ideas for today's weather, sharing your dishes, acorns, comments, questions and messages, a meal plan and fridge memo, and a kitchen timer.
 2. Weather data comes from OpenWeather and may differ from the actual weather.
-3. Recipes, calories and ingredients are posted by users. If you have allergies or health conditions, check them yourself before cooking or eating.
+3. Recommendations, recipes, calories and ingredients are for reference only. Recipes and ingredients are posted by users, and diet and allergy filtering is based on dish names and ingredient lists, so it may be incomplete or wrong. You are responsible for deciding what to eat and whether it is safe for your allergies — check with the cook before eating. To the extent permitted by law, we are not liable for allergic reactions or other harm to your health from this.
 4. We may pause the Service for maintenance or outages and will tell you in advance when we can.
 
 ## 6. Your content

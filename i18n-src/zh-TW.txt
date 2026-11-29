@@ -1147,10 +1147,6 @@ add.duplicate=已經有這個了。
 add.add=新增
 add.removeTitle=要刪除「{{label}}」嗎？
 add.remove=刪除
-consent.disclaimerTitle=過敏免責聲明
-consent.disclaimerBody=ongdalsaem 的過敏資訊僅供參考。資訊依據料理名稱與食材清單，可能不完整或有誤。要吃什麼由你自行判斷並負完全責任。食用前請務必向料理的人確認。在法律允許的最大範圍內，營運者對食用任何料理所造成的過敏反應或其他損害不負任何責任。
-consent.healthTitle=健康資料使用同意
-consent.healthBody=我同意蒐集並使用我的過敏資訊（健康資料）來篩選料理。資料會保存到我刪除它或刪除帳號為止。我可以拒絕，但將無法使用過敏篩選。
 [notify]
 title=每天幾點\n傳送推薦給你？
 body=每天這個時間，送上一道適合今天天氣的菜。可在設定中更改。

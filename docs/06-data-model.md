@@ -53,13 +53,10 @@ interface Settings { appearance: 'system'|'light'|'dark'; tempUnit: 'C'|'F';   /
     dailyPick: boolean; dailyPickTime: string; timer: boolean };
   /* marketing: v1 미사용(광고 없음) — DB 컬럼만 있음 */ }
 // 측정 단위 설정은 두지 않는다.
-interface DietPrefs { diet: 'vegetarian'|'vegan'|'pescatarian'|null; allergies: Allergen[]; // Diet & allergies(9.1 행 · 온보딩 Taste 다음) — DB profiles.diet · allergies
-  customDiet: string[]; customAllergies: string[] }  // "Add your own"으로 직접 넣은 단어(각 1–20자, 목록당 최대 20개) — DB profiles.custom_diet · custom_allergies
+interface DietPrefs { diet: 'vegetarian'|'vegan'|'pescatarian'|null; allergies: Allergen[]; // Diet & allergies(9.1 행 · 온보딩 Taste 다음) — **기기에만 저장**(AsyncStorage `ongdalsaem.dietPrefs`, 서버로 보내지 않음 — 운영자는 건강 정보를 수집하지 않는다). 계정 삭제 시 기기에서도 지움
+  customDiet: string[]; customAllergies: string[] }  // "Add your own"으로 직접 넣은 단어(각 1–20자, 목록당 최대 20개)
 // 식단·알레르기 판정은 기기에서(src/lib/allergens.ts): 고정 항목 = 9개 언어 키워드 사전, 직접 넣은 단어 = 그 단어 자체를 요리 이름 · 재료에서 찾음.
-// DB: supabase/migrations/20261116000000_profile_diet_allergies.sql · 20261129000000_profile_custom_diet_tags.sql
-interface AllergyConsent { userId: string; disclaimer: true; healthData: true; consentVersion: string; language?: string; agreedAt: string }
-// 1.3c 동의 박스 2개를 체크하고 Continue → 한 줄 기록(문구 버전 = src/lib/allergyConsent.ts CONSENT_VERSION, 문구를 바꾸면 올림) — DB allergy_consent_log(본인만 insert · select, 수정 · 삭제 없음, 계정 삭제 시 함께 삭제)
-// DB: supabase/migrations/20261204000000_allergy_consent_log.sql
+// DB: 없음 — 예전 profiles.diet · allergies · custom_diet · custom_allergies(20261116000000 · 20261129000000)는 supabase/migrations/20261204000000_diet_prefs_device_only.sql에서 값과 함께 삭제
 // DB: supabase/migrations/20261030000000_dish_type_privacy_language.sql — foods(dish_type · place_name(예약) · allow_comments · region_precision) · profiles(언어 · 공개 기본값 · 메시지 · 위치)
 // 대기질(Home Air quality card): DB에 저장하지 않는다 — Edge Function weather(kind air · air_history)가 owm_cache에 30분 · 6시간 캐시. 기기에는 마지막 값(AsyncStorage air.last { key: 좌표 소수 2자리, reading: { pm10, pm25, observedAt, source, yesterday } })과 등급:시간대별 마지막 문장(air.lastLine { "bad:dinner": { templateId, menu } })만
 // Today's pick · 끼니 슬롯은 서버 API 없이 앱이 공개 게시물 풀에서 고른다(src/services/recommend.ts, 규칙 = 05-behavior §6.1 · §6.2). Mood Prompt(기분 입력)는 없다.

@@ -104,7 +104,7 @@
 - **v1 출시 언어 = English만**(`LAUNCHED_LANGUAGES`, `src/i18n/index.ts`). 나머지 8개 언어는 목록에 보이지만 Disabled(50 %), 둘째 줄 "{자체 표기} · Coming soon"(`settings.languageSoon`). 기기 언어가 아직 열리지 않은 언어면 Use device language를 켜도 English로 보인다. 예전에 고른 언어가 저장돼 있어도 English. 번역 파일은 그대로 두고, 언어를 열 때 `LAUNCHED_LANGUAGES`에 추가한다.
 
 ### Diet & allergies (코드 기준, Figma 없음)
-- 9.1 Diet & allergies 행에서 연다(온보딩 Taste 다음 단계와 같은 폼). 누를 때마다 바로 저장.
+- 9.1 Diet & allergies 행에서 연다(온보딩 Taste 다음 단계와 같은 폼). 누를 때마다 바로 저장(**이 기기에만** — 서버로 보내지 않음).
 - **DIET**: Chip "No restriction" · Vegetarian · Vegan · Pescatarian(하나만) + 직접 넣은 단어 + **Add your own**(Chip · Add, `plus`). "No restriction"을 누르면 식단과 직접 넣은 식단 단어를 모두 지운다.
 - **ALLERGIES**: 9개 알레르기 Chip(여러 개) + 직접 넣은 단어 + **Add your own**.
 - **Add your own** → 다이얼로그(8.2b Add your mood와 같은 카드): `plus` 배지 · 제목/설명 · 입력칸(1–20자, 카운터) · 이미 있는 항목(고정 항목 이름 포함, 대소문자 무시)이면 "You already have this one." · Cancel / Add. 넣은 단어는 선택된 Chip으로 보이고, 탭하면 "Remove “…”?" 확인 후 지운다. 목록당 최대 20개.
