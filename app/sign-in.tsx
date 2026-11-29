@@ -101,10 +101,10 @@ export default function SignIn() {
       if (__DEV__) console.log('[sign-in] result', provider, result.status);
       if (result.status === 'cancelled') return;
       const profile = await getMyProfile();
-      // New account: automatic @username, then onboarding from Taste (no nickname step).
+      // New account: automatic @username, then onboarding from 1.3 Name & photo (empty name = keep it).
       if (needsProfileSetup(profile)) {
         await ensureHandle(result.suggestedName);
-        router.push('/setup/taste');
+        router.push('/setup/name');
       }
       else router.replace('/home');
     } catch (e) {
@@ -200,6 +200,8 @@ export default function SignIn() {
         {/* The free-Apple-ID test build (FREE_APPLE_TEAM=1) can't sign in with Apple. */}
         {FREE_TEAM ? null : <AuthButton provider="Apple" label={t('signIn.apple')} onPress={() => run('Apple')} loading={busy === 'Apple'} disabled={busy !== null} />}
         <AuthButton provider="Google" label={t('signIn.google')} onPress={() => run('Google')} loading={busy === 'Google'} disabled={busy !== null} />
+        {/* Frame 1343:20957: legal line → 2 → data credit. */}
+        <View style={styles.legalBlock}>
         <Text variant="Caption" color={failed ? 'fg/destructive' : 'fg/muted'} style={styles.legal}>
           {failed ? (
             t('signIn.error')
@@ -216,6 +218,7 @@ export default function SignIn() {
         </Text>
         {/* Weather + air quality data credit (OpenWeather terms) — the Home air quality card doesn't repeat it. */}
         <Text variant="Caption" color="fg/muted" style={styles.legal}>{t('signIn.dataSource')}</Text>
+        </View>
       </View>
 
       {/* DEV ONLY — not in the design; stripped from release builds. */}
@@ -249,6 +252,7 @@ const styles = StyleSheet.create({
   details: { gap: space[2] },
   hero: { position: 'absolute' },
   actions: { position: 'absolute', left: space[20], right: space[20], gap: space[10] },
+  legalBlock: { gap: space[2] },
   legal: { textAlign: 'center' },
   // Bottom-left over the landscape, clear of the centred logo and the buttons.
   dev: { position: 'absolute', left: space[20] },

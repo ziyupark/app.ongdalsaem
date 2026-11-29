@@ -1110,7 +1110,6 @@ meals.dinner=晚餐
 removeAsk=要從菜單計畫移除嗎？
 planDay=規劃 {{date}}
 [taste]
-step=第 1 步，共 2 步
 title=你喜歡\n什麼樣的一餐？
 body=想選幾個都可以，我們會反映在推薦中。
 skip=略過
@@ -1118,7 +1117,6 @@ continue=繼續
 error=未能儲存 — 點「繼續」重試。
 [diet]
 title=飲食與過敏
-step=選填
 setupTitle=有不吃的\n食物嗎？
 setupBody=這些料理不會出現在推薦和搜尋結果中。隨時可以在設定中更改。
 dietLabel=飲食方式
@@ -1150,7 +1148,6 @@ add.add=新增
 add.removeTitle=要刪除「{{label}}」嗎？
 add.remove=刪除
 [notify]
-step=第 2 步，共 2 步
 title=每天幾點\n傳送推薦給你？
 body=每天這個時間，送上一道適合今天天氣的菜。可在設定中更改。
 skip=略過
@@ -1200,3 +1197,7 @@ noRecent=還沒有最近搜尋。
 dishes={{count}} 道料理
 results=「{{q}}」有 {{count}} 道料理
 noResultsBody=換個詞或心情標籤試試看。
+[name]
+hello=你好，
+placeholder=你的暱稱
+body=你可以每兩週在設定中\n更改一次這個名稱。

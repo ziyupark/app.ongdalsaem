@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '../../src/components/Button';
+import { SetupBackdrop } from '../../src/components/setup/SetupBackdrop';
 import { Text } from '../../src/components/Text';
 import { TopBar } from '../../src/components/TopBar';
 import { getPrefs, setPrefs } from '../../src/lib/prefs';
@@ -78,12 +79,12 @@ export default function NotifyStep() {
   return (
     <View style={[styles.root, { backgroundColor: color('bg/default'), paddingTop: insets.top }]}>
       <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
+      <SetupBackdrop />
       <View style={styles.bar}>
         <TopBar onBack={() => router.back()} backLabel={t('common.back')} />
         <Button label={t('notify.skip')} variant="Ghost" size="S" onPress={goHome} disabled={busy} style={styles.skip} />
       </View>
       <View style={styles.heading}>
-        <Text variant="Overline" color="fg/accent">{t('notify.step')}</Text>
         <Text variant="Display/L" accessibilityRole="header">{t('notify.title')}</Text>
         <Text variant="Body/M" color="fg/secondary">{t('notify.body')}</Text>
       </View>

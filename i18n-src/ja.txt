@@ -1110,7 +1110,6 @@ meals.dinner=夕食
 removeAsk=献立から削除しますか？
 planDay={{date}}の献立を立てる
 [taste]
-step=ステップ 1/2
 title=どんなごはんが\n好きですか？
 body=いくつでも選べます。おすすめに反映します。
 skip=スキップ
@@ -1118,7 +1117,6 @@ continue=続ける
 error=保存できませんでした — 「続ける」をタップして再試行してください。
 [diet]
 title=食事制限・アレルギー
-step=任意
 setupTitle=避けている食べ物は\nありますか？
 setupBody=該当する料理はおすすめと検索から外します。設定からいつでも変更できます。
 dietLabel=食事スタイル
@@ -1150,7 +1148,6 @@ add.add=追加
 add.removeTitle=「{{label}}」を削除しますか？
 add.remove=削除
 [notify]
-step=ステップ 2/2
 title=毎日何時に\nおすすめを受け取りますか？
 body=毎日この時間に、今日の天気に合う一品をお届けします。設定で変更できます。
 skip=スキップ
@@ -1200,3 +1197,7 @@ noRecent=最近の検索はまだありません。
 dishes=料理{{count}}件
 results=「{{q}}」の料理{{count}}件
 noResultsBody=別の言葉や気分タグで探してみましょう。
+[name]
+hello=こんにちは、
+placeholder=ニックネーム
+body=この名前は設定で\n2週間ごとに変更できます。

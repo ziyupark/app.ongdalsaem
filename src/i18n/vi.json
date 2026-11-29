@@ -30,7 +30,6 @@
     "error": "Đăng nhập đang ngủ trưa — chạm để thử lại."
   },
   "taste": {
-    "step": "Bước 1/2",
     "title": "Bạn thích\nbữa ăn kiểu nào?",
     "body": "Chọn bao nhiêu tùy thích. Gợi ý sẽ theo khẩu vị của bạn.",
     "skip": "Bỏ qua",
@@ -39,7 +38,6 @@
   },
   "diet": {
     "title": "Chế độ ăn & dị ứng",
-    "step": "Tùy chọn",
     "setupTitle": "Bạn có kiêng\nmón gì không?",
     "setupBody": "Những món đó sẽ không xuất hiện trong gợi ý và kết quả tìm kiếm. Bạn có thể đổi bất cứ lúc nào trong Cài đặt.",
     "dietLabel": "Chế độ ăn",
@@ -78,7 +76,6 @@
     }
   },
   "notify": {
-    "step": "Bước 2/2",
     "title": "Mấy giờ gửi\ngợi ý mỗi ngày?",
     "body": "Một món cho thời tiết hôm nay, mỗi ngày vào giờ này. Có thể đổi trong Cài đặt.",
     "skip": "Bỏ qua",
@@ -1435,5 +1432,10 @@
     "dishes": "{{count}} món",
     "results": "{{count}} món cho “{{q}}”",
     "noResultsBody": "Thử từ khác hoặc thẻ tâm trạng."
+  },
+  "name": {
+    "hello": "Xin chào,",
+    "placeholder": "Biệt danh của bạn",
+    "body": "Bạn có thể đổi tên này\nmỗi hai tuần trong Cài đặt."
   }
 }

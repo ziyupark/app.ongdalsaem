@@ -21,7 +21,7 @@ async function nextRoute() {
       const profile = await getMyProfile();
       if (!needsProfileSetup(profile)) return '/home';
       await ensureHandle();
-      return '/setup/taste';
+      return '/setup/name';
     } catch {
       return '/home';
     }

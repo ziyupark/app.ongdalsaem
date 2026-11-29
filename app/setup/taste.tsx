@@ -7,13 +7,14 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '../../src/components/Button';
 import { Icon } from '../../src/components/Icon';
+import { SetupBackdrop } from '../../src/components/setup/SetupBackdrop';
 import { Text } from '../../src/components/Text';
 import { TopBar } from '../../src/components/TopBar';
 import { TASTE_TAGS } from '../../src/lib/tags';
 import { saveFavoriteTags } from '../../src/services/profile';
 import { radius, space, useTheme } from '../../src/theme';
 
-/** Onboarding taste step (first step after sign-in, before diet and 1.5 Daily pick time). Picks → profiles.favorite_tags. */
+/** 1.3b Taste — Figma 1350:21208 (after 1.3 Name & photo, before diet and 1.5 Daily pick time). Picks → profiles.favorite_tags. */
 export default function TasteStep() {
   const insets = useSafeAreaInsets();
   const { color, scheme } = useTheme();
@@ -46,13 +47,13 @@ export default function TasteStep() {
   return (
     <View style={[styles.root, { backgroundColor: color('bg/default'), paddingTop: insets.top }]}>
       <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
+      <SetupBackdrop />
       <View style={styles.bar}>
         <TopBar onBack={() => router.back()} backLabel={t('common.back')} />
         <Button label={t('taste.skip')} variant="Ghost" size="S" onPress={next} style={styles.skip} />
       </View>
       <ScrollView contentContainerStyle={{ paddingBottom: 56 + space[40] + bottom }}>
         <View style={styles.heading}>
-          <Text variant="Overline" color="fg/accent">{t('taste.step')}</Text>
           <Text variant="Display/L" accessibilityRole="header">{t('taste.title')}</Text>
           <Text variant="Body/M" color="fg/secondary">{t('taste.body')}</Text>
         </View>

@@ -30,7 +30,6 @@
     "error": "Sign-in is napping — tap to try again."
   },
   "taste": {
-    "step": "Step 1 of 2",
     "title": "What kind of meal\ndo you love?",
     "body": "Pick as many as you like. We’ll lean your picks this way.",
     "skip": "Skip",
@@ -39,7 +38,6 @@
   },
   "diet": {
     "title": "Diet & allergies",
-    "step": "Optional",
     "setupTitle": "Anything you\nstay away from?",
     "setupBody": "We’ll leave these dishes out of your picks and search. You can change this anytime in Settings.",
     "dietLabel": "Diet",
@@ -78,7 +76,6 @@
     }
   },
   "notify": {
-    "step": "Step 2 of 2",
     "title": "When should we send\nyour daily pick?",
     "body": "One dish for today’s weather, every day at this time. You can change it in Settings.",
     "skip": "Skip",
@@ -1458,5 +1455,10 @@
     "results_one": "{{count}} dish for “{{q}}”",
     "results_other": "{{count}} dishes for “{{q}}”",
     "noResultsBody": "Try another word or a mood tag."
+  },
+  "name": {
+    "hello": "Hello,",
+    "placeholder": "Your Nickname",
+    "body": "You can change this name\nevery two weeks in Settings."
   }
 }

@@ -4,6 +4,7 @@
 
 ## v1.8.8 — 2026-11-29
 
+- **01 온보딩 새 디자인(Figma 59:2359)**: **1.3 Name & photo** 추가(1350:21020 — "Hello," + 이름 칸, 아바타 사진, Skip = 자동 username 유지) · 1.3b Taste 1350:21208 · 1.3c Diet 1359:10495 · 1.5 1359:10635(1.3c · 1.5는 새로 그림). 배경 = 지금 날씨 무드(1.2와 같은 하늘 · 모션), 단계 표시 Overline 삭제(`taste/diet/notify.step` 키 삭제, `name.*` 9개 언어 추가). 위치 권한은 1.2에서만 묻는다(1.3c는 묻지 않음). 1.2 하단 법적 문구 · 데이터 출처 두 줄 간격 10 → **2**(1343:20957)
 - **1.4 Location 화면 삭제**: 위치 권한은 1.2 Sign in에서 이미 묻기 때문에 온보딩의 위치 단계를 뺌. 식단 단계 Continue / Skip 때 권한 결과로 도시(또는 위치 꺼짐)를 조용히 저장하고 바로 1.5로. 단계 표시 STEP n OF 3 → **OF 2**(9개 언어), `location.*` 문구 키 삭제
 - **크래시 리포트 = Sentry(보이는 변화 없음)**: `@sentry/react-native` ~8.28(Expo 플러그인 · `metro.config.js`) — 오류 · 네이티브 크래시만(성능 추적 · 세션 리플레이 · 사용자 정보 없음, `sendDefaultPii: false`). 개발 빌드와 `EXPO_PUBLIC_SENTRY_DSN`이 빈 빌드는 보내지 않음(`src/lib/sentry.ts`). 소스맵 업로드는 production EAS 빌드만(development · preview는 `SENTRY_DISABLE_AUTO_UPLOAD`). 개인정보 매니페스트에 크래시 데이터(연결 안 됨 · 추적 아님) 추가 — **네이티브 다시 빌드 필요**
 - **성능(보이는 변화 없음)**: 홈 피드 게시물을 가상화 목록(FlatList)으로 — 화면 밖 게시물은 내렸다가 다시 그림(내 도토리 · 저장 표시는 유지). 홈 · 타이머 · 프로필 · 커뮤니티 · 태그 · 나라 · 명절 · 7.1의 wash 스크롤을 UI 스레드에서 처리. 날씨 모션의 transform · opacity가 Shadow Tree commit을 건너뜀(Reanimated `*_SYNCHRONOUSLY_UPDATE_UI_PROPS`, `package.json` — **네이티브 다시 빌드 필요**). `console.*`는 개발 빌드에서만

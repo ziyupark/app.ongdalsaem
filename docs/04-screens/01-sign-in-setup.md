@@ -4,13 +4,15 @@
 
 ## 01 Sign in & setup — [섹션 59:2359](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=59-2359)
 
-1.2 Sign in(Welcome) · 1.3b Taste · 1.5 Daily pick time (이 순서, 1.3 Profile setup · 1.4 Location은 삭제 — @username 자동 생성, 위치는 1.2에서 묻는다). **1.3b · 1.5는 앱에만 있고 Figma 프레임이 없다**(코드 기준). 로그인은 **Apple · Google만**(이메일 로그인 1.2b · 1.3 · 1.4 · 1.4b는 [99-removed-in-v1](99-removed-in-v1.md)).
+1.2 Sign in(Welcome) · 1.3 Name & photo · 1.3b Taste · 1.3c Diet & allergies · 1.5 Daily pick time (이 순서, 1.4 Location은 삭제 — 위치는 1.2에서만 묻는다). 로그인은 **Apple · Google만**(이메일 로그인 1.2b · 1.3 · 1.4 · 1.4b는 [99-removed-in-v1](99-removed-in-v1.md)).
 
-**공통 규칙(01 전 화면)**: TopBar가 있는 화면의 제목은 Display/L, 시작 위치 y 118(1.3b · 1.5는 STEP Overline이 118). 가운데 정렬 블록(아바타 · 오브 · 도시 · 하단 링크)은 패딩이 아니라 정렬(center)로 맞춘다.
+**공통 규칙(01 전 화면)**: TopBar가 있는 화면의 제목은 Display/L, 시작 위치 y 118(단계 표시 Overline은 없다). 가운데 정렬 블록(아바타 · 오브 · 도시 · 하단 링크)은 패딩이 아니라 정렬(center)로 맞춘다.
 
 **버튼 위치 규칙(01 전 화면 공통)**: 주 버튼(검정 Primary L, 56)은 항상 **화면 아래 y 744–800**에 고정한다(Home Indicator 위 10). 보조 버튼이 있으면 그 위에 쌓는다(1.2 Apple 698–744 · Google 754–800, gap 10). 레이어 = `Block · Button (fixed)`(absolute, 고정 요소 — 스크롤·키보드와 관계없이 같은 자리). 키보드가 올라오면 버튼은 키보드 바로 위로 함께 올라간다(구현).
 
-**흐름 원칙**: 신규 = 1.2(Apple/Google, @username 자동 생성) → 1.3b(건너뛰기 가능) → 식단 · 알레르기(선택, 건너뛰기 가능) → 1.5(건너뛰기 가능) → 2.1. 단계 표시는 **STEP n OF 2**(1.3b = 1 · 1.5 = 2, 식단 단계는 "Optional"). 기존 사용자 = 1.2 → 2.1.
+**흐름 원칙**: 신규 = 1.2(Apple/Google, @username 자동 생성) → 1.3(건너뛰기 가능) → 1.3b(건너뛰기 가능) → 1.3c(건너뛰기 가능) → 1.5(건너뛰기 가능) → 2.1. 단계 표시(STEP n OF n)는 없다. 기존 사용자 = 1.2 → 2.1.
+
+**배경(1.3 · 1.3b · 1.3c · 1.5)** = 1.2와 같은 **지금 날씨 무드**(LaunchBackdrop: 하늘 · 모션 · 흰 글로, 공유 날씨 읽기 useHere — 모르면 맑음). 1.3만 아래 풍경(1.2와 같은 Rectangle 22)이 있다.
 
 ### 1.2 Sign in (Welcome) — [1207:10884](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=1207-10884)
 - 앱을 처음 열었을 때 보는 **보편적인 시작 화면**: 위 날씨 헤더(지금 내 위치 날씨, 가운데 정렬), 지금 날씨 3D, 아래 로그인 버튼 2개(Apple · Google). 이메일 · 비밀번호 입력은 없다. **하늘 · 모션 · 3D 아이콘은 지금 날씨를 따른다.**
@@ -27,27 +29,35 @@
 - 로그인 처리(Supabase Auth): **Apple** = iOS 기본 Apple 로그인 시트 → identity token + nonce로 세션 생성(Android는 웹 로그인). Apple이 처음 한 번만 주는 이름은 계정 메타데이터에 저장해 @username 자동 생성에 쓴다. **Google** = Supabase OAuth를 앱 안 인증 창으로 열고 `ongdalsaem://auth-callback`으로 돌아와 코드 교환(PKCE).
 - 요청 중에는 누른 버튼이 흐려지고 두 버튼 모두 비활성. 실패하면 Caption 자리(버튼 아래)에 fg/destructive "Sign-in is napping — tap to try again."
 
-### 1.3 Profile setup — 삭제(닉네임 기능 없음)
-- 닉네임(Display name)을 정하는 단계는 없다. **첫 로그인 때 @username을 자동으로 만든다**: Apple/Google에서 받은 이름(없으면 `cook`)을 소문자 로마자로 바꾸고(한글은 로마자 변환) 허용 문자 `a–z 0–9 . _`만 남긴 뒤 `_` + 4자리 숫자(예: Jiyu → `jiyu_4821`). 중복이면 숫자를 다시 뽑는다. 3–20자.
-- 앱 어디서나 이름 = username, **@는 어디에도 붙이지 않는다**(`jiyu_4821` — 댓글 · 질문 답변 · 게시물 · 질문 카드 · 프로필 카드 · 설정 · 차단 목록). 바꾸기는 9.2에서만. 프로필 사진도 9.2에서 정한다.
-- 로그인 직후 바로 **1.3b**로 간다. 온보딩을 마친 기준 = username이 있는지.
+### 1.3 Name & photo — [1350:21020](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=1350-21020)
+- 첫 로그인 때 **@username을 자동으로 만든다**: Apple/Google에서 받은 이름(없으면 `cook`)을 소문자 로마자로 바꾸고(한글은 로마자 변환) 허용 문자 `a–z 0–9 . _`만 남긴 뒤 `_` + 4자리 숫자(예: Jiyu → `jiyu_4821`). 중복이면 숫자를 다시 뽑는다. 3–20자. 이 화면에서 원하는 이름(= username)과 프로필 사진을 정할 수 있다.
+- 앱 어디서나 이름 = username, **@는 어디에도 붙이지 않는다**(댓글 · 질문 답변 · 게시물 · 질문 카드 · 프로필 카드 · 설정 · 차단 목록). 나중에 바꾸기는 9.2(14일에 한 번).
+- 블록: 날씨 무드 하늘 + 풍경 → StatusBar → TopBar(Inline, 가운데 Logo · Compact, 오른쪽 Button Ghost S **"Skip"**) → y 214 가운데 세로(gap 8): **아바타 96**(Avatar 74 at 6, 7 — 빈 상태 bg/emphasis + 흰 `plus` 24, 1.2 흰 테두리 · 카메라 배지 32 at 58, 58, bg/primary, radius lg, 2px bg/default 테두리, 탭 = 사진 고르기 1:1) → **[pt 12 · Display/L "Hello," → 22 → 이름 칸]** → 16 → Body/M fg/secondary 가운데 **"You can change this name / every two weeks in Settings."**
+  - 이름 칸 = 흰 20 % + 1px 흰 테두리, radius full, 높이 65, 좌우 24, **글로 = 지금 날씨 하늘의 가운데 색**(blur 21.2). 글자 Display/L, 자리표시 **"Your Nickname"** fg/disabled 85 %. 칸 너비는 글자에 맞춰 늘어난다(최대 화면 − 40). 소문자 · 공백 없음.
+  - 오류(형식 · 이미 쓰는 이름 · 금지어 · 저장 실패)는 칸 테두리 fg/destructive + 안내 줄 자리에 fg/destructive 문구(`settings.handleFormat` · `handleTaken` · `moderation.objectionable` · `saveFailed`).
+- 동작: 키보드 Next(Return) → 이름을 적었으면 username으로 저장(9.2와 같이 14일 대기가 시작됨) · 사진을 골랐으면 업로드 → 1.3b. 이름을 비워 두면 자동 username 유지. **Skip** = 자동 username 유지(고른 사진은 저장) → 1.3b. 뒤로 → BACK.
+- 온보딩을 마친 기준 = username이 있는지(자동 생성으로 이미 있음 — 1.3에 다시 오지 않는다).
 
-### 1.3b Taste — 앱 전용(Figma 프레임 없음)
+### 1.3b Taste — [1350:21208](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=1350-21208)
 - 목적: 좋아하는 한 끼 취향을 골라 Today’s pick 추천에 반영한다. 여러 개 고를 수 있고 건너뛸 수 있다.
-- 블록: StatusBar → TopBar(Inline, 오른쪽 Button Ghost S **"Skip"**) → Overline "STEP 1 OF 2" + 12 + Display/L **"What kind of meal / do you love?"** + 12 + Body/M fg/secondary "Pick as many as you like. We’ll lean your picks this way." → 24 → **취향 카드 2열**(좌우 20, gap 10).
+- 블록: StatusBar → TopBar(Inline, 오른쪽 Button Ghost S **"Skip"**) → 12 → Display/L **"What kind of meal / do you love?"** + 12 + Body/M fg/secondary "Pick as many as you like. We’ll lean your picks this way." → 24 → **취향 카드 2열**(좌우 20, gap 10).
   - 카드 = 가로(padding 16, gap 10, radius lg, 1px 테두리): 태그 아이콘 22 · Body/M Strong 라벨 · 오른쪽 체크 원 22. 기본 bg/subtle + border/default, 아이콘 fg/secondary, 빈 원(1px border/strong). **선택** = bg/accent-subtle + border/accent, 아이콘 fg/accent, 원 bg/inverse + `check` 14 fg/inverse.
   - 태그 13개: 무드 10(cozy · calm · fresh · energized · comforting · nostalgic · celebrating · lazy · together · hearty) + 끼니 3(vegan · seafood · snack). 라벨은 8.2의 태그 이름과 같다.
   - [고정] Button Primary L **"Continue"**. 저장 실패 시 버튼 위 Caption fg/destructive "Didn’t save — tap Continue to retry."
 - 저장: 고른 태그 → `profiles.favorite_tags`. 아무것도 안 골랐으면 저장 없이 넘어간다.
-- 이동: 뒤로 → BACK · Continue / Skip → 식단 · 알레르기(선택) → 1.5.
+- 이동: 뒤로 → BACK · Continue / Skip → 1.3c.
+
+### 1.3c Diet & allergies — [1359:10495](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=1359-10495)
+- 1.3b와 같은 틀(날씨 무드 하늘 · TopBar + Skip · Display/L "Anything you / stay away from?" + Body/M) → 24 → 식단 칩 그룹 · 알레르기 칩 그룹(Overline 라벨 + Chip, gap 8) · Caption 안내(설정 9.x Diet & allergies와 같은 DietForm). [고정] Continue.
+- Continue / Skip 때 1.2에서 정한 위치 결과를 저장(권한 있음 → 도시, 없음 → 위치 꺼짐, **여기서는 권한을 묻지 않는다**) → 1.5.
 
 ### 1.4 Location — 삭제(별도 화면 없음)
 - 위치 권한은 **1.2 Sign in이 열릴 때** 묻는다. 온보딩 식단 단계의 Continue / Skip 때 그 결과를 조용히 저장한다: 권한 있음 → 기기 좌표로 도시를 읽어 `profiles.city · country`, `location_enabled = true` / 권한 없음 · 위치 서비스 꺼짐 → `location_enabled = false`, 1.5 다음 Home이 **2.5** 상태로 열린다(도시 고르기 · 위치 허용).
 - 개인정보: 서버에는 **도시/구 단위만** 전송. 좌표는 기기 안에서 도시 이름 · 날씨 조회에만 쓴다.
 
-### 1.5 Daily pick time — 앱 전용(Figma 프레임 없음)
+### 1.5 Daily pick time — [1359:10635](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=1359-10635)
 - 목적: 매일 Today’s pick 알림을 받을 시간을 정하고 알림 권한을 묻는다.
-- 블록: StatusBar → TopBar(Inline, 오른쪽 Button Ghost S **"Skip"**) → Overline "STEP 2 OF 2" + Display/L **"When should we send / your daily pick?"** + Body/M fg/secondary "One dish for today’s weather, every day at this time. You can change it in Settings." → 40 → **시간 휠**(좌우 20, 5줄 보임, 줄 높이 46, 30분 간격 48개, 시각 표기는 앱 언어 형식). 가운데 줄 = bg/subtle + 1px border/default radius md 강조, 글자 Title/L fg/default · 나머지 Body/L fg/muted(한 칸 떨어지면 70 %, 그 밖 40 %). 처음 위치 = 저장된 시간(기본 07:30).
+- 블록: StatusBar → TopBar(Inline, 오른쪽 Button Ghost S **"Skip"**) → Display/L **"When should we send / your daily pick?"** + Body/M fg/secondary "One dish for today’s weather, every day at this time. You can change it in Settings." → 40 → **시간 휠**(좌우 20, 5줄 보임, 줄 높이 46, 30분 간격 48개, 시각 표기는 앱 언어 형식). 가운데 줄 = bg/subtle + 1px border/default radius md 강조, 글자 Title/L fg/default · 나머지 Body/L fg/muted(한 칸 떨어지면 70 %, 그 밖 40 %). 처음 위치 = 저장된 시간(기본 07:30).
   - [고정] Button Primary L `bell` **"Turn on notifications"**
 - 동작: 버튼 → `prefs.pickTimes` = [고른 시간] 저장(시간 추가는 9.4에서, 최대 5개) + Daily pick 알림 켬 → 시스템 알림 권한 요청 → 기기 토큰과 시간을 서버에 저장 → Home. Skip → 저장 없이 Home.
 - 이동: 위치 권한이 없으면(1.2에서 거부) Home은 2.5 상태로 연다.

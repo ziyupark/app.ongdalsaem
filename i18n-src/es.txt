@@ -1128,7 +1128,6 @@ meals.dinner=Cena
 removeAsk=¿Quitar del plan de comidas?
 planDay=Planear {{date}}
 [taste]
-step=Paso 1 de 2
 title=¿Qué comidas\nte gustan?
 body=Elige todas las que quieras. Tendremos en cuenta tus gustos.
 skip=Omitir
@@ -1136,7 +1135,6 @@ continue=Continuar
 error=No se guardó: toca Continuar para reintentar.
 [diet]
 title=Dieta y alergias
-step=Opcional
 setupTitle=¿Hay algo\nque no comes?
 setupBody=Dejaremos esos platos fuera de tus recomendaciones y búsquedas. Puedes cambiarlo cuando quieras en Ajustes.
 dietLabel=Dieta
@@ -1168,7 +1166,6 @@ add.add=Añadir
 add.removeTitle=¿Quitar «{{label}}»?
 add.remove=Quitar
 [notify]
-step=Paso 2 de 2
 title=¿A qué hora te enviamos\ntu sugerencia diaria?
 body=Un plato para el clima de hoy, cada día a esta hora. Puedes cambiarlo en Ajustes.
 skip=Omitir
@@ -1223,3 +1220,7 @@ dishes_other={{count}} platos
 results_one={{count}} plato para “{{q}}”
 results_other={{count}} platos para “{{q}}”
 noResultsBody=Prueba otra palabra o una etiqueta de ánimo.
+[name]
+hello=Hola,
+placeholder=Tu apodo
+body=Puedes cambiar este nombre\ncada dos semanas en Ajustes.

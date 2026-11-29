@@ -1110,7 +1110,6 @@ meals.dinner=Makan malam
 removeAsk=Hapus dari rencana makan?
 planDay=Rencanakan {{date}}
 [taste]
-step=Langkah 1 dari 2
 title=Makanan seperti apa\nyang kamu suka?
 body=Pilih sebanyak yang kamu mau. Rekomendasi akan menyesuaikan.
 skip=Lewati
@@ -1118,7 +1117,6 @@ continue=Lanjutkan
 error=Gagal menyimpan — ketuk Lanjutkan untuk mencoba lagi.
 [diet]
 title=Pola makan & alergi
-step=Opsional
 setupTitle=Ada makanan\nyang kamu hindari?
 setupBody=Masakan seperti itu tidak akan muncul di rekomendasi dan pencarian. Bisa diubah kapan saja di Pengaturan.
 dietLabel=Pola makan
@@ -1150,7 +1148,6 @@ add.add=Tambah
 add.removeTitle=Hapus “{{label}}”?
 add.remove=Hapus
 [notify]
-step=Langkah 2 dari 2
 title=Jam berapa kami kirim\nrekomendasi harianmu?
 body=Satu hidangan untuk cuaca hari ini, setiap hari di jam ini. Bisa diubah di Pengaturan.
 skip=Lewati
@@ -1200,3 +1197,7 @@ noRecent=Belum ada pencarian terakhir.
 dishes={{count}} masakan
 results={{count}} masakan untuk “{{q}}”
 noResultsBody=Coba kata lain atau tag suasana hati.
+[name]
+hello=Halo,
+placeholder=Nama panggilanmu
+body=Kamu bisa mengganti nama ini\nsetiap dua minggu di Pengaturan.

@@ -6,12 +6,13 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '../../src/components/Button';
 import { DietForm } from '../../src/components/settings/DietForm';
+import { SetupBackdrop } from '../../src/components/setup/SetupBackdrop';
 import { Text } from '../../src/components/Text';
 import { TopBar } from '../../src/components/TopBar';
 import { hasDietPrefs, NO_DIET } from '../../src/lib/allergens';
 import { saveDietPrefs, type DietPrefs } from '../../src/lib/dietPrefs';
 import { refreshHere } from '../../src/lib/useHere';
-import { requestDeviceLocation, reverseGeocodeCity } from '../../src/services/location';
+import { hasLocationPermission, requestDeviceLocation, reverseGeocodeCity } from '../../src/services/location';
 import { saveLocationChoice } from '../../src/services/profile';
 import { space, useTheme } from '../../src/theme';
 
@@ -20,7 +21,8 @@ import { space, useTheme } from '../../src/theme';
  * otherwise location off (Home opens in 2.5). Only the city is stored; coordinates never leave the device.
  */
 async function saveSignInLocation(): Promise<boolean> {
-  const coords = await requestDeviceLocation();
+  // Never asks here: the only location prompt is on 1.2 Sign in. No permission → location off.
+  const coords = (await hasLocationPermission()) ? await requestDeviceLocation() : null;
   if (!coords) {
     await saveLocationChoice({ locationEnabled: false }).catch(() => undefined);
     refreshHere();
@@ -71,13 +73,13 @@ export default function DietStep() {
   return (
     <View style={[styles.root, { backgroundColor: color('bg/default'), paddingTop: insets.top }]}>
       <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
+      <SetupBackdrop />
       <View style={styles.bar}>
         <TopBar onBack={() => router.back()} backLabel={t('common.back')} />
         <Button label={t('taste.skip')} variant="Ghost" size="S" onPress={skip} disabled={saving} style={styles.skip} />
       </View>
       <ScrollView contentContainerStyle={{ paddingBottom: 56 + space[40] + bottom }}>
         <View style={styles.heading}>
-          <Text variant="Overline" color="fg/accent">{t('diet.step')}</Text>
           <Text variant="Display/L" accessibilityRole="header">{t('diet.setupTitle')}</Text>
           <Text variant="Body/M" color="fg/secondary">{t('diet.setupBody')}</Text>
         </View>
