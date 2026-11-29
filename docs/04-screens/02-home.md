@@ -30,7 +30,7 @@
    - 상태(머리 줄에 시각 없음 + 구분선 아래): 읽는 중 = "Checking the air in your neighborhood…" + 스켈레톤(최대 10초, 이후 noData) · 기기 위치 없음(권한 거부 · 9.7 도시 선택) = locationDenied 문구 + Button Outline S "Turn on location"(→ 위치 권한) · 못 읽음 = noData 문구 + "Try again".
    - 2.5 Location off(도시도 없음) 화면에는 두지 않는다(Location card가 이미 위치를 묻는다). 2.6 날씨 없음이어도 대기질은 따로 읽어 보여 준다.
 5. **Block · feed — 피드** (Weather card 아래, 전체 폭, padding-top 24, 게시물 사이 간격 없음 — 각 Feed Post의 아래 padding 18) — 홈의 중심은 **날씨에 맞는 요리 추천**(Weather card의 끼니 슬롯 + 이 피드). Today’s pick 카드 · Nearby card(Similar Bites)는 없다(2.1 19:191에서 뺌):
-   - 피드 헤더 · Similar 칩 줄은 없다. **Feed Post ×N**([§3.3](../02-components.md))만 이어진다.
+   - 피드 헤더 · Similar 칩 줄은 없다. **Feed Post ×N**([§3.3](../02-components.md))만 이어진다. 사진이 여러 장이면 사진 칸을 **옆으로 넘겨** 한 장씩 본다(7.1과 같은 페이징, Photo Counter "n / total"이 따라 바뀜). 어느 사진을 탭해도 7.1.
    - 20개 이상이면 끝에 **Loading more**(16px 원호 스피너 fg/accent + Caption fg/muted `Loading more like this…`).
    - **Tab bar spacer** 96px.
    - 피드 내용 규칙은 [§6.7](../05-behavior.md).

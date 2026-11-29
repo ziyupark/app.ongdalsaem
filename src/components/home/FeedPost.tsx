@@ -3,7 +3,7 @@ import { MoreHorizontal } from '../icons/ongdal';
 import { Bookmark, MessageCircle, Share } from '../icons/ongdal';
 import { memo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { FlatList, Pressable, StyleSheet, useWindowDimensions, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { radius, space, useTheme, type WeatherMood } from '../../theme';
 import { AcornIcon } from '../AcornIcon';
 import { Icon } from '../Icon';
@@ -11,8 +11,11 @@ import { PhotoCounter, WeatherTag } from '../PhotoTags';
 import { Text } from '../Text';
 
 type Pic = number | { uri: string };
+const MEDIA_H = 402;
 export type FeedPostData = {
-  id: string; name: string; meta: string; avatar?: Pic; photo: Pic; photoCount: number;
+  id: string; name: string; meta: string; avatar?: Pic;
+  /** All photos, in order — more than one = swipe sideways (paging), counter "n / total". */
+  photos: Pic[];
   weather: WeatherMood; tempC: number; acorns: number; comments: number; caption: string;
   /** Real posts: my current acorn / save (acorns excludes mine), so toggling stays exact. */
   given?: boolean; saved?: boolean;
@@ -22,7 +25,7 @@ export type FeedPostData = {
 
 /**
  * Feed Post 119:601 (390 wide, padding-bottom 24): Header (avatar 40 · name/meta · more — only with onMore: someone else's post → report / block) → Media 350×402 radius 32, 20 in from each side
- * (Weather Tag XL with condition top-left 18 · Photo Counter bottom-left: left 18, bottom 16) → Actions (acorn · comment · share ··· save) → Caption.
+ * (photos page sideways like 7.1 · Weather Tag XL with condition top-left 18 · Photo Counter "n / total" bottom-left: left 18, bottom 16) → Actions (acorn · comment · share ··· save) → Caption.
  */
 export const FeedPost = memo(function FeedPost({ post, onOpen, onAuthor, onComments, onShare, onMore, onAcorn, onSave }: {
   post: FeedPostData; onOpen?: () => void; onAuthor?: () => void; onComments?: () => void; onShare?: () => void; onMore?: () => void;
@@ -33,6 +36,11 @@ export const FeedPost = memo(function FeedPost({ post, onOpen, onAuthor, onComme
   const { t } = useTranslation();
   const [given, setGiven] = useState(!!post.given);
   const [saved, setSaved] = useState(!!post.saved);
+  const [page, setPage] = useState(0);
+  const { width: screenW } = useWindowDimensions();
+  const mediaW = screenW - space[20] * 2;
+  const total = post.photos.length;
+  const onPage = (e: NativeSyntheticEvent<NativeScrollEvent>) => setPage(Math.round(e.nativeEvent.contentOffset.x / mediaW));
   const toggleGiven = () => {
     const on = !given;
     setGiven(on);
@@ -66,17 +74,32 @@ export const FeedPost = memo(function FeedPost({ post, onOpen, onAuthor, onComme
           </Pressable>
         ) : null}
       </View>
-      <Pressable accessibilityRole="imagebutton" accessibilityLabel={post.caption} onPress={onOpen} style={styles.media}>
-        <Image source={post.photo} style={StyleSheet.absoluteFill} contentFit="cover" />
-        <View style={styles.tagTL}>
+      <View style={styles.media}>
+        {/* Horizontal paging inside the vertical feed — a tap on any photo opens the post. */}
+        <FlatList
+          data={post.photos}
+          keyExtractor={(_, i) => String(i)}
+          horizontal
+          pagingEnabled
+          scrollEnabled={total > 1}
+          nestedScrollEnabled
+          showsHorizontalScrollIndicator={false}
+          onMomentumScrollEnd={onPage}
+          renderItem={({ item, index }) => (
+            <Pressable accessibilityRole="imagebutton" accessibilityLabel={total > 1 ? `${post.caption} · ${t('home.photoCount', { n: index + 1, total })}` : post.caption} onPress={onOpen}>
+              <Image source={item} style={{ width: mediaW, height: MEDIA_H }} contentFit="cover" transition={150} />
+            </Pressable>
+          )}
+        />
+        <View pointerEvents="none" style={styles.tagTL}>
           <WeatherTag mood={post.weather} tempC={post.tempC} condition={t(`weather.${post.weather}`)} />
         </View>
-        {post.photoCount > 1 ? (
-          <View style={styles.counterBL}>
-            <PhotoCounter label={t('home.photoCount', { n: 1, total: post.photoCount })} />
+        {total > 1 ? (
+          <View pointerEvents="none" style={styles.counterBL}>
+            <PhotoCounter label={t('home.photoCount', { n: page + 1, total })} />
           </View>
         ) : null}
-      </Pressable>
+      </View>
       <View style={styles.actions}>
         <Pressable accessibilityRole="button" accessibilityLabel={t('home.acorns', { count: acorns })} accessibilityState={{ selected: given }} onPress={toggleGiven} style={styles.count}>
           <AcornIcon size={24} filled={!!given} />
@@ -109,7 +132,7 @@ const styles = StyleSheet.create({
   avatar: { width: 40, height: 40, borderRadius: radius.full, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
   author: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: space[10] },
   who: { flex: 1, justifyContent: 'center', gap: space[2] }, // Figma gap 1 → nearest token
-  media: { height: 402, marginHorizontal: space[20], borderRadius: radius['2xl'], overflow: 'hidden' }, // Media 119:620 — 350×402, radius 32
+  media: { height: MEDIA_H, marginHorizontal: space[20], borderRadius: radius['2xl'], overflow: 'hidden' }, // Media 119:620 — 350×402, radius 32
   // Media padding 18 18 16 18 (Figma component value)
   tagTL: { position: 'absolute', left: 18, top: 18 },
   counterBL: { position: 'absolute', left: 18, bottom: space[16] },
