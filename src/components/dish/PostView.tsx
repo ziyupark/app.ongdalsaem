@@ -10,6 +10,7 @@ import { radius, space, useTheme, type ColorToken } from '../../theme';
 import { AcornIcon } from '../AcornIcon';
 import { Chip } from '../Chip';
 import { Icon } from '../Icon';
+import { Logo } from '../Logo';
 import { PhotoCounter, WeatherTag } from '../PhotoTags';
 import { Text } from '../Text';
 import { DishRecipe, useDishTags, type DishViewData } from './DishView';
@@ -42,7 +43,7 @@ type Props = {
   /** Vertical scroll offset — drives the weather wash behind the screen (7.1). */
   onScrollY?: (y: number) => void;
   /** Inks for the back button and cook row when they sit on the weather wash (theme/washInk). */
-  topInk?: { strong: ColorToken; muted: ColorToken; secondary: ColorToken };
+  topInk?: { strong: ColorToken; muted: ColorToken; secondary: ColorToken; light?: boolean };
 };
 
 // Media 601:12860 — 370×417 on a 390 frame: 10 in from each side, radius 32.
@@ -78,10 +79,12 @@ export function PostView({ dish, given, saved, onAcorn, onComments, onShare, onS
       {top}
       {banner ? <View style={styles.banner}>{banner}</View> : null}
       {top ? null : (
-        <View style={styles.backRow}>
-          <Pressable accessibilityRole="button" accessibilityLabel={t('common.back')} hitSlop={space[10]} onPress={onBack}>
-            <Icon icon={ChevronLeft} size={24} color={topInk?.strong} />
+        <View style={styles.topBar}>
+          <Pressable accessibilityRole="button" accessibilityLabel={t('common.back')} hitSlop={space[4]} onPress={onBack} style={styles.slot}>
+            <Icon icon={ChevronLeft} size={22} color={topInk?.strong} />
           </Pressable>
+          <Logo lockup="Compact" tone={topInk?.light ? 'light' : 'ink'} />
+          <View style={styles.slot} />
         </View>
       )}
       <View style={styles.cook}>
@@ -163,8 +166,9 @@ const styles = StyleSheet.create({
   banner: { paddingTop: space[16], paddingHorizontal: space[20], paddingBottom: space[4] },
   // Header 1219:18732 (Feed Post 119:602) — padding 12 21, gap 10: Avatar 40 · name Body/M Strong / meta Caption · more 24.
   cook: { flexDirection: 'row', alignItems: 'center', gap: space[10], paddingHorizontal: 21, paddingVertical: space[12] },
-  /** Back sits on its own row above the author avatar; the chevron glyph is optically aligned to the avatar's left edge. */
-  backRow: { height: 44, justifyContent: 'center', paddingLeft: space[12] },
+  // TopBar Type=timer (1233:12385 in 7.1 · 1219:18314): back 40 (chevron 22) · centred Compact logo · empty 40, 52 high, px 12.
+  topBar: { height: 52, paddingHorizontal: space[12], flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  slot: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
   avatar: { width: 40, height: 40, borderRadius: radius.full, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
   who: { flex: 1, gap: 1 }, // Who — gap 1 (Figma component value)
   media: { marginHorizontal: MEDIA_INSET, borderRadius: radius['2xl'], overflow: 'hidden' },

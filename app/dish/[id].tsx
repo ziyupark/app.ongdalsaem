@@ -15,6 +15,7 @@ import { PostView } from '../../src/components/dish/PostView';
 import { ReportSheet } from '../../src/components/dish/ReportSheet';
 import { ShareSheet } from '../../src/components/dish/ShareSheet';
 import { Icon } from '../../src/components/Icon';
+import { Logo } from '../../src/components/Logo';
 import { ScreenWash, useScreenInk } from '../../src/components/ScreenHeader';
 import { useWashScroll } from '../../src/lib/useWashScroll';
 import { InlineBanner } from '../../src/components/InlineBanner';
@@ -243,10 +244,12 @@ export default function PostDetail() {
     return (
       <View style={[styles.root, { backgroundColor: color('bg/default'), paddingTop: insets.top }]}>
         <ScreenWash wash={wash} local motion />
-        <View style={styles.backRow}>
-          <Pressable accessibilityRole="button" accessibilityLabel={t('common.back')} hitSlop={space[8]} onPress={() => router.back()}>
-            <Icon icon={ChevronLeft} size={24} color={backInk?.strong} />
+        <View style={styles.topBar}>
+          <Pressable accessibilityRole="button" accessibilityLabel={t('common.back')} hitSlop={space[4]} onPress={() => router.back()} style={styles.slot}>
+            <Icon icon={ChevronLeft} size={22} color={backInk?.strong} />
           </Pressable>
+          <Logo lockup="Compact" tone={backInk?.light ? 'light' : 'ink'} />
+          <View style={styles.slot} />
         </View>
         <View style={styles.center}>
           {state.kind === 'loading' ? <ActivityIndicator color={color('fg/muted')} /> : state.kind === 'error' ? (
@@ -353,7 +356,7 @@ export default function PostDetail() {
         more={made || moreFrom ? <>{made}{moreFrom}</> : null}
         scrollToComments={openComments === '1'}
         onScrollY={wash.onY}
-        topInk={cookInk ? { strong: cookInk.strong, muted: cookInk.muted, secondary: cookInk.secondary } : undefined}
+        topInk={cookInk ? { strong: cookInk.strong, muted: cookInk.muted, secondary: cookInk.secondary, light: backInk?.light } : undefined}
         banner={offline ? (
           <InlineBanner text={t('dish.offlineCopy')} />
         ) : undefined}
@@ -386,7 +389,9 @@ export default function PostDetail() {
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
-  backRow: { paddingHorizontal: space[16], paddingVertical: space[12] },
+  // TopBar Type=timer — same as PostView's: back 40 · centred Compact logo · empty 40, 52 high, px 12.
+  topBar: { height: 52, paddingHorizontal: space[12], flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  slot: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: space[6], paddingHorizontal: space[40] },
   flex: { flex: 1 },
   more: { paddingVertical: space[20], gap: space[12] },
