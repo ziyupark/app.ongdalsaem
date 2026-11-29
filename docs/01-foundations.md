@@ -170,7 +170,7 @@ Figma: 컴포넌트 세트 **Weather Mood · Time**(Family = Sunny · Cloudy · 
 - 날씨 아이콘 · 3D 아이콘 · 옹이(다람쥐) 그림은 시간대와 상관없이 그대로. 1.1 Splash · 1.2 Sign in 하늘(LAUNCH_SKY)도 그대로.
 
 ### 2.4c 리퀴드 글래스 (카드 면)
-- 효과 스타일 **Surface/Liquid glass card**(Weather Card · Air Quality Card): Glass(빛 0.55 · 각도 −45° · 굴절 0.5 · 깊이 16 · 분산 0.15 · 서리 6) + Elevation/3 그림자. 면 = glass/surface 88 %.
+- 효과 스타일 **Surface/Liquid glass card**(Weather Card · Air Quality Card · 프로필 카드 1233:14208): Glass(빛 0.55 · 각도 −45° · 굴절 0.5 · 깊이 16 · 분산 0.15 · 서리 6) + Elevation/3 그림자. 면 = glass/surface 88 %.
 - 효과 스타일 **Surface/Liquid glass slot**(Weather Card 끼니 슬롯 강조): Glass(빛 0.45 · 굴절 0.4 · 깊이 10 · 분산 0.1 · 서리 4), 면 = bg/muted 45 %.
 - 코드 `src/components/GlassSurface.tsx`: iOS 26+ 시스템 Liquid Glass(`expo-glass-effect` GlassView, 틴트 = 면 토큰 35 % / 슬롯 45 %), 그 밖(Android · 이전 iOS · 모듈 없는 빌드)은 블러 40(슬롯 20) + 면 토큰.
 
@@ -244,7 +244,7 @@ Figma: 컴포넌트 세트 **Weather Mood · Time**(Family = Sunny · Cloudy · 
 | Elevation/Sheet | y−8 blur30 · 12% | 바텀시트 |
 | Blur/Glass S · M · L · XL | background blur 12 · 16 · 20 · 24 | Counter(S), Glass 버튼·칩(M), 8.3 Top band·Action bar(L), 패널(XL) |
 | Surface/Glass bar | Blur XL + Elevation 3 | TabBar Glass bar |
-| Surface/Glass card | Blur L + Elevation 3 | Weather Card |
+| Surface/Glass card | Blur L + Elevation 3 | (현재 화면 미사용 — Weather Card · 프로필 카드는 Liquid glass card) |
 | Surface/Glass panel | Blur XL + Elevation 4 | 유리 패널(현재 화면 미사용) |
 
 - 코드: `--shadow-1…4`, `--shadow-sheet`, `--blur-s/m/l/xl`(backdrop-filter)로 정의한다. 유리 면 = `glass/surface` + blur.

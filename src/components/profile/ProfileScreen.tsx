@@ -1,4 +1,3 @@
-import { BlurView } from 'expo-blur';
 import { Image } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
 import { router, useLocalSearchParams } from 'expo-router';
@@ -8,6 +7,7 @@ import { ActivityIndicator, Alert, FlatList, Pressable, StyleSheet, TextInput, u
 import { AcornIcon } from '../AcornIcon';
 import { BottomSheet } from '../BottomSheet';
 import { Button } from '../Button';
+import { GlassSurface } from '../GlassSurface';
 import { DishTile } from '../dish/DishTile';
 import { ReportSheet } from '../dish/ReportSheet';
 import { DiaryView } from './DiaryView';
@@ -237,9 +237,8 @@ export function ProfileScreen({ userId, showButton = true }: { userId?: string; 
       {/* Frame 10 — card → 22 → tabs. */}
       <View style={styles.cardGroup}>
       <View style={[styles.card, elevation['Elevation/3 Float'], { borderColor: color('bg/subtle') }]}>
-        {/* Weather Card 1233:14208 — Surface/Glass card: blur 20 + glass/surface, 1px bg/subtle edge, Elevation/3 (as on Home). */}
-        <BlurView intensity={40} tint="light" style={StyleSheet.absoluteFill} />
-        <View style={[StyleSheet.absoluteFill, { backgroundColor: color('glass/surface') }]} />
+        {/* Weather Card 1233:14208 — Surface/Liquid glass card, 1px bg/subtle edge, Elevation/3 (same as the Home Weather Card). */}
+        <GlassSurface tint="glass/surface" />
         {/* Now 1094:24025 — same as the Home Weather Card: temp (padding 0 8 2 8) · 4 · condition → 6 → H/L · until (gap 2) · 14 · 3D icon 64. */}
         <View style={styles.nowRow}>
           <View style={styles.nowMain}>
