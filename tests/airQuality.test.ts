@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import {
-  AIR_GRADES, airGrade, allowedMethodKeys, barPosition, chooseLine, compareGrades, gradeAqi, gradePm10, gradePm25, rankMenus, timeSlotAt,
+  AIR_GRADES, airGrade, allowedMethodKeys, barPosition, gaugeDot, chooseLine, compareGrades, gradeAqi, gradePm10, gradePm25, rankMenus, timeSlotAt,
   type AirCopy, type AirLast, type AirTimeSlot, type MenuDish,
 } from '../src/lib/airQuality.ts';
 
@@ -88,6 +88,30 @@ test('bar marker: each grade owns a quarter, the worse pollutant wins, never out
     // The marker lands in the quarter of the grade the card shows.
     const i = AIR_GRADES.indexOf(airGrade({ pm10: v, pm25: v })!);
     assert.ok(p >= i / 4 && p <= (i + 1) / 4, `pm ${v}: ${p} in quarter ${i}`);
+  }
+});
+
+test('gauge: up = cleaner; Good · Very bad own a track, Moderate · Unhealthy share one (top · bottom half)', () => {
+  assert.deepEqual(gaugeDot(0, 'good'), { track: 'good', y: 0 });
+  assert.deepEqual(gaugeDot(0.125, 'good'), { track: 'good', y: 0.5 });
+  assert.deepEqual(gaugeDot(0.25, 'good'), { track: 'good', y: 1 });
+  assert.deepEqual(gaugeDot(0.25, 'normal'), { track: 'middle', y: 0 });
+  assert.deepEqual(gaugeDot(0.375, 'normal'), { track: 'middle', y: 0.25 });
+  assert.deepEqual(gaugeDot(0.5, 'normal'), { track: 'middle', y: 0.5 });
+  assert.deepEqual(gaugeDot(0.5, 'bad'), { track: 'middle', y: 0.5 });
+  assert.deepEqual(gaugeDot(0.625, 'bad'), { track: 'middle', y: 0.75 });
+  assert.deepEqual(gaugeDot(0.75, 'veryBad'), { track: 'veryBad', y: 0 });
+  assert.deepEqual(gaugeDot(1, 'veryBad'), { track: 'veryBad', y: 1 });
+  assert.deepEqual(gaugeDot(-1, 'good'), gaugeDot(0, 'good'));
+  for (let v = 0; v <= 400; v++) {
+    const r = { pm10: v, pm25: v };
+    const g = airGrade(r)!;
+    const d = gaugeDot(barPosition(r)!, g);
+    assert.ok(d.y >= 0 && d.y <= 1, `pm ${v}`);
+    if (g === 'normal') assert.ok(d.track === 'middle' && d.y <= 0.5, `pm ${v} moderate in the top half`);
+    if (g === 'bad') assert.ok(d.track === 'middle' && d.y >= 0.5, `pm ${v} unhealthy in the bottom half`);
+    if (g === 'good') assert.equal(d.track, 'good');
+    if (g === 'veryBad') assert.equal(d.track, 'veryBad');
   }
 });
 

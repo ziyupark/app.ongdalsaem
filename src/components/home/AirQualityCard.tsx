@@ -2,13 +2,13 @@ import { Image } from 'expo-image';
 import { StyleSheet, View } from 'react-native';
 import { airGrade, barPosition, compareGrades, format, type AirCopy, type AirGrade, type AirLine } from '../../lib/airQuality';
 import type { AirState } from '../../lib/useAir';
-import { elevation, radius, space, useTheme, type ColorToken } from '../../theme';
+import { elevation, radius, space, useTheme } from '../../theme';
 import { Button } from '../Button';
 import { GlassSurface } from '../GlassSurface';
 import { Icon } from '../Icon';
 import { Wind } from '../icons/ongdal';
 import { Text } from '../Text';
-import { AirTrend } from './AirTrend';
+import { AirGauge } from './AirGauge';
 
 type Props = {
   copy: AirCopy;
@@ -22,8 +22,6 @@ type Props = {
   onRetry: () => void;
 };
 
-/** Marker colour of the trend line per grade. */
-const GRADE_COLOR: Record<AirGrade, ColorToken> = { good: 'air/good', normal: 'air/normal', bad: 'air/bad', veryBad: 'air/very-bad' };
 /** Squirrel face per grade (Figma Air Quality Card 1284:1087, exported @3x). */
 const FACE: Record<AirGrade, number> = {
   good: require('../../../assets/air/good.png'),
@@ -35,7 +33,7 @@ const FACE: Record<AirGrade, number> = {
 /**
  * Home · Air quality card (Figma Air Quality Card 1284:1087 · docs/04-screens/02-home.md 4b) — under the Weather card,
  * the same glass surface. Head ("Air quality" ··· "As of 6:00 PM") → divider → [squirrel face · grade (Title/L) ··· PM10 ·
- * PM2.5] → trend line (past 18 h → now → next 6 h, grade-colour marker) → one sentence in a bg/default box.
+ * PM2.5, a vertical gauge before them (up = cleaner, dot glow in the grade colour)] → one sentence in a bg/default box.
  * No AQI number, no fixed heights, no line limits: text wraps at any size. Every state shows text — never an empty card.
  */
 export function AirQualityCard({ copy, lang, air, line, onAllowLocation, allowing, onRetry }: Props) {
@@ -84,26 +82,22 @@ export function AirQualityCard({ copy, lang, air, line, onAllowLocation, allowin
 
     return (
       <View style={styles.main}>
-        <View style={styles.top}>
-          <View style={styles.values}>
-            <View style={styles.gradeRow}>
-              <View style={styles.faceBox}>
-                <Image source={FACE[grade]} contentFit="contain" style={styles.face} accessibilityIgnoresInvertColors />
-              </View>
-              <Text variant="Title/L" lang={lang} style={styles.grade}>{g.label}</Text>
+        <View style={styles.values}>
+          <View style={styles.gradeRow}>
+            <View style={styles.faceBox}>
+              <Image source={FACE[grade]} contentFit="contain" style={styles.face} accessibilityIgnoresInvertColors />
             </View>
-            <View style={styles.pm}>
-              {([['pm10', reading.pm10], ['pm25', reading.pm25]] as const).map(([k, v]) => (
-                <View key={k} style={styles.value} accessible accessibilityLabel={`${copy.labels[k]} ${value(v)}`}>
-                  <Text variant="Caption" color="fg/muted" lang={lang}>{copy.labels[k]}</Text>
-                  <Text variant="Body/M Strong" lang={lang}>{value(v)}</Text>
-                </View>
-              ))}
-            </View>
+            <Text variant="Title/L" lang={lang} style={styles.grade}>{g.label}</Text>
           </View>
-
-          {/* Trend of the last 18 h → now → next 6 h; marker in the grade colour (Figma Air trend). */}
-          <AirTrend trend={reading.trend ?? null} position={p} grade={GRADE_COLOR[grade]} />
+          <View style={styles.pm}>
+            <AirGauge position={p} grade={grade} />
+            {([['pm10', reading.pm10], ['pm25', reading.pm25]] as const).map(([k, v]) => (
+              <View key={k} style={styles.value} accessible accessibilityLabel={`${copy.labels[k]} ${value(v)}`}>
+                <Text variant="Caption" color="fg/muted" lang={lang}>{copy.labels[k]}</Text>
+                <Text variant="Body/M Strong" lang={lang}>{value(v)}</Text>
+              </View>
+            ))}
+          </View>
         </View>
 
         <View style={[styles.writing, { backgroundColor: color('bg/default') }]}>
@@ -132,9 +126,8 @@ const styles = StyleSheet.create({
   title: { flexDirection: 'row', alignItems: 'center', gap: 3 },
   divider: { height: 1, alignSelf: 'stretch' },
   block: { gap: space[8], alignItems: 'flex-start' },
-  // [values → 2 → bar] → 4 → writing box.
+  // values → 4 → writing box (Figma Frame 1618874811).
   main: { gap: space[4] },
-  top: { gap: space[2] },
   // Face + grade left, PM10 · PM2.5 right (gap 16); the pair moves under them when both don't fit. The grade wraps
   // between words ("Very / Unhealthy"), never inside one.
   values: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: space[24], rowGap: space[8] },
@@ -142,7 +135,8 @@ const styles = StyleSheet.create({
   faceBox: { width: 54, height: 54, alignItems: 'center', justifyContent: 'center' },
   face: { width: 48, height: 48 },
   grade: { flexShrink: 1 },
-  pm: { flexGrow: 1, flexDirection: 'row', justifyContent: 'flex-end', columnGap: space[16] },
+  // Gauge · PM10 · PM2.5 (gap 5).
+  pm: { flexGrow: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', columnGap: 5 },
   value: { gap: space[2] },
   // Writing box (Figma 1281:20225) — bg/default, radius sm, padding 6 12 8 12, Body/M; the text fills the box and wraps.
   writing: { borderRadius: radius.sm, paddingTop: space[6], paddingBottom: space[8], paddingHorizontal: space[12] },

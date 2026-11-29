@@ -87,6 +87,22 @@ export function barPosition(r: { pm10?: number | null; pm25?: number | null; aqi
   return valid(r.aqi) ? along(r.aqi, SCALE.aqi) : null;
 }
 
+/**
+ * The card's vertical gauge (Figma Air Quality Card · Gauge): which track it shows and where the dot sits, 0 = top · 1 = bottom.
+ * **Up = cleaner.** Good and Very bad each fill their own track; Moderate and Unhealthy share one (green → grey → amber):
+ * Moderate in its top half, Unhealthy in its bottom half. Inside a grade the dot follows `barPosition`.
+ */
+export type GaugeTrack = 'good' | 'middle' | 'veryBad';
+export function gaugeDot(position: number, grade: AirGrade): { track: GaugeTrack; y: number } {
+  const p = Math.max(0, Math.min(1, position));
+  // The grade decides the track (a value right on a boundary, e.g. PM2.5 15 = 0.25, is still Good).
+  const i = AIR_GRADES.indexOf(grade);
+  const f = Math.max(0, Math.min(1, p * 4 - i));
+  if (i === 0) return { track: 'good', y: f };
+  if (i === 3) return { track: 'veryBad', y: f };
+  return { track: 'middle', y: (i - 1 + f) / 2 };
+}
+
 // ------------------------------------------------------------------------------------------- time slot
 
 const minutes = (hhmm: string) => {

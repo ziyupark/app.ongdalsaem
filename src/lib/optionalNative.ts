@@ -25,13 +25,3 @@ export function loadPhotoEditor(): typeof import('../components/share/PhotoEdito
     return null;
   }
 }
-
-/** Home air quality trend with glow — Skia; null on dev builds without it (the card falls back to an SVG line). */
-export function loadAirTrendGlow(): typeof import('../components/home/AirTrendGlow') | null {
-  try {
-    require('@shopify/react-native-skia');
-    return require('../components/home/AirTrendGlow');
-  } catch {
-    return null;
-  }
-}
