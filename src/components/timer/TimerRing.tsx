@@ -28,6 +28,9 @@ type Props = {
   knob?: boolean;
   /** White glass track (idle big ring): the backdrop blurred inside the donut, white tint, light rims on both edges. */
   glass?: boolean;
+  /** Orange glass arc (big ring): the remaining arc is drawn thicker than the track (× ARC_GLASS.width), shaded across its
+   * width like a glass tube (dark inner edge, bright band toward the outer edge), with a bright outer rim and a soft glow. */
+  glassArc?: boolean;
   /** Called once when a running ring reaches 0 (on the frame it empties). */
   onComplete?: () => void;
   children?: ReactNode;
@@ -38,7 +41,7 @@ type Props = {
  * `mirror` (5.1 active ring 20:796): the spent part opens clockwise from 12 o'clock, so the remaining arc ends at the top.
  * While running, the arc is recomputed every frame on the UI thread from `endAt`, so it drains smoothly (not once a second).
  */
-export function TimerRing({ size, stroke, endAt, leftSec, totalSec, done, doneColor, mirror, knob, glass, onComplete, children }: Props) {
+export function TimerRing({ size, stroke, endAt, leftSec, totalSec, done, doneColor, mirror, knob, glass, glassArc, onComplete, children }: Props) {
   const { color } = useTheme();
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
@@ -88,16 +91,33 @@ export function TimerRing({ size, stroke, endAt, leftSec, totalSec, done, doneCo
     }
   }, [running, endAt, total, still, frame, end, totalMs, fired, p, leftMs]);
 
+  // Orange glass: a thicker arc that overhangs the track, so the svg grows by `pad` on every side (no clipping).
+  const tube = !!glassArc && !done;
+  const aw = tube ? stroke * ARC_GLASS.width : stroke;
+  const pad = tube ? (aw - stroke) / 2 + ARC_GLASS.glow / 2 : 0;
+  const box = size + pad * 2;
+  const mid = box / 2;
+  const rimR = r + aw / 2 - ARC_GLASS.rim;
+  const rimC = 2 * Math.PI * rimR;
+
   const arc = useAnimatedProps(() => ({
     strokeDashoffset: c * (1 - p.value),
     // A round cap would leave a dot at 0 — hide the arc instead.
     strokeOpacity: p.value > 0 ? 1 : 0,
   }));
+  const glowArc = useAnimatedProps(() => ({ strokeDashoffset: c * (1 - p.value), strokeOpacity: p.value > 0 ? ARC_GLASS.glowAlpha : 0 }));
+  const shadeArc = useAnimatedProps(() => ({ strokeDashoffset: c * (1 - p.value), strokeOpacity: p.value > 0 ? 1 : 0 }));
+  const rimArc = useAnimatedProps(() => ({ strokeDashoffset: rimC * (1 - p.value), strokeOpacity: p.value > 0 ? ARC_GLASS.rimAlpha : 0 }));
+
+  // Radial stops across the tube's width (userSpace, centred on the ring): 0 = inner edge, 1 = outer edge.
+  const outer = r + aw / 2;
+  const at = (f: number) => (r - aw / 2 + aw * f) / outer;
+  const rot = `rotate(-90 ${mid} ${mid})`;
 
   return (
     <View style={{ width: size, height: size }}>
       {glass ? <GlassTrack size={size} stroke={stroke} /> : null}
-      <Svg width={size} height={size} style={mirror ? styles.mirror : undefined}>
+      <Svg width={box} height={box} style={[pad ? { position: 'absolute', left: -pad, top: -pad } : null, mirror ? styles.mirror : null]}>
         <Defs>
           <LinearGradient id={id} x1="0" y1="0" x2="1" y2="1">
             {gradients['Gradient/Dusk'].map((s) => <Stop key={s.offset} offset={s.offset} stopColor={s.color} />)}
@@ -106,26 +126,48 @@ export function TimerRing({ size, stroke, endAt, leftSec, totalSec, done, doneCo
           <LinearGradient id={`${id}-done`} x1={mirror ? '1' : '0'} y1="0" x2={mirror ? '0' : '1'} y2="1">
             {gradients['Gradient/Done'].map((s, i) => <Stop key={s.offset} offset={s.offset} stopColor={i === 0 ? color('fg/done') : s.color} />)}
           </LinearGradient>
+          {tube ? (
+            <RadialGradient id={`${id}-tube`} gradientUnits="userSpaceOnUse" cx={mid} cy={mid} r={outer} fx={mid} fy={mid}>
+              <Stop offset={at(0)} stopColor={color('static/ink')} stopOpacity={0.28} />
+              <Stop offset={at(0.3)} stopColor={color('static/ink')} stopOpacity={0.06} />
+              <Stop offset={at(0.5)} stopColor={color('static/white')} stopOpacity={0} />
+              <Stop offset={at(0.72)} stopColor={color('static/white')} stopOpacity={0.5} />
+              <Stop offset={at(0.86)} stopColor={color('static/white')} stopOpacity={0.18} />
+              <Stop offset={1} stopColor={color('static/ink')} stopOpacity={0.14} />
+            </RadialGradient>
+          ) : null}
         </Defs>
-        {glass ? null : <Circle cx={size / 2} cy={size / 2} r={r} stroke={color('bg/emphasis')} strokeWidth={stroke} fill="none" />}
+        {glass ? null : <Circle cx={mid} cy={mid} r={r} stroke={color('bg/emphasis')} strokeWidth={stroke} fill="none" />}
+        {tube ? (
+          <AnimatedCircle cx={mid} cy={mid} r={r} stroke={`url(#${id})`} strokeWidth={aw + ARC_GLASS.glow} strokeLinecap="round" fill="none" strokeDasharray={`${c} ${c}`} animatedProps={glowArc} transform={rot} />
+        ) : null}
         <AnimatedCircle
-          cx={size / 2}
-          cy={size / 2}
+          cx={mid}
+          cy={mid}
           r={r}
           stroke={done ? (doneColor ? color(doneColor) : `url(#${id}-done)`) : `url(#${id})`}
-          strokeWidth={stroke}
+          strokeWidth={aw}
           strokeLinecap="round"
           fill="none"
           strokeDasharray={`${c} ${c}`}
           animatedProps={arc}
-          transform={`rotate(-90 ${size / 2} ${size / 2})`}
+          transform={rot}
         />
+        {tube ? (
+          <>
+            <AnimatedCircle cx={mid} cy={mid} r={r} stroke={`url(#${id}-tube)`} strokeWidth={aw} strokeLinecap="round" fill="none" strokeDasharray={`${c} ${c}`} animatedProps={shadeArc} transform={rot} />
+            <AnimatedCircle cx={mid} cy={mid} r={rimR} stroke={color('static/white')} strokeWidth={ARC_GLASS.rim} strokeLinecap="round" fill="none" strokeDasharray={`${rimC} ${rimC}`} animatedProps={rimArc} transform={rot} />
+          </>
+        ) : null}
       </Svg>
       {knob && !done ? <TimerKnob size={size} stroke={stroke} p={p} leftMs={leftMs} mirror={!!mirror} /> : null}
       <View style={[StyleSheet.absoluteFill, styles.center]}>{children}</View>
     </View>
   );
 }
+
+/** Orange glass arc: width × track stroke · glow added to the width (pt) and its opacity · outer rim width (pt) and opacity. */
+const ARC_GLASS = { width: 1.25, glow: 8, glowAlpha: 0.16, rim: 1, rimAlpha: 0.65 };
 
 /** Glass donut: blur + white tint masked to the ring, with a bright outer rim and a softer inner rim. */
 function GlassTrack({ size, stroke }: { size: number; stroke: number }) {

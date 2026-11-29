@@ -208,6 +208,7 @@ export function KitchenTimerScreen({ onBack }: { onBack?: () => void } = {}) {
           <TimerRing
             mirror
             knob
+            glassArc
             glass={!featured}
             size={RING}
             stroke={RING_STROKE}
