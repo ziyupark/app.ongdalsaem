@@ -4,6 +4,7 @@
 
 ## v1.8.8 — 2026-11-29
 
+- **4.4 제목 "Neighbors’ Table" → "Neighbor’s Table"**(en만, 다른 언어는 그대로)
 - **카드 glass 다시 조절**(Weather Card · Air quality · 프로필 카드 · Neighbors’ Table — 공통 `CardGlass`): 틴트 glass/surface 88 % → 시스템 글래스 22 % · 블러 대체 55 + 66 %(하늘이 더 비침), 위쪽 흰 빛(22 % → 45 % 높이에서 0) 추가, 테두리 bg/subtle → **glass/stroke-strong**, 다크 모드 블러 = dark. Air quality 문구 상자 흰색 10 % → **20 % + hairline glass/stroke 테두리**
 - **카드 구분선 두께 0.22 → hairline(기기 1픽셀)**: 0.22 높이 View는 레이아웃 반올림으로 0픽셀이 되어 Air quality에서 안 보였다(Refresh 테두리는 border라 해당 없음)
 - **5.1 Add Timer 버튼 = 검정**: bg/subtle + border/default · fg/default → bg/primary · fg/on-primary(다크 모드에서는 흰 버튼 + 검정 글자)

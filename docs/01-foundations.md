@@ -171,7 +171,7 @@ Figma: 컴포넌트 세트 **Weather Mood · Time**(Family = Sunny · Cloudy · 
 - 날씨 아이콘 · 3D 아이콘 · 옹이(다람쥐) 그림은 시간대와 상관없이 그대로. 1.1 Splash · 1.2 Sign in 하늘(LAUNCH_SKY)도 그대로.
 
 ### 2.4c 리퀴드 글래스 (카드 면)
-- 효과 스타일 **Surface/Liquid glass card**(Weather Card · Air Quality Card · 프로필 카드 1233:14208): Glass(빛 0.55 · 각도 −45° · 굴절 0.5 · 깊이 16 · 분산 0.15 · 서리 6) + Elevation/3 그림자. 면 = 코드 `CardGlass`: glass/surface 틴트(iOS 26+ 시스템 글래스 22 % · 그 밖은 블러 55 + 66 %, 다크 모드는 어두운 블러) + 위에서 내려오는 흰 빛(흰색 22 % → 높이 45 %에서 0), 테두리 1 glass/stroke-strong. (Neighbors’ Table 카드도 같음)
+- 효과 스타일 **Surface/Liquid glass card**(Weather Card · Air Quality Card · 프로필 카드 1233:14208): Glass(빛 0.55 · 각도 −45° · 굴절 0.5 · 깊이 16 · 분산 0.15 · 서리 6) + Elevation/3 그림자. 면 = 코드 `CardGlass`: glass/surface 틴트(iOS 26+ 시스템 글래스 22 % · 그 밖은 블러 55 + 66 %, 다크 모드는 어두운 블러) + 위에서 내려오는 흰 빛(흰색 22 % → 높이 45 %에서 0), 테두리 1 glass/stroke-strong. (Neighbor’s Table 카드도 같음)
 - 효과 스타일 **Surface/Liquid glass slot**(Weather Card 끼니 슬롯 강조): Glass(빛 0.45 · 각도 315° · 굴절 0.4 · 깊이 21 · 분산 0.1 · 퍼짐 0.07 · 서리 13), 면 = bg/subtle 100 %(라이트 흰색).
 - 코드 `src/components/GlassSurface.tsx`: iOS 26+ 시스템 Liquid Glass(`expo-glass-effect` GlassView, 틴트 = 면 토큰 35 % / 슬롯 45 %), 그 밖(Android · 이전 iOS · 모듈 없는 빌드)은 블러 40(슬롯 20) + 면 토큰.
 

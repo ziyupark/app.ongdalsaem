@@ -282,7 +282,7 @@ function Page({ index, width, height, sy, top, active, saved, onHeight, children
 // ------------------------------------------------------------------------------------------------ Explore (4.1 Global + Nearby)
 
 /**
- * Tab hero title (Story of the day · Neighbors' Table) — Display/M fg/default (Fraunces like the header weather title),
+ * Tab hero title (Story of the day · Neighbor’s Table) — Display/M fg/default (Fraunces like the header weather title),
  * always English; screen readers get the local string.
  */
 function HeroTitle({ k }: { k: string }) {
@@ -448,7 +448,7 @@ const toPlate = (d: CardDish, label = d.name): PlateItem => ({
 const TABLE_DAYS = 14;
 
 /**
- * 4.4 Community · Table (Figma 730:11217) — "Neighbors' Table" title, then one table per local day over the last 2 weeks
+ * 4.4 Community · Table (Figma 730:11217) — "Neighbor’s Table" title, then one table per local day over the last 2 weeks
  * (today always · then days with plates: yesterday · the date). Each table = my posts that day first as "My seat"
  * (1233:11754) — no empty "Place your dish" seat — then neighbours' posts (area cell → neighbouring cells → district), in the order they were posted. No follow buttons.
  */
@@ -507,7 +507,7 @@ function Following() {
 
   return (
     <View>
-      {/* Group · Title 813:12215 — pt 22 · px 20 · pb 3, Display/M "Neighbors' Table". */}
+      {/* Group · Title 813:12215 — pt 22 · px 20 · pb 3, Display/M "Neighbor’s Table". */}
       <View style={[styles.px, styles.storyTop]}>
         <HeroTitle k="following.title" />
       </View>

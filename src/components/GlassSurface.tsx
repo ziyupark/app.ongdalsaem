@@ -64,7 +64,7 @@ export function GlassSurface({ tint = 'bg/subtle', glassAlpha = 0.35, fallbackAl
 }
 
 /**
- * Card glass — Weather Card · Air quality · profile card · Neighbors' Table: lighter tint than glass/surface's 88 % so the
+ * Card glass — Weather Card · Air quality · profile card · Neighbor’s Table: lighter tint than glass/surface's 88 % so the
  * sky shows through, stronger blur to keep text calm, and a top sheen. Pair with a 1 glass/stroke-strong rim on the card.
  */
 export function CardGlass({ radius }: { radius: number }) {
