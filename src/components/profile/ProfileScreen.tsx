@@ -30,7 +30,7 @@ import { myUserId, supabase } from '../../lib/supabase';
 import { follow } from '../../services/activity';
 import { startThread } from '../../services/messages';
 import { isObjectionable, reportUser } from '../../services/moderation';
-import { conditionKey, elevation, radius, space, text, useTheme, type Weather3DKey, type WeatherMood, FONT_SCALE_MAX } from '../../theme';
+import { conditionKey, elevation, radius, space, text, useTheme, withAlpha, type Weather3DKey, type WeatherMood, FONT_SCALE_MAX } from '../../theme';
 
 /** Grid 670:20275 — x20 · 2 columns · gap 16 · rows 20 apart. */
 const GAP = 16;
@@ -256,7 +256,7 @@ export function ProfileScreen({ userId, showButton = true }: { userId?: string; 
           </View>
           <WeatherIcon3D mood={now?.mood} icon={now?.icon} size={64} />
         </View>
-        <View style={[styles.divider, { backgroundColor: color('border/default') }]} />
+        <View style={[styles.divider, { backgroundColor: withAlpha(color('static/white'), 0.88) }]} />
         {/* Buttons on (1233:14208): [Row 87 → 12 → bio] → 14 → buttons. Off (126:4345): Row → 14 → bio. */}
         <View style={actions ? styles.idGroup : styles.idGroupPlain}>
         <View style={[styles.idRow, actions && styles.idRowActions]}>
