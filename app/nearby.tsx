@@ -15,6 +15,7 @@ import { Chip } from '../src/components/Chip';
 import { EmptyState } from '../src/components/community/Parts';
 import { Icon } from '../src/components/Icon';
 import { IconButton } from '../src/components/IconButton';
+import { MarqueeText } from '../src/components/MarqueeText';
 import { Text } from '../src/components/Text';
 import { WeatherIcon3D } from '../src/components/WeatherIcon3D';
 import { Toggle } from '../src/components/Toggle';
@@ -283,7 +284,7 @@ export default function EatNearby() {
                   <Text variant="Numeric/XL" style={styles.tabular}>{f ? `${temp(f.tempC)}°` : '--°'}</Text>
                 </View>
                 <View style={styles.nowText}>
-                  <Text variant="Title/M" numberOfLines={1}>{f ? t(conditionKey(f.mood, f.icon)) : t('home.noWeather')}</Text>
+                  <MarqueeText variant="Title/M" align="left" text={f ? t(conditionKey(f.mood, f.icon)) : t('home.noWeather')} />
                   {detail ? (
                     <View style={styles.details}>
                       <Text variant="Body/S" color="fg/muted" numberOfLines={1}>{detail}</Text>

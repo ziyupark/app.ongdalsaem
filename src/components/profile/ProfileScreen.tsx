@@ -16,6 +16,7 @@ import { InlineBanner } from '../InlineBanner';
 import { LoadError } from '../LoadError';
 import { goTab, TabBar, useTabBarScroll, useTabFocusEffect, type TabKey } from '../TabBar';
 import { ScreenHeader, ScreenWash } from '../ScreenHeader';
+import { MarqueeText } from '../MarqueeText';
 import { Text } from '../Text';
 import { WeatherIcon3D } from '../WeatherIcon3D';
 import { UnderlineTabs } from '../UnderlineTabs';
@@ -246,7 +247,7 @@ export function ProfileScreen({ userId, showButton = true }: { userId?: string; 
               <Text variant="XXL 80" style={styles.tabular}>{now ? `${displayTemp(now.tempC)}°` : '--°'}</Text>
             </View>
             <View style={styles.nowText}>
-              <Text variant="Title/M" numberOfLines={1}>{now ? t(conditionKey(now.mood, now.icon)) : t('home.noWeather')}</Text>
+              <MarqueeText variant="Title/M" align="left" text={now ? t(conditionKey(now.mood, now.icon)) : t('home.noWeather')} />
               <View style={styles.details}>
                 <Text variant="Body/S" color="fg/muted" numberOfLines={1}>{nowDetail}</Text>
                 {nowUntil ? <Text variant="Body/S" color="fg/muted" numberOfLines={1}>{nowUntil}</Text> : null}

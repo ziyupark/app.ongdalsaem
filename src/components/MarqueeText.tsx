@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, { cancelAnimation, Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
-import type { ColorToken, TextVariant } from '../theme';
+import { space, type ColorToken, type TextVariant } from '../theme';
 import { Text } from './Text';
 
 /** Space between the end of the text and its next copy while scrolling. */
@@ -11,10 +11,10 @@ const SPEED = 32;
 const PAUSE_MS = 1200;
 
 /**
- * One line of text, centred. When it is wider than the room it has, it scrolls to the left in a loop
+ * One line of text, centred (`align="left"`: from the left edge, e.g. the Weather Card condition). When it is wider than the room it has, it scrolls to the left in a loop
  * (the text and a copy side by side, pausing at the start of each lap). Reduce Motion = ends with … instead.
  */
-export function MarqueeText({ text, variant, color }: { text: string; variant: TextVariant; color?: ColorToken }) {
+export function MarqueeText({ text, variant, color, align = 'center' }: { text: string; variant: TextVariant; color?: ColorToken; align?: 'center' | 'left' }) {
   const reduce = useReducedMotion();
   const [boxW, setBoxW] = useState(0);
   const [textW, setTextW] = useState(0);
@@ -47,15 +47,22 @@ export function MarqueeText({ text, variant, color }: { text: string; variant: T
           <Text variant={variant} color={color} numberOfLines={1} style={{ width: textW, marginLeft: GAP }} accessible={false}>{text}</Text>
         </Animated.View>
       ) : (
-        <Text variant={variant} color={color} numberOfLines={1} style={styles.center}>{text}</Text>
+        <Text variant={variant} color={color} numberOfLines={1} style={align === 'center' ? styles.center : undefined}>{text}</Text>
       )}
     </View>
   );
 }
 
+/**
+ * The clip box reaches this far above and below the line (pulled back with negative margins, so the layout is unchanged):
+ * tight tokens such as Title/M 18/18 draw their glyphs past the line box (Text `unclip`), and a plain clip would cut
+ * the tops and the descenders (g · y), most of all in Thai.
+ */
+const BLEED = space[8];
+
 const styles = StyleSheet.create({
-  box: { alignSelf: 'stretch', overflow: 'hidden' },
-  measure: { position: 'absolute', left: 0, top: 0, width: 10000, flexDirection: 'row', opacity: 0 },
+  box: { alignSelf: 'stretch', overflow: 'hidden', paddingVertical: BLEED, marginVertical: -BLEED },
+  measure: { position: 'absolute', left: 0, top: BLEED, width: 10000, flexDirection: 'row', opacity: 0 },
   row: { flexDirection: 'row', alignSelf: 'flex-start' },
   center: { textAlign: 'center' },
 });

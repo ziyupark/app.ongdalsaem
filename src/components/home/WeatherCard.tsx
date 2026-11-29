@@ -11,6 +11,7 @@ import type { Meal } from '../../lib/meals';
 import { Icon } from '../Icon';
 import { RefreshButton } from '../RefreshButton';
 import { GlassSurface } from '../GlassSurface';
+import { MarqueeText } from '../MarqueeText';
 import { Text } from '../Text';
 import { WeatherIcon3D } from '../WeatherIcon3D';
 import { useTemp } from '../../lib/prefs';
@@ -77,7 +78,7 @@ export function WeatherCard({ tempC, mood, icon, condition, detail, until, slots
             <Text variant="XXL 80" style={styles.tabular}>{tempC === undefined ? '--°' : `${temp(tempC)}°`}</Text>
           </View>
           <View style={styles.nowText}>
-            <Text variant="Title/M" numberOfLines={1}>{condition}</Text>
+            <MarqueeText variant="Title/M" align="left" text={condition} />
             <View style={styles.details}>
               <Text variant="Body/S" color="fg/muted" numberOfLines={1}>{detail}</Text>
               {until ? <Text variant="Body/S" color="fg/muted" numberOfLines={1}>{until}</Text> : null}
