@@ -14,8 +14,10 @@ import { WeatherBackdrop } from '../src/components/WeatherBackdrop';
 import { coreFontFiles, koreanFontFiles, space, ThemeProvider, useTheme } from '../src/theme';
 import { loadPrefs, usePrefs } from '../src/lib/prefs';
 import { usePushSync } from '../src/lib/push';
+import { initCrashReports, withCrashReports } from '../src/lib/sentry';
 import { dismissDone, focusTimer, useDoneQueue, useTimers } from '../src/lib/timers';
 
+initCrashReports();
 SplashScreen.preventAutoHideAsync();
 
 /** App open: a finished timer shows "<label> — done" for 3 s, one at a time; tap → Timer screen with it on the big ring. */
@@ -79,7 +81,7 @@ function Root() {
   );
 }
 
-export default function RootLayout() {
+function RootLayout() {
   // Both sets start loading now. The splash waits for Noto Sans KR (~12 MB) only when the UI is Korean — the only
   // language that draws it (components/Text); for everyone else it finishes in the background.
   const [coreLoaded] = useFonts(coreFontFiles);
@@ -104,3 +106,5 @@ export default function RootLayout() {
     </GestureHandlerRootView>
   );
 }
+
+export default withCrashReports(RootLayout);

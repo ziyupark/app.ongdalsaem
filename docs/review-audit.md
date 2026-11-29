@@ -90,7 +90,7 @@
 | 이용약관(EULA) | 로그인 화면의 "Terms" 링크도 비어 있음. UGC 앱은 약관 동의가 필요함 | **위험**(1.2) | `src/lib/legal.ts:13` · `app/sign-in.tsx:97-99` |
 | 위치 이용약관 · 커뮤니티 가이드라인 · 도움말 | 모두 비어 있음 | 위험 | `src/lib/legal.ts:15-17` |
 | App Store Connect 개인정보처리방침 URL | 앱 밖 설정이라 이 점검에서는 확인 불가 | 확인 필요 | — |
-| 추적 SDK · ATT | 광고 · 분석 · 추적 SDK 없음, `NSPrivacyTracking: false` → ATT 요청 불필요 | 통과 | `package.json` · `app.json` |
+| 추적 SDK · ATT | 광고 · 분석 · 추적 SDK 없음, `NSPrivacyTracking: false` → ATT 요청 불필요. 크래시 리포트(Sentry, 2026-11-29 추가)는 추적이 아니라 ATT 대상 아님 | 통과 | `package.json` · `app.json` · `src/lib/sentry.ts` |
 
 - 고치는 방법: `src/lib/legal.ts`의 `LEGAL_URLS`에 공개 웹 페이지 주소를 넣는다(en · ko). 같은 개인정보처리방침 주소를 App Store Connect의 앱 정보에도 넣는다.
 
@@ -180,6 +180,6 @@
 | 항목 | 내용 |
 |---|---|
 | 심사용 계정 | 로그인해야 쓸 수 있는 앱이다. Apple · Google 로그인만 있으므로 App Review 노트에 "Sign in with Apple로 바로 이용 가능"이라고 적거나, 데모용 Google 계정을 적어 둔다 |
-| 개인정보 라벨 | App Store Connect의 "앱 개인정보"를 `app.json`의 `NSPrivacyCollectedDataTypes`(이메일 · 이름 · 사진 · 사용자 콘텐츠 · 대략적 위치 · 사용자 ID 등)와 맞춘다 |
+| 개인정보 라벨 | App Store Connect의 "앱 개인정보"를 `app.json`의 `NSPrivacyCollectedDataTypes`(이메일 · 이름 · 사진 · 사용자 콘텐츠 · 대략적 위치 · 사용자 ID · 크래시 데이터 등)와 맞춘다. 크래시 데이터(Sentry)는 "진단 → 크래시 데이터, 사용자와 연결되지 않음, 앱 기능"으로 적는다 |
 | 지원 URL · 개인정보처리방침 URL | App Store Connect에 필수. 6번의 링크와 같은 주소를 쓴다 |
 | 연령 등급 | UGC · 메시지가 있으므로 설문에서 "사용자 생성 콘텐츠"를 고른다 |

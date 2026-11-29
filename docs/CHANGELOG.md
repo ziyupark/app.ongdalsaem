@@ -4,6 +4,7 @@
 
 ## v1.8.8 — 2026-11-29
 
+- **크래시 리포트 = Sentry(보이는 변화 없음)**: `@sentry/react-native` ~8.28(Expo 플러그인 · `metro.config.js`) — 오류 · 네이티브 크래시만(성능 추적 · 세션 리플레이 · 사용자 정보 없음, `sendDefaultPii: false`). 개발 빌드와 `EXPO_PUBLIC_SENTRY_DSN`이 빈 빌드는 보내지 않음(`src/lib/sentry.ts`). 소스맵 업로드는 production EAS 빌드만(development · preview는 `SENTRY_DISABLE_AUTO_UPLOAD`). 개인정보 매니페스트에 크래시 데이터(연결 안 됨 · 추적 아님) 추가 — **네이티브 다시 빌드 필요**
 - **성능(보이는 변화 없음)**: 홈 피드 게시물을 가상화 목록(FlatList)으로 — 화면 밖 게시물은 내렸다가 다시 그림(내 도토리 · 저장 표시는 유지). 홈 · 타이머 · 프로필 · 커뮤니티 · 태그 · 나라 · 명절 · 7.1의 wash 스크롤을 UI 스레드에서 처리. 날씨 모션의 transform · opacity가 Shadow Tree commit을 건너뜀(Reanimated `*_SYNCHRONOUSLY_UPDATE_UI_PROPS`, `package.json` — **네이티브 다시 빌드 필요**). `console.*`는 개발 빌드에서만
 - **6.1–6.3 프로필 탭 글자색이 스크롤을 따라감**: 스크롤로 wash가 옅어져도 흰 글자로 남아 밝은 배경에 묻혔다 → 남은 wash 세기(10단계)로 잉크를 다시 골라 배경이 밝아지면 검정 · 회색으로 바뀜(`useScreenInk(at, fade)`)
 - **5.1 큰 링 시간 · 음식 이름 글자색 = 헤더 날씨 제목과 같음**: 항상 fg/default(밤 배경에서 검정이라 안 보임) → 헤더 제목과 같은 wash 잉크 — 밤 배경이면 흰색. 끝남 배지 Overline도 같은 잉크의 muted. 아래 Running 카드 글자는 그대로
