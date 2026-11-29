@@ -24,7 +24,7 @@ const { lineHeight: _lh, ...nameText } = text['Display/L'];
  * 1.3 Name & photo — Figma 1350:21020. Weather Mood sky + landscape (as 1.2) · TopBar (back · Logo · Skip) ·
  * avatar 96 (Avatar 74 at 6, 7 + camera badge 32 at 58, 58) → 8 → [12 · "Hello," Display/L → 22 → name field
  * (white 20 % + 1px white, radius full, 65 high, padding 0 24, halo = the sky's middle colour, blur 21.2)] → 16 → Body/M note.
- * The field is the @username (the only name in the app): empty = keep the automatic one. Return or Skip → 1.3b Taste
+ * The field is the @username (the only name in the app): empty = keep the automatic one. Continue (or Return) / Skip → 1.3b Taste
  * (a chosen photo is saved either way). The field is focused on open, so the caret blinks in it. Changing the name here starts the 14-day wait for the next change (9.2).
  */
 export default function NameStep() {
@@ -133,6 +133,10 @@ export default function NameStep() {
           </Text>
           </View>
         </ScrollView>
+        {/* Block · Button (fixed) 1362:21577 — above the keyboard while typing. */}
+        <View style={[styles.fixed, { paddingBottom: Math.max(insets.bottom, space[24]) + space[10] }]}>
+          <Button label={t('taste.continue')} onPress={() => next(false)} loading={saving} />
+        </View>
       </KeyboardAvoidingView>
     </View>
   );
@@ -153,4 +157,5 @@ const styles = StyleSheet.create({
   input: { padding: 0, textAlign: 'center' },
   measure: { position: 'absolute', opacity: 0, top: 0 },
   note: { textAlign: 'center', paddingHorizontal: space[20] },
+  fixed: { paddingHorizontal: space[20], paddingTop: space[8] },
 });

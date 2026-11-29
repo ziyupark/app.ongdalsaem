@@ -32,10 +32,10 @@
 ### 1.3 Name & photo — [1350:21020](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=1350-21020)
 - 첫 로그인 때 **@username을 자동으로 만든다**: Apple/Google에서 받은 이름(없으면 `cook`)을 소문자 로마자로 바꾸고(한글은 로마자 변환) 허용 문자 `a–z 0–9 . _`만 남긴 뒤 `_` + 4자리 숫자(예: Jiyu → `jiyu_4821`). 중복이면 숫자를 다시 뽑는다. 3–20자. 이 화면에서 원하는 이름(= username)과 프로필 사진을 정할 수 있다.
 - 앱 어디서나 이름 = username, **@는 어디에도 붙이지 않는다**(댓글 · 질문 답변 · 게시물 · 질문 카드 · 프로필 카드 · 설정 · 차단 목록). 나중에 바꾸기는 9.2(14일에 한 번).
-- 블록: 날씨 무드 하늘 + 풍경 → StatusBar → TopBar(Inline, 가운데 Logo · Compact, 오른쪽 Button Ghost S **"Skip"**) → y 214 가운데 세로(gap 8): **아바타 96**(Avatar 74 at 6, 7 — 빈 상태 bg/emphasis + 흰 `plus` 24, 1.2 흰 테두리 · 카메라 배지 32 at 58, 58, bg/primary, radius lg, 2px bg/default 테두리, 탭 = 사진 고르기 1:1) → **[pt 12 · Display/L "Hello," → 22 → 이름 칸]** → 16 → Body/M fg/secondary 가운데 **"You can change this name / every two weeks in Settings."**
+- 블록: 날씨 무드 하늘 + 풍경 → StatusBar → TopBar(Inline, 가운데 Logo · Compact, 오른쪽 Button Ghost S **"Skip"**) → y 214 가운데 세로(gap 8): **아바타 96**(Avatar 74 at 6, 7 — 빈 상태 bg/emphasis + 흰 `plus` 24, 1.2 흰 테두리 · 카메라 배지 32 at 58, 58, bg/primary, radius lg, 2px bg/default 테두리, 탭 = 사진 고르기 1:1) → **[pt 12 · Display/L "Hello," → 22 → 이름 칸]** → 16 → Body/M fg/secondary 가운데 **"You can change this name / every two weeks in Settings."** · [고정] Button Primary L **"Continue"**(좌우 20, 아래 = max(안전 영역, 24) + 10, 키보드가 열리면 그 위). 풍경 = 390×650 박스(아래 붙음) 안 이미지 254.2 % × 90.65 % at −15.53 % / 9.38 %, 박스 y 76부터 150 높이 Fade(투명 → bg/default)
   - 이름 칸 = 흰 20 % + 1px 흰 테두리, radius full, 높이 65, 좌우 24, **글로 = 지금 날씨 하늘의 가운데 색**(blur 21.2). 글자 Display/L, 자리표시 **"Your Nickname"** fg/disabled 85 %. 칸 너비는 글자에 맞춰 늘어난다(최대 화면 − 40). 소문자 · 공백 없음. **화면이 열리면 이 칸에 바로 포커스**(키보드 열림 · 커서 border/focus 색으로 깜빡임).
   - 오류(형식 · 이미 쓰는 이름 · 금지어 · 저장 실패)는 칸 테두리 fg/destructive + 안내 줄 자리에 fg/destructive 문구(`settings.handleFormat` · `handleTaken` · `moderation.objectionable` · `saveFailed`).
-- 동작: 키보드 Next(Return) → 이름을 적었으면 username으로 저장(9.2와 같이 14일 대기가 시작됨) · 사진을 골랐으면 업로드 → 1.3b. 이름을 비워 두면 자동 username 유지. **Skip** = 자동 username 유지(고른 사진은 저장) → 1.3b. 뒤로 → BACK.
+- 동작: **Continue**(또는 키보드 Next) → 이름을 적었으면 username으로 저장(9.2와 같이 14일 대기가 시작됨) · 사진을 골랐으면 업로드 → 1.3b. 이름을 비워 두면 자동 username 유지. **Skip** = 자동 username 유지(고른 사진은 저장) → 1.3b. 뒤로 → BACK.
 - 온보딩을 마친 기준 = username이 있는지(자동 생성으로 이미 있음 — 1.3에 다시 오지 않는다).
 
 ### 1.3b Taste — [1350:21208](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=1350-21208)

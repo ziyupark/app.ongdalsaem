@@ -27,7 +27,8 @@ export function useSetupWeather() {
 
 /**
  * Onboarding background = the Weather Mood of now, as on 1.2 Sign in (LaunchBackdrop: sky + motion + glows).
- * `landscape` (1.3 Name): the 1.2 landscape at the bottom (390×650 box, image 188.64 % × 67.27 % at 0.01 % / 43.2 %).
+ * `landscape` (1.3 Name 1350:21021): the 1.2 landscape at the bottom (390×650 box, image 254.2 % × 90.65 % at −15.53 % / 9.38 %),
+ * under Fade 1350:21022 (150 high at box y 76: transparent → bg/default).
  */
 export function SetupBackdrop({ landscape = false }: { landscape?: boolean }) {
   const { color } = useTheme();
@@ -38,7 +39,7 @@ export function SetupBackdrop({ landscape = false }: { landscape?: boolean }) {
       {landscape ? (
         <View style={styles.landscape}>
           <Image source={LANDSCAPE} style={styles.landscapeImage} contentFit="fill" />
-          <LinearGradient colors={[color('bg/subtle'), withAlpha(color('bg/subtle'), 0)]} style={styles.landscapeFade} />
+          <LinearGradient colors={[withAlpha(color('bg/default'), 0), color('bg/default')]} style={styles.landscapeFade} />
         </View>
       ) : null}
       <LaunchBackdrop weather={weather} />
@@ -48,6 +49,6 @@ export function SetupBackdrop({ landscape = false }: { landscape?: boolean }) {
 
 const styles = StyleSheet.create({
   landscape: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 650, overflow: 'hidden' },
-  landscapeImage: { position: 'absolute', left: '0.01%', top: '43.2%', width: '188.64%', height: '67.27%' },
-  landscapeFade: { position: 'absolute', left: 0, right: 0, top: '43.2%', height: 120 },
+  landscapeImage: { position: 'absolute', left: '-15.53%', top: '9.38%', width: '254.2%', height: '90.65%' },
+  landscapeFade: { position: 'absolute', left: 0, right: 0, top: 76, height: 150 },
 });
