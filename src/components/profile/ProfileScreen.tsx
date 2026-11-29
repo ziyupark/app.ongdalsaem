@@ -7,7 +7,7 @@ import { ActivityIndicator, Alert, FlatList, Pressable, StyleSheet, TextInput, u
 import { AcornIcon } from '../AcornIcon';
 import { BottomSheet } from '../BottomSheet';
 import { Button } from '../Button';
-import { GlassSurface } from '../GlassSurface';
+import { CardGlass, GlassSurface } from '../GlassSurface';
 import { DishTile } from '../dish/DishTile';
 import { ReportSheet } from '../dish/ReportSheet';
 import { DiaryView } from './DiaryView';
@@ -30,7 +30,7 @@ import { myUserId, supabase } from '../../lib/supabase';
 import { follow } from '../../services/activity';
 import { startThread } from '../../services/messages';
 import { isObjectionable, reportUser } from '../../services/moderation';
-import { conditionKey, elevation, iconRing, radius, space, text, useTheme, withAlpha, type Weather3DKey, type WeatherMood, FONT_SCALE_MAX } from '../../theme';
+import { conditionKey, elevation, radius, space, text, useTheme, withAlpha, type Weather3DKey, type WeatherMood, FONT_SCALE_MAX } from '../../theme';
 
 /** Grid 670:20275 — x20 · 2 columns · gap 16 · rows 20 apart. */
 const GAP = 16;
@@ -237,9 +237,9 @@ export function ProfileScreen({ userId, showButton = true }: { userId?: string; 
     <View style={styles.header}>
       {/* Frame 10 — card → 22 → tabs. */}
       <View style={styles.cardGroup}>
-      <View style={[styles.card, elevation['Elevation/3 Float'], { borderColor: color('bg/subtle') }]}>
-        {/* Weather Card 1233:14208 — Surface/Liquid glass card, 1px bg/subtle edge, Elevation/3 (same as the Home Weather Card). */}
-        <GlassSurface tint="glass/surface" radius={radius['2xl'] - 1} />
+      <View style={[styles.card, elevation['Elevation/3 Float'], { borderColor: color('glass/stroke-strong') }]}>
+        {/* Weather Card 1233:14208 — Surface/Liquid glass card, 1px glass/stroke-strong rim, CardGlass, Elevation/3 (same as the Home Weather Card). */}
+        <CardGlass radius={radius['2xl'] - 1} />
         {/* Now 1094:24025 — same as the Home Weather Card: temp (padding 0 8 2 8) · 4 · condition → 6 → H/L · until (gap 2) · 14 · 3D icon 64. */}
         <View style={styles.nowRow}>
           <View style={styles.nowMain}>
@@ -428,8 +428,8 @@ const styles = StyleSheet.create({
   tempBox: { paddingLeft: space[2], paddingRight: space[6], paddingBottom: space[2], alignItems: 'center', justifyContent: 'center' },
   nowText: { flex: 1, gap: space[6] },
   details: { gap: space[2] },
-  // 0.22 — the same hairline as the round icon buttons' ring (Refresh).
-  divider: { height: iconRing },
+  // One device pixel (0.33 on 3×) — a 0.22-high View can round to 0 px in layout and vanish.
+  divider: { height: StyleSheet.hairlineWidth },
   tabular: { fontVariant: ['tabular-nums'] },
   // Row 614:13914 — avatar 88 (1.2 white border) · 16 · name (105 tall).
   idRow: { flexDirection: 'row', alignItems: 'center', gap: space[16] },

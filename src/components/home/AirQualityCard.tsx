@@ -2,9 +2,9 @@ import { Image } from 'expo-image';
 import { StyleSheet, View } from 'react-native';
 import { airGrade, barPosition, compareGrades, format, type AirCopy, type AirGrade, type AirLine } from '../../lib/airQuality';
 import type { AirState } from '../../lib/useAir';
-import { elevation, iconRing, radius, space, useTheme, withAlpha } from '../../theme';
+import { elevation, radius, space, useTheme, withAlpha } from '../../theme';
 import { Button } from '../Button';
-import { GlassSurface } from '../GlassSurface';
+import { CardGlass, GlassSurface } from '../GlassSurface';
 import { Icon } from '../Icon';
 import { Wind } from '../icons/ongdal';
 import { Text } from '../Text';
@@ -33,7 +33,7 @@ const FACE: Record<AirGrade, number> = {
 /**
  * Home · Air quality card (Figma Air Quality Card 1284:1087 · docs/04-screens/02-home.md 4b) — under the Weather card,
  * the same glass surface. Head ("Air quality" ··· "As of 6:00 PM") → divider → [squirrel face · grade (Title/L) ··· PM10 ·
- * PM2.5, a vertical gauge before them (up = cleaner, dot glow in the grade colour)] → one sentence in a glass box (static/white 10 %).
+ * PM2.5, a vertical gauge before them (up = cleaner, dot glow in the grade colour)] → one sentence in a glass box (static/white 20 % + hairline glass/stroke).
  * No AQI number, no fixed heights, no line limits: text wraps at any size. Every state shows text — never an empty card.
  */
 export function AirQualityCard({ copy, lang, air, line, onAllowLocation, allowing, onRetry }: Props) {
@@ -104,8 +104,8 @@ export function AirQualityCard({ copy, lang, air, line, onAllowLocation, allowin
           </View>
         </View>
 
-        <View style={styles.writing}>
-          <GlassSurface tint="static/white" glassAlpha={0.1} fallbackAlpha={0.1} blur={20} radius={radius.sm} />
+        <View style={[styles.writing, { borderColor: color('glass/stroke') }]}>
+          <GlassSurface tint="static/white" glassAlpha={0.18} fallbackAlpha={0.2} blur={20} radius={radius.sm} />
           <Text variant="Body/M" lang={lang}>{writing}</Text>
         </View>
       </View>
@@ -113,9 +113,9 @@ export function AirQualityCard({ copy, lang, air, line, onAllowLocation, allowin
   })();
 
   return (
-    <View style={[styles.card, elevation['Elevation/3 Float'], { borderColor: color('bg/subtle') }]}>
+    <View style={[styles.card, elevation['Elevation/3 Float'], { borderColor: color('glass/stroke-strong') }]}>
       {/* Liquid glass, as the Weather Card (Figma Surface/Liquid glass card). */}
-      <GlassSurface tint="glass/surface" radius={radius['2xl'] - 1} />
+      <CardGlass radius={radius['2xl'] - 1} />
       {head}
       {divider}
       {body}
@@ -129,8 +129,8 @@ const styles = StyleSheet.create({
   // Title (wind · "Air quality", gap 3) left, "As of 6:00 PM" right — wraps under it when it doesn't fit.
   head: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: space[12], rowGap: space[2] },
   title: { flexDirection: 'row', alignItems: 'center', gap: 3 },
-  // 0.22 — the same hairline as the round icon buttons' ring (Refresh).
-  divider: { height: iconRing, alignSelf: 'stretch' },
+  // One device pixel (0.33 on 3×) — a 0.22-high View can round to 0 px in layout and vanish.
+  divider: { height: StyleSheet.hairlineWidth, alignSelf: 'stretch' },
   block: { gap: space[8], alignItems: 'flex-start' },
   // values → 4 → writing box (Figma Frame 1618874811).
   main: { gap: space[4] },
@@ -146,7 +146,7 @@ const styles = StyleSheet.create({
   value: { gap: space[2] },
   reading: { flexDirection: 'row', alignItems: 'center' },
   // Writing box (Figma 1281:20225) — glass: static/white 10 % + Glass effect (frost 4), radius sm, padding 6 12 8 12, Body/M; the text fills the box and wraps.
-  writing: { borderRadius: radius.sm, overflow: 'hidden', paddingTop: space[6], paddingBottom: space[8], paddingHorizontal: space[12] },
+  writing: { borderRadius: radius.sm, borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden', paddingTop: space[6], paddingBottom: space[8], paddingHorizontal: space[12] },
   button: { alignSelf: 'flex-start', maxWidth: '100%' },
   skeleton: { height: 14, width: '60%', borderRadius: radius.sm },
 });

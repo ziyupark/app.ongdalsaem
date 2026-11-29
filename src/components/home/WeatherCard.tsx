@@ -7,11 +7,11 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { cancelAnimation, Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 import Svg, { Circle, Defs, LinearGradient, Stop } from 'react-native-svg';
 import { scheduleOnRN } from 'react-native-worklets';
-import { elevation, gradients, iconRing, radius, space, useTheme, withAlpha, WEATHER_ICON, type Weather3DKey, type WeatherMood } from '../../theme';
+import { elevation, gradients, radius, space, useTheme, withAlpha, WEATHER_ICON, type Weather3DKey, type WeatherMood } from '../../theme';
 import type { Meal } from '../../lib/meals';
 import { Icon } from '../Icon';
 import { RefreshButton } from '../RefreshButton';
-import { GlassSurface } from '../GlassSurface';
+import { CardGlass, GlassSurface } from '../GlassSurface';
 import { MarqueeText } from '../MarqueeText';
 import { Text } from '../Text';
 import { WeatherIcon3D } from '../WeatherIcon3D';
@@ -70,9 +70,9 @@ export function WeatherCard({ tempC, mood, icon, condition, detail, until, slots
   };
 
   return (
-    <View style={[styles.card, elevation['Elevation/3 Float'], { borderColor: color('bg/subtle') }]}>
+    <View style={[styles.card, elevation['Elevation/3 Float'], { borderColor: color('glass/stroke-strong') }]}>
       {/* Liquid glass (Figma Surface/Liquid glass card) — system glass on iOS 26+, blur + glass/surface elsewhere. */}
-      <GlassSurface tint="glass/surface" radius={radius['2xl'] - 1} />
+      <CardGlass radius={radius['2xl'] - 1} />
       <View style={styles.now}>
         <View style={styles.nowMain}>
           <View style={styles.tempBox}>
@@ -194,8 +194,8 @@ const styles = StyleSheet.create({
   tempBox: { paddingLeft: space[2], paddingRight: space[6], paddingBottom: space[2], alignItems: 'center', justifyContent: 'center' },
   nowText: { flex: 1, gap: space[6] },
   details: { gap: space[2] },
-  // 0.22 — the same hairline as the round icon buttons' ring (Refresh).
-  divider: { height: iconRing, alignSelf: 'stretch' },
+  // One device pixel (0.33 on 3×) — a 0.22-high View can round to 0 px in layout and vanish.
+  divider: { height: StyleSheet.hairlineWidth, alignSelf: 'stretch' },
   // Picks head 329:362 — 32 high.
   head: { height: 32, flexDirection: 'row', alignItems: 'center', gap: space[8] },
   flex: { flex: 1 },
