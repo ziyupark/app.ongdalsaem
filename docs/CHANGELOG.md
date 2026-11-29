@@ -4,6 +4,7 @@
 
 ## v1.8.7 — 2026-11-28 (냉장고 메모)
 
+- **대기질 값 글자 2단계**([PM10 1321:20916](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=1321-20916)): 숫자 Body/M Strong(15) + 단위 Body/S Strong(13) 따로(전: "22 µg/m³" 한 덩어리 15). 문구 파일 `labels.unit` 추가. Figma Normal · Bad 예시 값 38 / 18 · 135 / 66, 게이지 점을 실제 계산 위치로
 - **대기질 흐름 선 → 세로 게이지**([Air Quality Card 1284:1087](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=1284-1087)): 흐름 선(18시간 + 예보 6시간) 삭제, PM10 왼쪽에 13 × 42 게이지. 위 = 깨끗함, 좋음 · 매우나쁨은 자기 트랙, 보통 · 나쁨은 한 트랙(위 · 아래 절반) 공유, 점 빛 = 등급 색, 0.6초 이동. 게이지 · PM 쌍 간격 16 → 5. 앱은 `air_forecast` · 긴 기록 창을 더는 부르지 않는다(어제 ±1시간만). Figma 변형 이름 ㅅ · State9 · State10 → Normal · Bad · Very bad
 - **대기질 무지개 막대 → 흐름 선**([Air trend 1281:20341](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=1281-20341)): 지난 18시간 → 지금 → 6시간 예보를 등급 눈금으로 이은 은은한 fg/muted 선 + 지금 위치의 등급 색 세로 마커 · 흰 점(숫자 없음). `Gradient/Air quality` 토큰 삭제. 데이터: Edge Function `weather` air_history 창 6 → 26시간, kind **air_forecast** 추가(**재배포 필요** — 전에는 평평한 선)
 - **리퀴드 글래스**: Weather Card · Air Quality Card 면 = 새 효과 스타일 Surface/Liquid glass card(Figma Glass 효과), 끼니 슬롯 강조(136:4513) = bg/muted 45 % + Surface/Liquid glass slot. 코드 `GlassSurface`(iOS 26+ 시스템 Liquid Glass, 그 밖 블러)

@@ -125,7 +125,7 @@ for (const { file, copy } of copies) {
     }
     for (const k of ['better', 'worse', 'same'] as const) assert.ok(copy.compare[k], `compare.${k}`);
     for (const k of ['locationDenied', 'noData'] as const) assert.ok(copy.states[k].text && copy.states[k].button, `states.${k}`);
-    for (const k of ['title', 'pm10', 'pm25', 'loading'] as const) assert.ok(copy.labels[k], `labels.${k}`);
+    for (const k of ['title', 'pm10', 'pm25', 'unit', 'loading'] as const) assert.ok(copy.labels[k], `labels.${k}`);
     assert.ok(copy.labels.value.includes('{value}'), 'labels.value has {value}');
     assert.ok(copy.labels.basedAt.includes('{time}'), 'labels.basedAt has {time}');
   });

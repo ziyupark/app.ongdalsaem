@@ -94,7 +94,11 @@ export function AirQualityCard({ copy, lang, air, line, onAllowLocation, allowin
             {([['pm10', reading.pm10], ['pm25', reading.pm25]] as const).map(([k, v]) => (
               <View key={k} style={styles.value} accessible accessibilityLabel={`${copy.labels[k]} ${value(v)}`}>
                 <Text variant="Caption" color="fg/muted" lang={lang}>{copy.labels[k]}</Text>
-                <Text variant="Body/M Strong" lang={lang}>{value(v)}</Text>
+                {/* Two text sizes (Figma 1321:20916): number Body/M Strong + unit Body/S Strong (13), no gap. */}
+                <View style={styles.reading}>
+                  <Text variant="Body/M Strong" lang={lang}>{v == null ? '—' : Math.round(v)}</Text>
+                  {v == null ? null : <Text variant="Body/S Strong" lang={lang}>{copy.labels.unit}</Text>}
+                </View>
               </View>
             ))}
           </View>
@@ -138,6 +142,7 @@ const styles = StyleSheet.create({
   // Gauge · PM10 · PM2.5 (gap 5).
   pm: { flexGrow: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', columnGap: 5 },
   value: { gap: space[2] },
+  reading: { flexDirection: 'row', alignItems: 'center' },
   // Writing box (Figma 1281:20225) — bg/default, radius sm, padding 6 12 8 12, Body/M; the text fills the box and wraps.
   writing: { borderRadius: radius.sm, paddingTop: space[6], paddingBottom: space[8], paddingHorizontal: space[12] },
   button: { alignSelf: 'flex-start', maxWidth: '100%' },

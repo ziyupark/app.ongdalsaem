@@ -24,7 +24,8 @@ export type AirCopy = {
   }>;
   compare: Record<AirCompare, string>;
   states: Record<'locationDenied' | 'noData', { text: string; button: string | null }>;
-  labels: Record<'title' | 'pm10' | 'pm25' | 'value' | 'basedAt' | 'loading', string>;
+  /** `value` = the full reading for screen readers ("{value} µg/m³"); on screen the number and `unit` are two texts. */
+  labels: Record<'title' | 'pm10' | 'pm25' | 'value' | 'unit' | 'basedAt' | 'loading', string>;
   /** Cooking method key (foods.cooking_methods) → its label in this language. */
   methods: Record<string, string>;
 };
