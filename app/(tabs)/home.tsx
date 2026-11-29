@@ -60,6 +60,8 @@ export default function HomeScreen() {
   const [feedAttempt, setFeedAttempt] = useState(0);
   // ⋯ on someone else's post → report / block (7.3, same sheet as Community). Blocking drops their posts and reloads.
   const me = useMyId();
+  // My acorn / save toggles per post, so a post scrolled out of the list's window and back shows what I last tapped.
+  const marks = useRef(new Map<string, { given?: boolean; saved?: boolean }>()).current;
   const report = useReportMenu((ownerId) => {
     setRealPosts((ps) => ps.filter((p) => p.authorId !== ownerId));
     setFeedAttempt((n) => n + 1);
@@ -134,7 +136,7 @@ export default function HomeScreen() {
 
   // Mood wash scrolls away with the content and fades out (gone after ~300 pt).
   const wash = useWashScroll();
-  const scroll = useRef<ComponentRef<typeof Animated.ScrollView>>(null);
+  const scroll = useRef<ComponentRef<typeof Animated.FlatList<FeedPostData>>>(null);
   // 9.4 Today's pick push: the first Home visit is where we ask for notification permission (iOS asks only once).
   useEffect(() => { syncPush({ ask: true }); }, []);
   // Wash offset on the UI thread; the tab bar still follows on the JS side.
@@ -204,12 +206,12 @@ export default function HomeScreen() {
 
   // Feed (Block · feed 123:3261 — no title / chips): posts from today's weather. Same weather family only
   // (rain · snow · clear · grey); closest first — same weather → nearer temperature → newer. Without weather: newest.
-  const posts = (() => {
+  const posts = useMemo(() => {
     if (!f) return realPosts;
     const same = realPosts.filter((p) => sameGroup(p.weather, f.mood));
     const rank = (p: FeedPostData) => (p.weather === f.mood ? 0 : 1) * 100 + Math.min(99, Math.abs(p.tempC - f.tempC));
     return same.map((p, i) => ({ p, i })).sort((x, y) => rank(x.p) - rank(y.p) || x.i - y.i).map(({ p }) => p);
-  })();
+  }, [realPosts, f]);
 
   const devMenu = () => {
     if (!__DEV__) return;
@@ -226,15 +228,21 @@ export default function HomeScreen() {
   const until = f?.until ? t('home.untilLine', { time: f.until.toLocaleTimeString(i18n.language, { hour: 'numeric' }) }) : undefined;
 
   // Block · feed 123:3261 — padding-top 24, no gap (each Feed Post ends with its own 18). Under the Weather card (2.1); under the location card when location is off.
-  const feed = (
+  // The posts themselves are the (virtualized) list items; this is the block's top (padding 24 + Try again) and its end.
+  const feedTop = (
     <View style={styles.feed}>
       {feedFailed && !posts.length ? <LoadError onRetry={() => { setFeedFailed(false); setFeedAttempt((n) => n + 1); }} /> : null}
-      {posts.map((p) => (
-        <HomePost key={p.id} post={p} onMore={p.authorId && p.authorId !== me ? report.open : undefined} />
-      ))}
+    </View>
+  );
+  const feedEnd = (
+    <View>
       {posts.length >= 20 ? <FeedLoader /> : null}
       <View style={{ height: 96 }} />
     </View>
+  );
+  const renderPost = useCallback(
+    ({ item: p }: { item: FeedPostData }) => <HomePost post={p} marks={marks} onMore={p.authorId && p.authorId !== me ? report.open : undefined} />,
+    [me, report.open, marks],
   );
 
   // Transparent root: the global WeatherBackdrop (bg/default + wash + weather motion) shows through.
@@ -242,13 +250,17 @@ export default function HomeScreen() {
     <View style={styles.root}>
       <ScreenWash wash={wash} />
 
-      <Animated.ScrollView
+      <Animated.FlatList
         ref={scroll}
         onScroll={onScroll}
         scrollEventThrottle={16}
         scrollEnabled={state.kind !== 'loading'}
         keyboardShouldPersistTaps="handled"
-      >
+        data={state.kind === 'loading' ? EMPTY : posts}
+        keyExtractor={postKey}
+        renderItem={renderPost}
+        ListFooterComponent={state.kind === 'loading' ? undefined : feedEnd}
+        ListHeaderComponent={<>
         <ScreenHeader right="notifications" onLogoLongPress={devMenu} withWeather />
         {state.kind === 'loading' ? (
           <View>
@@ -259,7 +271,7 @@ export default function HomeScreen() {
             <View style={styles.px}>
               <LocationCard onChooseCity={() => router.push('/settings/city')} onAllowLocation={allowLocation} busy={allowing} />
             </View>
-            {feed}
+            {feedTop}
           </View>
         ) : (
           <View>
@@ -287,32 +299,42 @@ export default function HomeScreen() {
                 onRetry={retryAir}
               />
             </View>
-            {feed}
+            {feedTop}
           </View>
         )}
-      </Animated.ScrollView>
+        </>}
+      />
 
       {report.sheet}
       <Toast visible={!!toast} message={toast ?? ''} onHide={() => setToast(null)} bottom={insets.bottom + 96} />
-      <TabBar active="home" progress={bar.progress} onTab={(k) => (k === 'home' ? scroll.current?.scrollTo({ y: 0, animated: true }) : goTab(k))} onCreate={() => router.push('/share/pick')} />
+      <TabBar active="home" progress={bar.progress} onTab={(k) => (k === 'home' ? scroll.current?.scrollToOffset({ offset: 0, animated: true }) : goTab(k))} onCreate={() => router.push('/share/pick')} />
     </View>
   );
 }
 
 /** A feed post with its handlers built from the post itself, so Home re-renders (toast, weather…) skip unchanged posts. */
-const HomePost = memo(function HomePost({ post: p, onMore }: { post: FeedPostData; onMore?: (target: ReportTarget) => void }) {
+const HomePost = memo(function HomePost({ post: p, marks, onMore }: { post: FeedPostData; marks: Map<string, { given?: boolean; saved?: boolean }>; onMore?: (target: ReportTarget) => void }) {
+  // Same post, my last toggles on top (FeedPost reads them when it mounts and keeps its own state from there).
+  const post = useMemo(() => {
+    const m = marks.get(p.id);
+    return m ? { ...p, given: m.given ?? p.given, saved: m.saved ?? p.saved } : p;
+  }, [p, marks]);
+  const mark = (k: 'given' | 'saved', on: boolean) => marks.set(p.id, { ...marks.get(p.id), [k]: on });
   return (
     <FeedPost
-      post={p}
+      post={post}
       onOpen={() => router.push(`/dish/${p.id}`)}
       onAuthor={p.authorId ? () => router.push(`/cook/${p.authorId}`) : undefined}
       onComments={() => router.push(`/dish/${p.id}?comments=1`)}
-      onAcorn={(on) => setAcorn(p.id, on)}
-      onSave={(on) => setSaved(p.id, on)}
+      onAcorn={(on) => { mark('given', on); return setAcorn(p.id, on).catch((e) => { mark('given', !on); throw e; }); }}
+      onSave={(on) => { mark('saved', on); return setSaved(p.id, on).catch((e) => { mark('saved', !on); throw e; }); }}
       onMore={onMore && p.authorId ? () => onMore({ kind: 'dish', id: p.id, owner: { id: p.authorId!, name: p.name } }) : undefined}
     />
   );
 });
+
+const EMPTY: FeedPostData[] = [];
+const postKey = (p: FeedPostData) => p.id;
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
