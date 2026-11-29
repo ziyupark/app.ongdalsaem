@@ -116,7 +116,7 @@
 | placeholder URL | `https://placeholder.supabase.co`는 환경변수가 없을 때의 대체값. 스토어 빌드에는 EAS 값이 들어감 | 통과 | `src/lib/supabase.ts:18` |
 | http:// 주소 | 없음. 외부 주소는 모두 https | 통과 | `src/`, `app/` 검색 |
 | 고객 지원 메일 | `app.ongdalsaem@gmail.com`: 실제로 받을 수 있는 주소인지 확인 필요 | 확인 필요 | `src/lib/support.ts:3` |
-| 디버그 로그 | `__DEV__` 밖 `console.warn` 12곳(오류 기록용, 개인정보 없음). `console.log` 없음 | 통과(낮음) | `app/sign-in.tsx:59` · `app/(tabs)/home.tsx:57,86` · `app/setup/*.tsx` · `src/services/weather.ts:18` · `src/services/foods.ts:447` 등 |
+| 디버그 로그 | 모든 `console.*`가 `__DEV__` 안 — 배포 빌드에서는 출력 없음 | 통과 | — |
 
 ## 9. 네트워크 실패 · 권한 거부 시 크래시 · 무한 로딩 — 위험 (낮음)
 
