@@ -72,7 +72,7 @@ export function WeatherCard({ tempC, mood, icon, condition, detail, until, slots
   return (
     <View style={[styles.card, elevation['Elevation/3 Float'], { borderColor: color('bg/subtle') }]}>
       {/* Liquid glass (Figma Surface/Liquid glass card) — system glass on iOS 26+, blur + glass/surface elsewhere. */}
-      <GlassSurface tint="glass/surface" />
+      <GlassSurface tint="glass/surface" radius={radius['2xl'] - 1} />
       <View style={styles.now}>
         <View style={styles.nowMain}>
           <View style={styles.tempBox}>
@@ -99,7 +99,7 @@ export function WeatherCard({ tempC, mood, icon, condition, detail, until, slots
           {/* Sliding slot highlight — a glass chip (Figma slot fill bg/subtle 100 % + Surface/Liquid glass slot). */}
           {slotW ? (
             <Animated.View pointerEvents="none" style={[styles.highlight, highlight]}>
-              <GlassSurface tint="bg/subtle" glassAlpha={1} fallbackAlpha={1} />
+              <GlassSurface tint="bg/subtle" glassAlpha={1} fallbackAlpha={1} radius={radius.xl} />
             </Animated.View>
           ) : null}
           {slots.map((s, i) => (

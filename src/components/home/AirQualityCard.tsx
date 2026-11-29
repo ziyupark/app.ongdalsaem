@@ -105,7 +105,7 @@ export function AirQualityCard({ copy, lang, air, line, onAllowLocation, allowin
         </View>
 
         <View style={styles.writing}>
-          <GlassSurface tint="static/white" glassAlpha={0.1} fallbackAlpha={0.1} blur={20} />
+          <GlassSurface tint="static/white" glassAlpha={0.1} fallbackAlpha={0.1} blur={20} radius={radius.sm} />
           <Text variant="Body/M" lang={lang}>{writing}</Text>
         </View>
       </View>
@@ -115,7 +115,7 @@ export function AirQualityCard({ copy, lang, air, line, onAllowLocation, allowin
   return (
     <View style={[styles.card, elevation['Elevation/3 Float'], { borderColor: color('bg/subtle') }]}>
       {/* Liquid glass, as the Weather Card (Figma Surface/Liquid glass card). */}
-      <GlassSurface tint="glass/surface" />
+      <GlassSurface tint="glass/surface" radius={radius['2xl'] - 1} />
       {head}
       {divider}
       {body}

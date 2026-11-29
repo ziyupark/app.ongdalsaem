@@ -239,7 +239,7 @@ export function ProfileScreen({ userId, showButton = true }: { userId?: string; 
       <View style={styles.cardGroup}>
       <View style={[styles.card, elevation['Elevation/3 Float'], { borderColor: color('bg/subtle') }]}>
         {/* Weather Card 1233:14208 — Surface/Liquid glass card, 1px bg/subtle edge, Elevation/3 (same as the Home Weather Card). */}
-        <GlassSurface tint="glass/surface" />
+        <GlassSurface tint="glass/surface" radius={radius['2xl'] - 1} />
         {/* Now 1094:24025 — same as the Home Weather Card: temp (padding 0 8 2 8) · 4 · condition → 6 → H/L · until (gap 2) · 14 · 3D icon 64. */}
         <View style={styles.nowRow}>
           <View style={styles.nowMain}>
