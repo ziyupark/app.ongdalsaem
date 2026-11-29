@@ -33,7 +33,7 @@ const FACE: Record<AirGrade, number> = {
 /**
  * Home · Air quality card (Figma Air Quality Card 1284:1087 · docs/04-screens/02-home.md 4b) — under the Weather card,
  * the same glass surface. Head ("Air quality" ··· "As of 6:00 PM") → divider → [squirrel face · grade (Title/L) ··· PM10 ·
- * PM2.5, a vertical gauge before them (up = cleaner, dot glow in the grade colour)] → one sentence in a bg/subtle box.
+ * PM2.5, a vertical gauge before them (up = cleaner, dot glow in the grade colour)] → one sentence in a glass box (static/white 10 %).
  * No AQI number, no fixed heights, no line limits: text wraps at any size. Every state shows text — never an empty card.
  */
 export function AirQualityCard({ copy, lang, air, line, onAllowLocation, allowing, onRetry }: Props) {
@@ -104,7 +104,8 @@ export function AirQualityCard({ copy, lang, air, line, onAllowLocation, allowin
           </View>
         </View>
 
-        <View style={[styles.writing, { backgroundColor: color('bg/subtle') }]}>
+        <View style={styles.writing}>
+          <GlassSurface tint="static/white" glassAlpha={0.1} fallbackAlpha={0.1} blur={20} />
           <Text variant="Body/M" lang={lang}>{writing}</Text>
         </View>
       </View>
@@ -143,8 +144,8 @@ const styles = StyleSheet.create({
   pm: { flexGrow: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', columnGap: 5 },
   value: { gap: space[2] },
   reading: { flexDirection: 'row', alignItems: 'center' },
-  // Writing box (Figma 1281:20225) — bg/subtle (white), radius sm, padding 6 12 8 12, Body/M; the text fills the box and wraps.
-  writing: { borderRadius: radius.sm, paddingTop: space[6], paddingBottom: space[8], paddingHorizontal: space[12] },
+  // Writing box (Figma 1281:20225) — glass: static/white 10 % + Glass effect (frost 4), radius sm, padding 6 12 8 12, Body/M; the text fills the box and wraps.
+  writing: { borderRadius: radius.sm, overflow: 'hidden', paddingTop: space[6], paddingBottom: space[8], paddingHorizontal: space[12] },
   button: { alignSelf: 'flex-start', maxWidth: '100%' },
   skeleton: { height: 14, width: '60%', borderRadius: radius.sm },
 });
