@@ -4,6 +4,7 @@
 
 ## v1.8.8 — 2026-11-29
 
+- **weather header 로고 가운데**: 네 탭 공통 헤더 행의 Logo Compact 왼쪽 → **가운데**(왼쪽 빈 40 · 다른 요리사 프로필은 왼쪽 뒤로 버튼, 로고는 그대로 가운데 — 전: 뒤로 버튼이 로고를 대신)
 - **Weather Card 상태 문구가 길면 왼쪽으로 흐름**: 한 줄에서 …로 잘리던 것(es · pt-BR 등) → `MarqueeText`(타이머 음식 이름과 같은 모션, 왼쪽 정렬 옵션 추가) — 홈 · 프로필 카드 · Nearby. 흐름 상자 위아래로 8 여유를 둬 Title/M 글자 윗부분 · 꼬리(g · y)가 잘리지 않게 함
 - **날씨 상태 · 아이콘 · 헤더 · 배경 맞춤**: ① Weather Card 상태 문구가 3D 아이콘과 같은 말(802 "Clear" → **Partly cloudy**, 801 **Mostly sunny / Mostly clear**, 어는 비 **Freezing rain**, 비와 눈, 강풍 **Extreme wind** — 새 i18n 키 `home.condition.mostly-sunny · partly-cloudy · mostly-clear · freezing-rain · rain-snow · extreme-wind`). 803 cloudy 문구 "Partly cloudy / 구름 조금" → **Mostly cloudy / 구름 많음**(§2.4 운량 6–8), id · th · vi overcast는 "짙은 흐림"(Berawan tebal · ฟ้าครึ้ม · U ám)으로 구분. `weatherDetail.ice · hurricane`과 02-components Weather Tag 상태 이름 목록도 같은 말로 ② "until": 맑음 → 맑은 밤을 날씨 변화로 치지 않고 24시간 안만 ③ 밤: shower · heat 햇빛 번짐 제거, heat · dust 3D 아이콘은 밤하늘(운량 아이콘 · fog-night) ④ 헤더 morning · evening · 날짜 = 날씨 장소의 시계, 분마다 갱신 ⑤ 1.4 Location 오브 = 지금 날씨의 3D 아이콘(전: 늘 맑음 그림), 기온 °F 설정 반영 ⑥ cold 모션에서 내리는 눈 제거(서리 반짝임만) ⑦ 개발용 날씨 미리보기가 Weather Card에도 적용
 - **weather header 둘째 단어(morning · afternoon · evening) 대비**: 유리 틴트의 최소 대비 1.4(틴트 100 % 기준) → **2.4(실제로 그린 75 % 기준)**. 밝은 wash에서 거의 안 보이던 글자(cloudy_sunset 1.08 · rain_sunset 1.21 등)가 자동으로 진한 잉크로 올라간다(예: sunny/cloudy/snow day → fg/muted, rain day · sunny sunset → fg/secondary, cloudy · rain sunset → fg/default). 밤 wash는 대부분 그대로

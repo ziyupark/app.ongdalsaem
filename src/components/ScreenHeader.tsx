@@ -201,11 +201,11 @@ type Right = 'settings' | 'notifications' | 'more' | 'none';
 /**
  * Header shared by Home · Community · Timer · Profile — Figma component "weather header" 1238:15501 (was Frame 1238:15195),
  * identical on every tab so nothing moves when
- * you switch: safe area → row 40 (logo · right button) → 22 → date · place (Overline) → 13 → weather title (Display/XL).
+ * you switch: safe area → row 40 (back or empty 40 · centred logo · right button) → 22 → date · place (Overline) → 13 → weather title (Display/XL).
  * Under the title: Home · Profile 20 → the Weather card (y 212 on both, 2.1 · 6.1), Community · Timer 12 → the tabs.
  * The header and the card sit at the same place on every tab. All its spacing lives here.
  * `right`: settings / notifications (unread dot) / more (`onMore`: report · block on another cook) / an empty 40 slot.
- * `onBack` swaps the logo for a back button.
+ * `onBack` puts a back button on the left; the logo stays centred.
  */
 /**
  * `withWeather`: Home · Profile — title → 20 → the Weather card below. Without it (Community · Timer): 12.
@@ -251,12 +251,16 @@ export function ScreenHeader({ right, onBack, onMore, onLogoLongPress, withWeath
         </View>
       ) : (
       <View style={styles.row}>
+        {/* Logo centred on the row (screen centre), whatever sits left and right. */}
+        <View style={styles.logoCenter} pointerEvents="box-none">
+          <Pressable onLongPress={onBack ? undefined : onLogoLongPress} delayLongPress={600} accessible={false}>
+            <Logo lockup="Compact" tone={logoInk?.light ? 'light' : 'ink'} />
+          </Pressable>
+        </View>
         {onBack ? (
           <IconButton icon={ChevronLeft} accessibilityLabel={t('common.back')} onPress={onBack} />
         ) : (
-          <Pressable onLongPress={onLogoLongPress} delayLongPress={600} accessible={false}>
-            <Logo lockup="Compact" tone={logoInk?.light ? 'light' : 'ink'} />
-          </Pressable>
+          <View style={styles.slot} />
         )}
         {right === 'settings' ? (
           <IconButton icon={Settings} accessibilityLabel={t('profile.settings')} onPress={() => router.push('/settings')} />
@@ -292,6 +296,7 @@ const styles = StyleSheet.create({
   root: { paddingHorizontal: space[20], paddingBottom: space[12] },
   row: { height: 40, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   slot: { width: 40, height: 40 },
+  logoCenter: { position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, alignItems: 'center', justifyContent: 'center' },
   // 52 high, px 12 → 8 outside the header's 20 side padding.
   bar: { height: 52, marginHorizontal: -space[8], flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   slotCenter: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
