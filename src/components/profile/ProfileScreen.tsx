@@ -15,7 +15,7 @@ import { SavedView } from './SavedView';
 import { InlineBanner } from '../InlineBanner';
 import { LoadError } from '../LoadError';
 import { goTab, TabBar, useTabBarScroll, useTabFocusEffect, type TabKey } from '../TabBar';
-import { ScreenHeader, ScreenWash } from '../ScreenHeader';
+import { HEADER_TEXT_AT, ScreenHeader, ScreenWash, useScreenInk } from '../ScreenHeader';
 import { MarqueeText } from '../MarqueeText';
 import { Text } from '../Text';
 import { WeatherIcon3D } from '../WeatherIcon3D';
@@ -55,6 +55,8 @@ type Now = { mood: WeatherMood; icon?: Weather3DKey; tempC: number; hi: number; 
 export function ProfileScreen({ userId, showButton = true }: { userId?: string; showButton?: boolean }) {
   const isMe = !userId;
   const { color } = useTheme();
+  // Tab labels take the header weather title's ink (white on night backgrounds).
+  const tabInk = useScreenInk(HEADER_TEXT_AT);
   const { t, i18n } = useTranslation();
   usePrefs(); // re-render on °C / °F change
   const { width } = useWindowDimensions();
@@ -310,9 +312,10 @@ export function ProfileScreen({ userId, showButton = true }: { userId?: string; 
           </View>
         ) : null}
       </View>
-      {/* Block · Tabs 1233:12327: "Dishes 48" · "Diary" · "Saved" (Title/M, fg/default · fg/muted). Another cook's = Dishes only. */}
+      {/* Block · Tabs 1233:12327: "Dishes 48" · "Diary" · "Saved" (Title/M, header ink strong · muted). Another cook's = Dishes only. */}
       <UnderlineTabs
         style={styles.tabs}
+        ink={tabInk}
         contentStyle={styles.tabRow}
         labelVariant="Title/M"
         value={tab}
