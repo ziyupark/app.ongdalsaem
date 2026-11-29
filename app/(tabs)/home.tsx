@@ -10,7 +10,7 @@ import { goTab, TabBar, useTabBarScroll, useTabFocusEffect } from '../../src/com
 import { LocationCard } from '../../src/components/home/Cards';
 import { AirQualityCard } from '../../src/components/home/AirQualityCard';
 import { airCopyFor } from '../../src/copy';
-import { airGrade, allowedMethodKeys, rankMenus, timeSlotAt } from '../../src/lib/airQuality';
+import { airGrade, allowedMethodKeys, fitsGrade, rankMenus, timeSlotAt } from '../../src/lib/airQuality';
 import { useAir } from '../../src/lib/useAir';
 import { useAirLine } from '../../src/lib/useAirLine';
 import { FeedLoader } from '../../src/components/home/FeedLoader';
@@ -186,7 +186,7 @@ export default function HomeScreen() {
   };
 
   // Air quality card (§6.11): grade from PM10 / PM2.5 → a sentence from the copy file for this grade · time slot, naming
-  // the most popular dish nearby whose cooking methods fit the grade (text only — no button). English / Korean copy.
+  // the Weather card's Now dish (or the most popular dish nearby whose cooking methods fit the grade) — text only, no button.
   const { copy: airCopy, lang: airLang } = airCopyFor(i18n.language);
   const { air, retry: retryAir } = useAir(here);
   const grade = air.status === 'ready' ? airGrade(air.reading) : null;
@@ -197,7 +197,13 @@ export default function HomeScreen() {
       : []),
     [pool, grade, airCopy, ready?.city, ready?.district], // eslint-disable-line react-hooks/exhaustive-deps
   );
-  const airLine = useAirLine(airCopy, grade, airSlot, menus, poolReady);
+  // {menu} = the dish in the Weather card's Now slot, unless its cooking methods clash with the grade (then the ranked list).
+  const nowDish = slotDishes[timeline.findIndex((s) => s.isNow)] ?? null;
+  const pinned = useMemo(
+    () => (grade && nowDish && fitsGrade(nowDish.methods, allowedMethodKeys(airCopy, grade)) ? { id: nowDish.id, name: nowDish.name } : null),
+    [grade, nowDish?.id, airCopy], // eslint-disable-line react-hooks/exhaustive-deps
+  );
+  const airLine = useAirLine(airCopy, grade, airSlot, menus, poolReady, pinned);
 
   // Feed (Block · feed 123:3261 — no title / chips): posts from today's weather. Same weather family only
   // (rain · snow · clear · grey); closest first — same weather → nearer temperature → newer. Without weather: newest.

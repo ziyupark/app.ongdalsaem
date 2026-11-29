@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import {
-  AIR_GRADES, airGrade, allowedMethodKeys, barPosition, gaugeDot, chooseLine, compareGrades, gradeAqi, gradePm10, gradePm25, rankMenus, timeSlotAt,
+  AIR_GRADES, airGrade, allowedMethodKeys, barPosition, gaugeDot, chooseLine, compareGrades, fitsGrade, gradeAqi, gradePm10, gradePm25, rankMenus, timeSlotAt,
   type AirCopy, type AirLast, type AirTimeSlot, type MenuDish,
 } from '../src/lib/airQuality.ts';
 
@@ -222,4 +222,18 @@ test('a template that never names the menu does not count it as shown', () => {
   const line = chooseLine(en, 'normal', 'dinner', [{ id: '1', name: '카레' }], { templateId: 'normal_dinner_1', menu: null }, () => 0.99);
   assert.equal(line.templateId, 'normal_dinner_3');
   assert.equal(line.dish, null);
+});
+
+test('chooseLine: the pinned Now dish fills {menu}, even if it was the last menu', () => {
+  const line = chooseLine(en, 'good', 'lunch', [], { templateId: 'good_lunch_1', menu: 'Kimchi stew' }, () => 0, { id: 'n', name: 'Kimchi stew' });
+  assert.notEqual(line.templateId, 'good_fallback');
+  assert.ok(line.text.includes('Kimchi stew'));
+  assert.equal(line.dish?.id, 'n');
+});
+
+test('fitsGrade: untagged fits, a clashing method does not', () => {
+  assert.equal(fitsGrade([], ['simmer']), true);
+  assert.equal(fitsGrade(['grill'], ['simmer', 'steam']), false);
+  assert.equal(fitsGrade(['grill', 'simmer'], ['simmer']), true);
+  assert.equal(fitsGrade(['grill'], 'any'), true);
 });

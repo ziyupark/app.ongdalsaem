@@ -162,15 +162,19 @@ export type AirLine = { templateId: string; text: string; dish: MenuPick | null 
 
 const fill = (s: string, placeholder: string, menu: string | null) => (menu == null ? s : s.split(placeholder).join(menu));
 
+/** A dish's cooking methods don't clash with the grade: untagged (unknown) or any shared method — so a grilled dish never meets "windows shut". */
+export const fitsGrade = (methods: string[], allowed: string[] | 'any') => allowed === 'any' || !methods.length || methods.some((m) => allowed.includes(m));
+
 /**
  * One sentence for this grade and time slot (copy.rules): the template and the menu shown last time for the same grade ·
  * slot are not picked again; no menu fitting allowedMethods (after that) → the grade's fallback sentence.
- * The menu = the top of `menus` (already ranked by rankMenus); the template = random among the rest of the slot's 3.
+ * The menu = `pinned` (the Weather card's Now dish — always used, even if shown last time), else the top of `menus`
+ * (already ranked by rankMenus); the template = random among the rest of the slot's 3.
  */
-export function chooseLine(copy: AirCopy, grade: AirGrade, slot: AirTimeSlot, menus: MenuPick[], last: AirLast | null, random: () => number = Math.random): AirLine {
+export function chooseLine(copy: AirCopy, grade: AirGrade, slot: AirTimeSlot, menus: MenuPick[], last: AirLast | null, random: () => number = Math.random, pinned: MenuPick | null = null): AirLine {
   const g = copy.grades[grade];
   const lastMenu = last?.menu?.trim().toLowerCase() ?? null;
-  const dish = menus.find((m) => m.name.trim().toLowerCase() !== lastMenu) ?? null;
+  const dish = (pinned?.name.trim() ? pinned : null) ?? menus.find((m) => m.name.trim().toLowerCase() !== lastMenu) ?? null;
   const pool = g.templates[slot].filter((tpl) => tpl.id !== last?.templateId);
   const tpl = dish && pool.length ? pool[Math.min(pool.length - 1, Math.floor(random() * pool.length))] : g.fallback;
   // A template that never names the menu (e.g. "See what your neighbors cooked at home today?") doesn't count as showing it.

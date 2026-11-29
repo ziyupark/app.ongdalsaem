@@ -18,15 +18,19 @@ async function readLast(): Promise<Record<string, AirLast>> {
 
 /**
  * The card's line: chosen once per grade · slot while Home is mounted (not on every render), skipping the template and
- * menu shown last time for that grade · slot, and saved as the new "last". Waits for the dish pool (`menusReady`)
+ * menu shown last time for that grade · slot, and saved as the new "last". `pinned` = the Weather card's Now dish. Waits for the dish pool (`menusReady`)
  * for at most POOL_WAIT, then picks with whatever menus there are (none → the grade's fallback).
  */
-export function useAirLine(copy: AirCopy, grade: AirGrade | null, slot: AirTimeSlot, menus: MenuPick[], menusReady: boolean): AirLine | null {
+export function useAirLine(copy: AirCopy, grade: AirGrade | null, slot: AirTimeSlot, menus: MenuPick[], menusReady: boolean, pinned: MenuPick | null = null): AirLine | null {
   const [line, setLine] = useState<{ key: string; line: AirLine } | null>(null);
   const [waited, setWaited] = useState(false);
   const menusRef = useRef(menus);
   menusRef.current = menus;
-  const key = grade ? `${grade}:${slot}` : null;
+  // Saved per grade · slot; picked again when the Now dish changes (Refresh), so the sentence names the dish on the card.
+  const saveKey = grade ? `${grade}:${slot}` : null;
+  const key = saveKey ? `${saveKey}:${pinned?.id ?? ''}` : null;
+  const pinnedRef = useRef(pinned);
+  pinnedRef.current = pinned;
 
   useEffect(() => {
     const h = setTimeout(() => setWaited(true), POOL_WAIT);
@@ -34,18 +38,18 @@ export function useAirLine(copy: AirCopy, grade: AirGrade | null, slot: AirTimeS
   }, []);
 
   useEffect(() => {
-    if (!grade || !key || line?.key === key || (!menusReady && !waited)) return;
+    if (!grade || !key || !saveKey || line?.key === key || (!menusReady && !waited)) return;
     let alive = true;
     (async () => {
       const all = await readLast();
       if (!alive) return;
-      const next = chooseLine(copy, grade, slot, menusRef.current, all[key] ?? null);
+      const next = chooseLine(copy, grade, slot, menusRef.current, all[saveKey] ?? null, Math.random, pinnedRef.current);
       setLine({ key, line: next });
-      all[key] = { templateId: next.templateId, menu: next.dish?.name ?? null };
+      all[saveKey] = { templateId: next.templateId, menu: next.dish?.name ?? null };
       AsyncStorage.setItem(LAST_KEY, JSON.stringify(all)).catch(() => undefined);
     })();
     return () => { alive = false; };
-  }, [copy, grade, slot, key, menusReady, waited, line?.key]);
+  }, [copy, grade, slot, key, saveKey, menusReady, waited, line?.key]);
 
   return line?.key === key ? line.line : null;
 }
