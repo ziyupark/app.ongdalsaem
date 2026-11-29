@@ -25,7 +25,7 @@ const { lineHeight: _lh, ...nameText } = text['Display/L'];
  * avatar 96 (Avatar 74 at 6, 7 + camera badge 32 at 58, 58) → 8 → [12 · "Hello," Display/L → 22 → name field
  * (white 20 % + 1px white, radius full, 65 high, padding 0 24, halo = the sky's middle colour, blur 21.2)] → 16 → Body/M note.
  * The field is the @username (the only name in the app): empty = keep the automatic one. Return or Skip → 1.3b Taste
- * (a chosen photo is saved either way). Changing the name here starts the 14-day wait for the next change (9.2).
+ * (a chosen photo is saved either way). The field is focused on open, so the caret blinks in it. Changing the name here starts the 14-day wait for the next change (9.2).
  */
 export default function NameStep() {
   const insets = useSafeAreaInsets();
@@ -113,6 +113,8 @@ export default function NameStep() {
                 autoCapitalize="none"
                 autoCorrect={false}
                 autoComplete="username"
+                autoFocus
+                selectionColor={color('border/focus')}
                 maxLength={21}
                 returnKeyType="next"
                 onSubmitEditing={() => next(false)}
