@@ -42,7 +42,7 @@ Community에 **Nearby 탭은 없다**(Explore에 합침, [04-community 4.1](04-c
 ### 3.7 Ask the neighborhood — [469:11315](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=469-11315)
 - 섹션 04c의 NEIGHBORHOOD QUESTIONS에 있다. 4.1 Our area의 "Ask a question" · 3.1 Ask 줄에서 연다(푸시, TopBar Inline "Ask the neighborhood").
 - 블록(좌우 20, gap 20): **Area shown** pill(`map-pin` · "Your area shows as Mangwon-dong" + **Change** 작은 pill(bg/default, fg/accent) → 9.5) → 질문 칸(bg/subtle, focus 테두리, radius 16, Body/L, 예시 "Is there a place near the market that still does kalguksu after 9 PM?") + 아래 줄 **Photo**(`camera`, 선택 1장) ··· "71 / 200" → **What kind of question?** Chip: **Where to eat**(Selected) · Recipe help · Ingredients · Market & deals · Other → 안내 박스(bg/accent-subtle, Caption fg/secondary) "Neighbors near you see this — never your exact location. Questions stay up for 7 days. No names, phone numbers or addresses of people."
-- [고정] Button Primary L **Post question**(y 744, 01과 같은 위치) → 3.8.
+- Button Primary L **Post question** → 3.8. 아래에 고정하지 않고 질문 칸 바로 아래(안내 박스 위)에 함께 스크롤된다 — 키보드가 올라와도 질문 칸을 가리지 않는다.
 - 규칙: 5–200자, 카테고리 1개 필수. **보이는 장소 이름 = 9.5 Shared precision**(동네 → "Mangwon-dong", 도시 → "Seoul", 나라 → "Korea"). pill 문구도 그 값을 보여 준다. **누가 보는지**는 장소 이름과 별개로, 질문할 때의 위치를 약 5 km 칸(geohash 5자리)으로 줄여 서버에만 저장하고 같은 약 20 km 범위 사람에게 보여 준다. 정확한 위치와 칸 값은 누구에게도 보이지 않는다(DB question_areas, ask_question · nearby_questions). 위치가 꺼져 있으면 3.7 대신 **3.7b**.
 
 ### 3.7b State · Location off — [502:12559](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=502-12559)

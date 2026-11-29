@@ -91,7 +91,7 @@ export default function Ask() {
   return (
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={[styles.root, { paddingTop: insets.top, backgroundColor: color('bg/default') }]}>
       <TopBar title={t(editId ? 'ask.editTitle' : 'ask.title')} onBack={() => router.back()} backLabel={t('common.back')} />
-      <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={[styles.body, { paddingBottom: insets.bottom + space[20] }]} keyboardShouldPersistTaps="handled">
         <View style={[styles.area, { backgroundColor: color('bg/subtle') }]}>
           <Icon icon={MapPin} size={16} />
           <Text variant="Caption Strong" color="fg/secondary">{t('ask.areaShows', { area: area || '—' })}</Text>
@@ -139,13 +139,13 @@ export default function Ask() {
           </View>
         </View>
 
+        {/* Post — in the flow under the question box (not pinned to the bottom), so the keyboard never pushes it over the box. */}
+        <Button label={editId ? t('common.save') : t('ask.post')} size="L" disabled={!ok} loading={sending} onPress={post} />
+
         <View style={[styles.note, { backgroundColor: color('bg/accent-subtle') }]}>
           <Text variant="Caption" color="fg/secondary">{t('ask.note')}</Text>
         </View>
       </ScrollView>
-      <View style={[styles.px, { paddingBottom: insets.bottom + space[12], paddingTop: space[8] }]}>
-        <Button label={editId ? t('common.save') : t('ask.post')} size="L" disabled={!ok} loading={sending} onPress={post} />
-      </View>
     </KeyboardAvoidingView>
   );
 }
