@@ -293,7 +293,7 @@ export function ScreenHeader({ right, onBack, onMore, onLogoLongPress, withWeath
               <View style={styles.flex}>
                 <WeatherTitle a={en('home.locationOff.titleA')} b={en('home.locationOff.titleB')} label={`${t('home.locationOff.titleA')}${t('home.locationOff.titleB')}`} />
               </View>
-              {profile ? null : searchBtn}
+              {profile ? <View style={styles.searchSlot} /> : searchBtn}
             </View>
           </>
         ) : (
@@ -303,7 +303,7 @@ export function ScreenHeader({ right, onBack, onMore, onLogoLongPress, withWeath
               <View style={styles.flex}>
                 <WeatherTitle light={light} frost={textInk?.disabled} a={f ? `${en(`home.titleMood.${mood}`)} ` : ''} b={en(`home.dayPart.${part}`)} label={`${f ? `${t(`home.titleMood.${mood}`)} ` : ''}${t(`home.dayPart.${part}`)}`} />
               </View>
-              {profile ? null : searchBtn}
+              {profile ? <View style={styles.searchSlot} /> : searchBtn}
             </View>
           </>
         )}
@@ -329,6 +329,9 @@ const styles = StyleSheet.create({
   // Centred on the title's letters, not its box: Display/XL's box centre is the capital-height middle (baseline 41 of 49,
   // caps 32), but the lowercase-heavy title reads lower — the middle of caps and x-height (x 22) is 3 below, so 6 on top.
   searchBtn: { width: 40, height: 40, borderRadius: radius.full, borderWidth: iconRing, overflow: 'hidden', alignItems: 'center', justifyContent: 'center', marginTop: space[6] },
+  // Profile has no search button but keeps its 40 slot, so the title gets the same width (adjustsFontSizeToFit → same
+  // size) and sits in the same place as on Home · Community · Timer.
+  searchSlot: { width: 40, height: 40, marginTop: space[6] },
   // Title → 20 → the Weather card — Home and Profile alike (card at y 212 in 2.1 · 6.1).
   rootWeather: { paddingBottom: space[20] },
   rootProfile: { paddingBottom: space[20] },

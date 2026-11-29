@@ -4,6 +4,7 @@
 
 ## v1.8.8 — 2026-11-29
 
+- **6.1 · 6.2 프로필 날씨 제목 위치 = 다른 탭과 같게**: 검색 버튼을 없앤 뒤 제목 줄 폭이 넓어져 제목 크기 · 위치가 달라 보였다 → 프로필에도 검색 버튼 자리(빈 40)를 남겨 Home · Community · Timer와 같은 폭 · 같은 자리
 - **4.4 Table 접시(Plate) 테두리 = 흰색 glass**: bg/default 6 → 흰색 glass(static/white 60 %) 6 + 1 glass/stroke-strong 가장자리(Elevation/1 그대로)
 - **4.4 제목 "Neighbors’ Table" → "Neighbor’s Table"**(en만, 다른 언어는 그대로)
 - **카드 glass 다시 조절**(Weather Card · Air quality · 프로필 카드 · Neighbors’ Table — 공통 `CardGlass`): 틴트 glass/surface 88 % → 시스템 글래스 22 % · 블러 대체 55 + 66 %(하늘이 더 비침), 위쪽 흰 빛(22 % → 45 % 높이에서 0) 추가, 테두리 bg/subtle → **glass/stroke-strong**, 다크 모드 블러 = dark. Air quality 문구 상자 흰색 10 % → **20 % + hairline glass/stroke 테두리**
