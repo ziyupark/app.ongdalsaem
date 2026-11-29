@@ -4,6 +4,7 @@
 
 ## v1.8.8 — 2026-11-29
 
+- **5.1 Add Timer 버튼 = 검정**: bg/subtle + border/default · fg/default → bg/primary · fg/on-primary(다크 모드에서는 흰 버튼 + 검정 글자)
 - **4.4 Table 카드 = 리퀴드 글래스**: bg/subtle → Weather Card와 같은 `GlassSurface`(glass/surface) + 1 bg/subtle 테두리. 문구 "Neighbors' Table" · "Today's table" · "Yesterday's table"(en)의 곧은 따옴표 ' → **’**(앱 다른 문구와 같게)
 - **카드 구분선 = 0.22 · fg/muted 40 %**("Today's weather picks" 글자 색 · Refresh 원 테두리와 같은 두께): 1 border/default → 0.22 fg/muted 40 % — Air quality 머리 줄 아래 · Weather Card Picks head 위 · 6.1 프로필 카드(닉네임 위)
 - **6.1 · 6.2 프로필 헤더 검색 버튼 없앰**: 날씨 제목 줄 오른쪽 흰색 glass `search` → 없음(내 프로필 · 다른 요리사 프로필). Home · Community · Timer는 그대로

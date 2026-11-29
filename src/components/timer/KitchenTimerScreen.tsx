@@ -274,10 +274,10 @@ export function KitchenTimerScreen({ onBack }: { onBack?: () => void } = {}) {
           )}
           {/* Frame 11 676:22599 — Add Timer now sits right under the controls (p20 0 20). */}
           <View style={styles.addWrap}>
-            {/* Timer Button · Size=Bar 676:22600 — bg/subtle · border/default 1 · Elevation/1, `timer` 24 + Button/M fg/default. */}
-            <Pressable accessibilityRole="button" onPress={() => setAdding(true)} style={({ pressed }) => [styles.addBtn, { backgroundColor: color('bg/subtle'), borderColor: color('border/default') }, elevation['Elevation/1 Low'], pressed && { opacity: 0.85 }]}>
-              <Icon icon={Timer} size={24} color="fg/default" />
-              <Text variant="Button/M" color="fg/default">{t('timer.addTimer')}</Text>
+            {/* Timer Button · Size=Bar 676:22600 — black: bg/primary (border the same) · Elevation/1, `timer` 24 + Button/M fg/on-primary. */}
+            <Pressable accessibilityRole="button" onPress={() => setAdding(true)} style={({ pressed }) => [styles.addBtn, { backgroundColor: color('bg/primary'), borderColor: color('bg/primary') }, elevation['Elevation/1 Low'], pressed && { opacity: 0.85 }]}>
+              <Icon icon={Timer} size={24} color="fg/on-primary" />
+              <Text variant="Button/M" color="fg/on-primary">{t('timer.addTimer')}</Text>
             </Pressable>
           </View>
         </View>
