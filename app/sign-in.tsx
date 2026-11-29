@@ -108,7 +108,7 @@ export default function SignIn() {
       }
       else router.replace('/home');
     } catch (e) {
-      console.warn('[sign-in]', e);
+      if (__DEV__) console.warn('[sign-in]', e);
       setFailed(true);
     } finally {
       setBusy(null);

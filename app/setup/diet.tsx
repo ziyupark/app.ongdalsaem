@@ -31,7 +31,7 @@ export default function DietStep() {
       await saveDietPrefs(value);
       next();
     } catch (e) {
-      console.warn('[diet-setup]', e);
+      if (__DEV__) console.warn('[diet-setup]', e);
       setFailed(true);
     } finally {
       setSaving(false);

@@ -69,7 +69,7 @@ export default function SharePreview() {
       resetShareDraft();
       router.dismissAll();
     } catch (e) {
-      console.warn('[share]', e);
+      if (__DEV__) console.warn('[share]', e);
       if (isObjectionable(e)) { setSharing(false); Alert.alert(t('moderation.objectionable')); return; }
       if (e instanceof UploadError) {
         // 8.4 — back to Details with the "1 photo didn't upload" banner; notes stay in the draft.

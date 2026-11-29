@@ -67,7 +67,7 @@ export default function HomeScreen() {
     setFeedAttempt((n) => n + 1);
   });
   useTabFocusEffect(useCallback(() => {
-    fetchPool().then(setPool).catch((e) => console.warn('[home] pool', e)).finally(() => setPoolReady(true));
+    fetchPool().then(setPool).catch((e) => { if (__DEV__) console.warn('[home] pool', e); }).finally(() => setPoolReady(true));
   }, [feedAttempt]));
   useTabFocusEffect(
     useCallback(() => {
@@ -98,7 +98,7 @@ export default function HomeScreen() {
             };
           }));
         } catch (e) {
-          console.warn('[home] feed', e);
+          if (__DEV__) console.warn('[home] feed', e);
           if (alive) setFeedFailed(true);
         }
       })();

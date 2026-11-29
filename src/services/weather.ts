@@ -19,7 +19,7 @@ export async function owm<T>(body: Record<string, unknown>): Promise<T | null> {
         ctx && typeof (ctx as Response).text === 'function'
           ? `${(ctx as Response).status} ${await (ctx as Response).text().catch(() => '')}`
           : `${error.name}: ${error.message}${ctx ? ` — ${String((ctx as Error).message ?? ctx)}` : ''}`;
-      console.warn('[weather]', body.kind, detail);
+      if (__DEV__) console.warn('[weather]', body.kind, detail);
     }
     return error || data == null ? null : (data as T);
   } catch (e) {

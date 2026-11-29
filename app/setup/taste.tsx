@@ -34,7 +34,7 @@ export default function TasteStep() {
       await saveFavoriteTags(picked);
       next();
     } catch (e) {
-      console.warn('[taste-setup]', e);
+      if (__DEV__) console.warn('[taste-setup]', e);
       setFailed(true);
     } finally {
       setSaving(false);

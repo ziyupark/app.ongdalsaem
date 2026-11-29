@@ -61,7 +61,7 @@ export default function LocationStep() {
         return;
       }
       const place = await reverseGeocodeCity(coords);
-      await saveLocationChoice({ city: place?.city, country: place?.country, locationEnabled: true }).catch((e) => console.warn('[location]', e));
+      await saveLocationChoice({ city: place?.city, country: place?.country, locationEnabled: true }).catch((e) => { if (__DEV__) console.warn('[location]', e); });
       refreshHere();
       goNext();
     } finally {

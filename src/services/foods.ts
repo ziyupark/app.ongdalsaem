@@ -81,7 +81,7 @@ export const withMethods = (select: string) => (methodsColumn ? select : select.
 export async function readWithMethods<T extends { error: { code?: string; message?: string } | null }>(run: (select: (s: string) => string) => PromiseLike<T>): Promise<T> {
   const first = await run(withMethods);
   if (!methodsColumn || first.error?.code !== '42703' || !String(first.error.message ?? '').includes('cooking_methods')) return first;
-  console.warn('[foods] foods.cooking_methods is missing — apply supabase/migrations/20261203000000_foods_cooking_methods.sql');
+  if (__DEV__) console.warn('[foods] foods.cooking_methods is missing — apply supabase/migrations/20261203000000_foods_cooking_methods.sql');
   methodsColumn = false;
   return run(withMethods);
 }
@@ -485,7 +485,7 @@ export async function createDish(draft: ShareDraft): Promise<string> {
     }
     // PGRST204 = unknown column: migration 20261106010000 (taken_at · weather_source · neighborhood) not applied yet.
     if (foodError?.code === 'PGRST204') {
-      console.warn('[share] foods is missing new columns — apply supabase/migrations/20261106010000_foods_taken_at_source_neighborhood.sql', foodError.message);
+      if (__DEV__) console.warn('[share] foods is missing new columns — apply supabase/migrations/20261106010000_foods_taken_at_source_neighborhood.sql', foodError.message);
       const { taken_at: _a, weather_source: _b, neighborhood: _c, geohash6: _d, landscape: _e, place_names: _f, ...legacy } = row;
       ({ error: foodError } = await supabase.from('foods').insert(legacy));
     }
