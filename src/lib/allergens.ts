@@ -96,7 +96,10 @@ const LATIN = /^[a-zà-ỹ' ]+$/i;
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const matcher = (w: string) => {
   const lw = w.toLowerCase();
-  return LATIN.test(lw) ? ((s: string) => new RegExp(`(^|[^\\p{L}])${esc(lw)}(s|es)?($|[^\\p{L}])`, 'u').test(s)) : ((s: string) => s.includes(lw));
+  if (!LATIN.test(lw)) return (s: string) => s.includes(lw);
+  // Compiled once per word — building it on every test made diet checks over the pool slow enough to stall taps.
+  const re = new RegExp(`(^|[^\\p{L}])${esc(lw)}(s|es)?($|[^\\p{L}])`, 'u');
+  return (s: string) => s.includes(lw) && re.test(s);
 };
 const MATCHERS = Object.fromEntries((Object.keys(WORDS) as Group[]).map((g) => [g, WORDS[g].map(matcher)])) as Record<Group, ((s: string) => boolean)[]>;
 
@@ -124,8 +127,9 @@ export function customIn(texts: string[], words: readonly string[]): string[] {
   if (!words.length) return [];
   const lower = texts.map((t) => ` ${t.toLowerCase()} `);
   return words.filter((w) => {
+    if (!w.trim()) return false;
     const m = matcher(w.trim());
-    return w.trim() && lower.some((s) => m(s));
+    return lower.some((s) => m(s));
   });
 }
 

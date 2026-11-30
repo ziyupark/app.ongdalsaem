@@ -46,7 +46,7 @@ export function BottomSheet({ visible, onClose, title, surface = 'bg/subtle', gr
               <View style={styles.grabWrap}>
                 <View style={[styles.grabber, { backgroundColor: color(grabber) }]} />
               </View>
-              {maxHeightRatio ? <ScrollView contentContainerStyle={{ gap }} showsVerticalScrollIndicator={false}>{body}</ScrollView> : body}
+              {maxHeightRatio ? <ScrollView contentContainerStyle={{ gap }} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">{body}</ScrollView> : body}
             </Animated.View>
           </KeyboardAvoidingView>
         </>

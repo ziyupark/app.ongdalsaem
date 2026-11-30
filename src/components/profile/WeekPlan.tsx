@@ -8,7 +8,8 @@ import { dateKey, PLAN_MEALS, removePlan, setPlan, useMealPlan, type PlanMeal } 
 import { useHere } from '../../lib/useHere';
 import { fetchNearby } from '../../services/community';
 import { fetchSavedDishes, type DishSummary } from '../../services/foods';
-import { fetchPool, pickToday, type PoolDish } from '../../services/recommend';
+import { pickToday, recentPool, type PoolDish } from '../../services/recommend';
+import { clashes } from '../../lib/allergens';
 import { fetchDailyForecast, type DailyForecast } from '../../services/weather';
 import { radius, space, useTheme, WEATHER_ICON } from '../../theme';
 import { BottomSheet } from '../BottomSheet';
@@ -63,16 +64,26 @@ export function DayPlanSheet({ date, forecast, onClose }: { date: string | null;
   const [results, setResults] = useState<DishSummary[] | null>(null);
   const query = term.trim();
 
+  // Load the pool and saved dishes with the week strip, before a day is tapped (the pool reuses Home's recent load).
+  useEffect(() => {
+    recentPool().then(setPool).catch(() => setPool([]));
+    fetchSavedDishes().then(setSaved).catch(() => setSaved([]));
+  }, []);
+
   useEffect(() => {
     if (!date) return;
     // Start on the first meal with nothing planned yet.
     const planned = plan.filter((p) => p.date === date).map((p) => p.meal);
     setMeal(PLAN_MEALS.find((m) => !planned.includes(m)) ?? 'dinner');
     setTerm('');
-    if (!pool) fetchPool().then(setPool).catch(() => setPool([]));
-    if (!saved) fetchSavedDishes().then(setSaved).catch(() => setSaved([]));
+    // Refresh in the background; what's already loaded shows meanwhile.
+    recentPool().then(setPool).catch(() => undefined);
+    fetchSavedDishes().then(setSaved).catch(() => undefined);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [date]);
+
+  // Diet & allergy check once per pool — not again for every pick on each meal chip tap.
+  const safePool = useMemo(() => pool && pool.filter((d) => !clashes([d.name, ...d.ingredients], diet)), [pool, diet]);
 
   // Dish-name search, 300ms after typing stops.
   useEffect(() => {
@@ -89,18 +100,18 @@ export function DayPlanSheet({ date, forecast, onClose }: { date: string | null;
   }, [query]);
 
   const picks = useMemo(() => {
-    if (!pool) return null;
+    if (!safePool) return null;
     const out: PoolDish[] = [];
-    let rest = pool;
+    let rest = safePool;
     const place = { city: here.place?.city ?? here.forecast?.city ?? null, neighborhood: here.place?.district ?? null };
     for (let i = 0; i < PICKS; i++) {
-      const p = pickToday(rest, { ...(forecast ? { mood: forecast.mood, tempC: forecast.hi } : {}), place, meal, diet });
+      const p = pickToday(rest, { ...(forecast ? { mood: forecast.mood, tempC: forecast.hi } : {}), place, meal });
       if (!p) break;
       out.push(p);
       rest = rest.filter((d) => d.id !== p.id && d.name.trim().toLowerCase() !== p.name.trim().toLowerCase());
     }
     return out;
-  }, [pool, forecast, meal, diet, here.place?.city, here.place?.district, here.forecast?.city]);
+  }, [safePool, forecast, meal, here.place?.city, here.place?.district, here.forecast?.city]);
 
   if (!date) return null;
   const day = new Date(`${date}T12:00:00`);
@@ -117,7 +128,8 @@ export function DayPlanSheet({ date, forecast, onClose }: { date: string | null;
 
   return (
     <BottomSheet visible onClose={onClose} title={title} maxHeightRatio={0.85}>
-      <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={styles.sheet}>
+      {/* The sheet already scrolls (maxHeightRatio) — a second vertical ScrollView inside it swallowed chip taps. */}
+      <View style={styles.sheet}>
         {planned.length ? (
           <View style={[styles.box, { backgroundColor: color('bg/default'), borderColor: color('border/default') }]}>
             {planned.map((p, i) => (
@@ -178,7 +190,7 @@ export function DayPlanSheet({ date, forecast, onClose }: { date: string | null;
             </View>
           )}
         </View>
-      </ScrollView>
+      </View>
     </BottomSheet>
   );
 }

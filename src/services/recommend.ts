@@ -37,8 +37,23 @@ const SELECT =
 
 const asMood = (v: unknown): WeatherMood | null => (typeof v === 'string' && (WEATHER_MOODS as readonly string[]).includes(v) ? (v as WeatherMood) : null);
 
-/** Recent public dishes that recommendations choose from. */
-export async function fetchPool(): Promise<PoolDish[]> {
+let lastPool: { at: number; data: PoolDish[] } | null = null;
+let poolLoading: Promise<PoolDish[]> | null = null;
+
+/** Recent public dishes that recommendations choose from. Calls made while one is loading share it. */
+export function fetchPool(): Promise<PoolDish[]> {
+  poolLoading ??= loadPool()
+    .then((data) => { lastPool = { at: Date.now(), data }; return data; })
+    .finally(() => { poolLoading = null; });
+  return poolLoading;
+}
+
+/** The pool loaded within `maxAgeMs` (e.g. by Home), else a fresh load — 6.3 day plan sheet. */
+export function recentPool(maxAgeMs = 5 * 60_000): Promise<PoolDish[]> {
+  return lastPool && Date.now() - lastPool.at < maxAgeMs ? Promise.resolve(lastPool.data) : fetchPool();
+}
+
+async function loadPool(): Promise<PoolDish[]> {
   const since = new Date(Date.now() - POOL_DAYS * 86400_000).toISOString();
   const { data, error } = await readWithMethods((sel) => supabase
     .from('foods')
