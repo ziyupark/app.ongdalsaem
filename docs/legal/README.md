@@ -10,12 +10,15 @@
 | 커뮤니티 가이드라인 | [ko/community-guidelines.md](ko/community-guidelines.md) | [en/community-guidelines.md](en/community-guidelines.md) | `guidelines` |
 | 도움말 | [ko/help.md](ko/help.md) | [en/help.md](en/help.md) | `help` |
 
+## 게시
+Notion 공개 페이지 [ongdalsaem 법률 문서 · Legal](https://nickel-baboon-3ba.notion.site/ongdalsaem-Legal-42874c63e8218147adeac26993cb8d6e) 아래 10개 하위 페이지(ko 5 · en 5). 문서를 고치면 Notion과 이 폴더를 함께 고친다 — 링크는 바뀌지 않는다.
+
 ## 게시 전에 채울 것
 - `[운영자 성명]` · `[시행일]` 자리표시자 — 모든 문서
 - 사업자로 등록하면 상호 · 사업자등록번호 · 주소를 개인정보처리방침 1조와 위치기반서비스 약관 1조에 추가
 - 위치정보: 한국에서 위치기반서비스를 제공하려면 **방송통신위원회에 위치기반서비스사업 신고**가 필요하다(위치정보법 제9조). 신고 후 위치 약관의 신고 사항을 채운다.
 - 이용약관 3조 4항의 `[커뮤니티 가이드라인]`은 게시한 가이드라인 페이지 링크로 바꾼다.
-- 게시: 문서를 웹에 공개(예: Google Docs "웹에 게시" · Notion 공개 페이지 · GitHub Pages)하고 주소를 `src/lib/legal.ts`의 `LEGAL_URLS`와 App Store Connect(개인정보처리방침 URL · 지원 URL)에 넣는다.
+- App Store Connect · Play Console에 개인정보처리방침 URL(privacy en) · 지원 URL(help en)을 넣는다.
 - 문서에 적었지만 앱에 아직 없는 것(출시 전에 앱을 맞추거나 문구를 빼야 함):
   - **위치정보 이용 · 제공사실 확인자료 자동 기록(6개월 보관)**: 위치정보법 의무인데 서버에 기록하는 곳이 없다.
 - Sentry 행(개인정보처리방침 4조): Sentry 조직의 데이터 리전이 EU면 국가를 독일로, 요금제 보관 기간이 90일과 다르면 기간을 고친다.
