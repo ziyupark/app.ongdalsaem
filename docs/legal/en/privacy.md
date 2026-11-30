@@ -45,6 +45,7 @@ We use the providers below to run the Service. Their servers are outside Korea, 
 | Google LLC (Google Sign-In) · Apple Inc. (Sign in with Apple) | United States | Account ID, email, name | Signing in | Under their own policies |
 | 650 Industries, Inc. (Expo push notifications) | United States | Push token, notification text | Sending push notifications | Deleted after delivery |
 | Resend, Inc. | United States | Details of reported content | Emailing report alerts to us | Deleted after delivery |
+| Functional Software, Inc. (Sentry) | United States | App error and crash details (device model, OS, app version; not linked to you) | Finding and fixing bugs | Deleted automatically within 90 days |
 
 If you don't want your information transferred abroad, you can stop using the Service or delete your account.
 

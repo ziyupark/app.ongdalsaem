@@ -4,6 +4,7 @@
 
 ## v1.8.8 — 2026-11-29
 
+- **법률 문서 · 출시 체크리스트(앱 변화 없음)**: 개인정보처리방침 4조 국외 이전 표에 Sentry(Functional Software, Inc. · 미국 · 크래시 정보 · 최대 90일) 추가(ko · en) — 크래시 리포트를 넣고 빠져 있었음. `docs/legal/README.md`에서 이미 만든 만 14세 확인 항목 삭제, Sentry 리전 · 가이드라인 링크 확인 항목 추가. `docs/guides/release-checklist.md` 새로 씀
 - **1.2 Sign in 필수 동의 체크박스 2개(Figma 1207:10884 · Checkbox 1366:905)**: 법적 문구 · 데이터 출처 아래 "[Required] I am 14 years of age or older." · "[Required] I agree to the Terms of Use and Privacy Policy." — 둘 다 체크해야 Apple · Google 버튼이 켜짐. 로그인마다 `sign_in_consent_log`에 기록(마이그레이션 20261205000000, 실패 시 로그아웃). 버튼 묶음 Home Indicator 위 142 → **168**, 법적 블록은 따로 Home Indicator 위 14. Checkbox 컴포넌트 22 · bg/primary → **18 · bg/inverse**, 간격 10 → 8. 문구는 영어만(`signIn.agreeAge · agreeTerms`, 다른 언어는 en 대체). Dev 버튼은 왼쪽 위로
 - **홈 피드 사진 여러 장 = 옆으로 넘기기**: 첫 사진 한 장만 보이고 카운터는 "1 / n"으로 고정이었다 → 7.1처럼 가로 페이징(카운터가 넘긴 사진을 따라감, 탭 = 7.1). 코드 `FeedPost` `photos`
 - **1.3c 제목 변경(Figma 1359:10506)**: "Anything you / stay away from?" → **"Anything we should / know about your diet?"**(`diet.setupTitle`, 9개 언어). 본문은 그대로

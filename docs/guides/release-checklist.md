@@ -1,0 +1,66 @@
+# 출시 체크리스트 (v1.0.0)
+
+- 작성일: 2026-11-30 · 기준: [review-audit.md](../review-audit.md)(2026-11-26) 이후 코드
+- ☐ = 운영자가 직접 할 일 · 🛠 = 코드 수정이 필요한 일(요청하면 처리)
+
+## 1. 출시를 막는 것 (먼저)
+
+| | 할 일 | 왜 |
+|---|---|---|
+| ☐ | 법률 문서 자리표시자 채우기: `[운영자 성명]` · `[시행일]` · `[서버 리전 국가]`(Supabase › Project Settings › General › Region) · Sentry 리전 · 보관 기간 확인 | 비어 있으면 문서로 효력이 없음 |
+| ☐ | 법률 문서 10개를 Notion에 올리고 공개 링크 받기(아래 3번) | 링크가 없으면 앱에 "Coming before launch"가 떠서 리젝트(5.1.1 · 2.1) |
+| 🛠 | 받은 링크를 `src/lib/legal.ts`의 `LEGAL_URLS`에 넣기 + 이용약관 3조 4항 `[커뮤니티 가이드라인]` 링크 | 위와 같음 |
+| ☐ | **위치기반서비스사업 신고**(방송통신위원회 · 위치정보법 제9조). 개인 · 소상공인은 사업 시작 후 1개월 안에 신고하는 특례가 있는지 위치정보지원센터에서 확인. 신고 후 위치 약관 1조 `[신고 번호 · 신고일]` 채우기 | 미신고 시 과태료 · 형사처벌 대상 |
+| 🛠 | **위치정보 이용 · 제공사실 확인자료 자동 기록(6개월 보관)** — 위치 약관 4조 3항에 적었지만 서버에 기록하는 곳이 없음. 만들거나, 법률 검토 후 문구를 고침 | 위치정보법 제16조 의무 |
+| 🛠 | **1.2 Sign in 동의 문구가 영어만**(`signIn.agreeAge · agreeTerms`, 다른 8개 언어 없음 → 한국 사용자도 영어로 동의) | 개발 원칙 8번 · 한국 사용자의 동의가 이해 가능한 언어여야 함 |
+| ☐ | 법률 전문가 검토(초안은 코드에서 확인한 사실로 썼음) | 권장 |
+
+## 2. 서비스 · 계정 준비
+
+| | 할 일 |
+|---|---|
+| ☐ | **Supabase를 Pro 요금제로** — 무료 요금제는 7일 동안 요청이 없으면 프로젝트가 일시 정지되고 자동 백업이 없음 |
+| ☐ | Supabase 원격 DB에 `supabase/migrations/` 전부 적용됐는지 확인(마지막: `20261205000000_sign_in_consent_log.sql`) · Edge Function 배포 · 함수 비밀 값(OpenWeather · Google Places · Resend · Apple) 설정 |
+| ☐ | Supabase Auth › Providers: Apple(Services ID · 키) · Google(iOS · Android · Web 클라이언트 ID) — **Android는 Play 앱 서명 키의 SHA-1**을 Google Cloud OAuth 클라이언트에 등록(업로드 키 SHA-1만 있으면 스토어 설치본에서 Google 로그인이 실패) |
+| ☐ | EAS › Environment variables(production): `EXPO_PUBLIC_SUPABASE_URL` · `EXPO_PUBLIC_SUPABASE_ANON_KEY` · `EXPO_PUBLIC_SENTRY_DSN` · 비밀: `SENTRY_ORG` · `SENTRY_PROJECT` · `SENTRY_AUTH_TOKEN`. `EXPO_PUBLIC_DEV_TEST_*`은 **넣지 않음** |
+| ☐ | `app.ongdalsaem@gmail.com` 받은편지함 확인 · 신고 알림 메일(Resend)이 실제로 오는지 신고 1건으로 테스트 · 24시간 안에 처리할 수 있게 알림 켜기 |
+| ☐ | `banned_terms`(금칙어)에 9개 언어 기본 단어 넣기 · Tables 등 빈 화면에 첫 콘텐츠 올려 두기(심사 때 미완성으로 보이지 않게) |
+| ☐ | Apple Developer Program(연 $99) · Google Play Console(1회 $25) 가입 · EU에 배포하면 App Store Connect에서 **DSA 거래자(trader) 여부** 신고(거래자면 주소 · 전화 · 이메일이 스토어에 공개됨) |
+
+## 3. 법률 문서 Notion 게시
+
+1. Notion › 왼쪽 아래 **Import** › **Text & Markdown** › 묶음의 `.md` 파일 10개 선택(또는 zip 그대로)
+2. 각 페이지의 자리표시자를 채운다(1번 표 첫 줄)
+3. 페이지마다 오른쪽 위 **Share › Publish › Publish** → "Allow editing · comments · duplicate as template"은 끔 → 링크 복사
+4. 링크 10개(ko 5 · en 5)를 보내 주면 `LEGAL_URLS`에 넣는다
+5. App Store Connect › 앱 정보: 개인정보처리방침 URL = privacy(en), 지원 URL = help(en). Play Console: 개인정보처리방침 URL 같은 주소 + **계정 삭제 URL**(Play 필수 — help 페이지의 "계정을 삭제하고 싶어요" 항목 링크를 쓰거나, 메일로 삭제 요청하는 방법을 help에 적어 둠)
+6. 문서를 고치면 Notion에서 바로 고치고(링크는 그대로), 같은 내용을 `docs/legal/`에도 반영한다
+
+## 4. 스토어 정보
+
+| | App Store Connect | Google Play Console |
+|---|---|---|
+| ☐ 개인정보 | "앱 개인정보" = `app.json` `NSPrivacyCollectedDataTypes`와 같게(크래시 데이터 = 사용자와 연결 안 됨) | 데이터 보안(Data safety) 양식 — 같은 항목 · 전송 암호화 예 · 계정 삭제 가능 예 |
+| ☐ 연령 | 연령 등급 설문: 사용자 생성 콘텐츠 · 메시지 있음 | 콘텐츠 등급(IARC) · 대상 연령 14세 이상 |
+| ☐ 스크린샷 | iPhone 6.9″(필수) · 9개 언어 이름 · 부제 · 설명 · 키워드 | 휴대전화 스크린샷 · 512 아이콘 · 1024×500 그래픽 |
+| ☐ 심사 메모 | "Sign in with Apple로 바로 이용 가능", 신고 · 차단 위치 설명 | 로그인 필요 앱 → 테스트 계정 안내 |
+| 🛠 권한 | — | `READ_MEDIA_VIDEO` · `READ_MEDIA_AUDIO` · `WRITE_EXTERNAL_STORAGE` · `ACCESS_FINE_LOCATION`은 쓰지 않음 → 빼기. `READ_MEDIA_IMAGES`는 Play 사진 권한 정책 선언이 필요(시스템 사진 선택기만 쓰면 빼기) |
+
+## 5. 빌드 · 제출 순서
+
+iOS
+1. `eas build --platform ios --profile production` (빌드 번호 자동 증가)
+2. `eas submit --platform ios --profile production` → TestFlight 내부 테스트로 실제 기기 확인(비행기 모드 · 위치 거부 · 계정 삭제 · 신고 · 푸시)
+3. App Store Connect에서 빌드 선택 → 심사 제출, 출시 방식 = **수동 출시**(승인 후 원하는 때 공개)
+
+Android
+1. `eas build --platform android --profile production` (.aab)
+2. 첫 업로드는 Play Console에서 직접(이후 `eas submit`은 서비스 계정 키 필요)
+3. **개인 개발자 계정은 비공개 테스트에 테스터 12명 이상 · 14일 연속 참여**해야 프로덕션 신청 가능 — 가장 오래 걸리니 먼저 시작
+4. 비공개 테스트 → 프로덕션 신청 → 검토
+
+## 6. 출시 후
+
+- Sentry에서 첫 며칠 크래시 확인 · 신고 큐 매일 확인
+- 법률 문서를 바꾸면 시행 7일 전(중요 변경 30일 전) 앱 안에 알림 · `CONSENT_VERSION`(`src/lib/signInConsent.ts`) 갱신
+- 남은 낮은 위험(review-audit 11번): 375pt iPhone에서 일본어 탭 라벨 1pt 넘침

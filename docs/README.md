@@ -39,6 +39,7 @@
 
 | 가이드 | 내용 |
 |---|---|
+| [guides/release-checklist.md](guides/release-checklist.md) | 출시 체크리스트 — 막는 것 · 서비스 준비 · 법률 문서 Notion 게시 · 스토어 정보 · 빌드 · 제출 순서 |
 | [guides/9.9-help-policies-guide.pdf](guides/9.9-help-policies-guide.pdf) | 9.8 Help & policies 각 항목이 여는 화면 · 무료 호스팅 · 법적 체크(검토용) |
 | [guides/7.4-report-moderation-guide.pdf](guides/7.4-report-moderation-guide.pdf) | 7.3 신고 처리 — 처리 단계 · 법·스토어 요건 · 사유별 기준 · 운영자 보호 원칙(검토용) |
 | [guides/weather-3d-icon-prompts.pdf](guides/weather-3d-icon-prompts.pdf) | 날씨 3D 아이콘 18종 ChatGPT 프롬프트(기준 1장 + 짧은 프롬프트 + 값 표, ★ 먼저 만들 6개) — 1.4 오브 · 홈 날씨 카드용 |
