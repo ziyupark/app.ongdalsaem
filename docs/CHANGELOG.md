@@ -4,6 +4,7 @@
 
 ## v1.8.8 — 2026-11-29
 
+- **위치정보 이용 · 제공사실 확인자료 자동 기록(보이는 변화 없음)**: `location_access_log`(마이그레이션 20261206000000) — 누가 · 무엇에 · 누구에게 · 언제(좌표 없음). 날씨 · 대기질 · 근처 장소 Edge Function, 오늘의 추천 푸시, 게시물 · 질문 · 투표 지역 칸 · 푸시 좌표 저장(트리거), 앱의 BigDataCloud 지역 이름 조회(RPC `log_location_use`)에서 기록. 6개월 지나면 매일 삭제(pg_cron), 위치 사용을 끄면 기록과 푸시 좌표 바로 삭제, 계정 삭제 시 같이 삭제. 위치 약관 4조 1 · 3항 · 5조와 개인정보처리방침 4조(BigDataCloud · 호주 추가)를 실제 동작에 맞춤 — 기기에서 BigDataCloud로 보내는 지역 이름 조회와 푸시용 반올림 좌표 보관이 문서에 빠져 있었음
 - **법률 문서 링크 연결**: 9.8 Help & policies · 1.2 Sign in 약관 링크가 Notion 공개 페이지를 엶(`LEGAL_URLS` ko · en 10개) — "Coming before launch" 시트가 더 이상 안 뜸
 - **법률 문서 · 출시 체크리스트(앱 변화 없음)**: 개인정보처리방침 4조 국외 이전 표에 Sentry(Functional Software, Inc. · 미국 · 크래시 정보 · 최대 90일) 추가(ko · en) — 크래시 리포트를 넣고 빠져 있었음. `docs/legal/README.md`에서 이미 만든 만 14세 확인 항목 삭제, Sentry 리전 · 가이드라인 링크 확인 항목 추가. `docs/guides/release-checklist.md` 새로 씀
 - **1.2 Sign in 필수 동의 체크박스 2개(Figma 1207:10884 · Checkbox 1366:905)**: 법적 문구 · 데이터 출처 아래 "[Required] I am 14 years of age or older." · "[Required] I agree to the Terms of Use and Privacy Policy." — 둘 다 체크해야 Apple · Google 버튼이 켜짐. 로그인마다 `sign_in_consent_log`에 기록(마이그레이션 20261205000000, 실패 시 로그아웃). 버튼 묶음 Home Indicator 위 142 → **168**, 법적 블록은 따로 Home Indicator 위 14. Checkbox 컴포넌트 22 · bg/primary → **18 · bg/inverse**, 간격 10 → 8. 문구는 영어만(`signIn.agreeAge · agreeTerms`, 다른 언어는 en 대체). Dev 버튼은 왼쪽 위로

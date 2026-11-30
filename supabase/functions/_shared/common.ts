@@ -17,6 +17,19 @@ export async function callerId(req: Request): Promise<string | null> {
   return error ? null : data.user?.id ?? null;
 }
 
+type LocationPurpose = "weather" | "air" | "places" | "daily_pick";
+
+/**
+ * 위치정보 이용 · 제공사실 확인자료 (migration 20261206000000): one row per use of a signed-in user's location.
+ * recipient = the provider the rounded position went to, or "none" when it was answered from our cache.
+ * Never blocks or fails the request.
+ */
+export async function logLocation(userId: string | null, purpose: LocationPurpose, recipient: "openweather" | "google" | "none") {
+  if (!userId) return;
+  const { error } = await admin.from("location_access_log").insert({ user_id: userId, purpose, recipient });
+  if (error) console.error("[location-log]", error.message);
+}
+
 type Window = "minute" | "hour" | "day";
 
 /**

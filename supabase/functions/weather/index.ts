@@ -14,7 +14,7 @@
 // (inside OpenWeather's free 60/min) and 200 an hour per user.
 //
 // Deploy:  supabase functions deploy weather
-import { admin, callerId, cors, inRange, json, takeQuotas } from "../_shared/common.ts";
+import { admin, callerId, cors, inRange, json, logLocation, takeQuotas } from "../_shared/common.ts";
 
 /** The caller's IP (first x-forwarded-for hop) — the signed-out quota key. */
 const clientIp = (req: Request) => (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
@@ -80,8 +80,13 @@ Deno.serve(async (req) => {
   }
 
   const key = [kind, params.toString().toLowerCase()].join("|");
+  // Location record (signed in, by coordinates only — city search and city names are not location information).
+  const purpose = !params.has("lat") ? null : isAir(kind) ? "air" : "weather";
   const { data: hit } = await admin.from("owm_cache").select("body, created_at").eq("key", key).maybeSingle();
-  if (hit && Date.now() - new Date(hit.created_at).getTime() < TTL[kind]) return json(hit.body);
+  if (hit && Date.now() - new Date(hit.created_at).getTime() < TTL[kind]) {
+    if (purpose) await logLocation(uid, purpose, "none");
+    return json(hit.body);
+  }
 
   const ok = await takeQuotas([
     { bucket: "owm:all", window: "minute", cap: 50 },
@@ -92,6 +97,7 @@ Deno.serve(async (req) => {
   if (ok === false) return json({ error: "rate_limited" }, 429);
 
   params.set("appid", KEY);
+  if (purpose) await logLocation(uid, purpose, "openweather");
   const r = await fetch(`${BASE}${PATH[kind]}?${params.toString()}`);
   if (!r.ok) {
     console.error("[weather] upstream", r.status);

@@ -42,6 +42,7 @@ We use the providers below to run the Service. Their servers are outside Korea, 
 | Supabase, Inc. | [Server region country] | Everything stored on our servers in section 1 | Database, sign-in, photo storage | Until account deletion |
 | OpenWeather Ltd. | United Kingdom | Approximate coordinates or city name | Weather data | Not stored |
 | Google LLC (Places API) | United States | Approximate coordinates | Finding nearby places | Not stored |
+| BigDataCloud Pty Ltd | Australia | Approximate coordinates (sent from your device) | Finding neighbourhood and city names | Not stored |
 | Google LLC (Google Sign-In) · Apple Inc. (Sign in with Apple) | United States | Account ID, email, name | Signing in | Under their own policies |
 | 650 Industries, Inc. (Expo push notifications) | United States | Push token, notification text | Sending push notifications | Deleted after delivery |
 | Resend, Inc. | United States | Details of reported content | Emailing report alerts to us | Deleted after delivery |

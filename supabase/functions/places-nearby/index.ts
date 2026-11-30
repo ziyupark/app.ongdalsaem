@@ -18,7 +18,7 @@
 // Request  { query: string, lat: number, lon: number, openNow?: boolean, radius?: number, maxPrice?: 1|2|3|4, language?: string }
 // Response { places: Place[], similar?: category id | "words" }  — sorted by distance, at most 10.
 //          `similar` is set when the exact dish found nothing and these are places for similar food.
-import { admin as db, callerId, cors, inRange, json, takeQuotas } from "../_shared/common.ts";
+import { admin as db, callerId, cors, inRange, json, logLocation, takeQuotas } from "../_shared/common.ts";
 
 const KEY = Deno.env.get("GOOGLE_PLACES_API_KEY");
 // Pro-tier fields only — adding rating / hours / photos / summary would bill the Enterprise SKUs.
@@ -117,13 +117,18 @@ Deno.serve(async (req) => {
     .filter((p) => p.distance != null && p.distance <= radius)
     .sort((a, b) => a.distance! - b.distance!);
 
+  // Location record: one row per request — "google" once the position goes to Google, else "none" (cache).
+  let sentToGoogle = false;
   for (const q of tries) {
     // Cache: same search in the same ~1 km cell → reuse (24 h; 30 min for "Open now"). "v3" drops pre-restriction rows.
     const key = ["v3", q.toLowerCase().slice(0, 80), lang, lat.toFixed(2), lon.toFixed(2), radius, body.openNow ? 1 : 0, body.maxPrice ?? 0].join("|");
     const { data: hit } = await db.from("places_cache").select("places, created_at").eq("key", key).maybeSingle();
     if (hit && Date.now() - new Date(hit.created_at).getTime() < ttl) {
       const near = withDistance(hit.places as any[]);
-      if (near.length) return json({ places: near, cached: true, ...note(q) });
+      if (near.length) {
+        if (!sentToGoogle) await logLocation(uid, "places", "none");
+        return json({ places: near, cached: true, ...note(q) });
+      }
       continue;
     }
     // One unit per real Google call: the shared daily cap, then this user's own.
@@ -151,6 +156,7 @@ Deno.serve(async (req) => {
     if (body.openNow) search.openNow = true;
     if (body.maxPrice) search.priceLevels = PRICE.slice(1, Math.min(body.maxPrice, 4) + 1);
 
+    if (!sentToGoogle) { sentToGoogle = true; await logLocation(uid, "places", "google"); }
     const r = await fetch("https://places.googleapis.com/v1/places:searchText", {
       method: "POST",
       headers: { "Content-Type": "application/json", "X-Goog-Api-Key": KEY, "X-Goog-FieldMask": FIELDS },
@@ -178,5 +184,6 @@ Deno.serve(async (req) => {
     const near = withDistance(places);
     if (near.length) return json({ places: near, ...note(q) });
   }
+  if (!sentToGoogle) await logLocation(uid, "places", "none");
   return json({ places: [] });
 });

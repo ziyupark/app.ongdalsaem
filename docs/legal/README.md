@@ -19,8 +19,7 @@ Notion 공개 페이지 [ongdalsaem 법률 문서 · Legal](https://nickel-baboo
 - 위치정보: 한국에서 위치기반서비스를 제공하려면 **방송통신위원회에 위치기반서비스사업 신고**가 필요하다(위치정보법 제9조). 신고 후 위치 약관의 신고 사항을 채운다.
 - 이용약관 3조 4항의 `[커뮤니티 가이드라인]`은 게시한 가이드라인 페이지 링크로 바꾼다.
 - App Store Connect · Play Console에 개인정보처리방침 URL(privacy en) · 지원 URL(help en)을 넣는다.
-- 문서에 적었지만 앱에 아직 없는 것(출시 전에 앱을 맞추거나 문구를 빼야 함):
-  - **위치정보 이용 · 제공사실 확인자료 자동 기록(6개월 보관)**: 위치정보법 의무인데 서버에 기록하는 곳이 없다.
+- 위치정보 이용 · 제공사실 확인자료 = `location_access_log`(마이그레이션 20261206000000). 열람 요청이 오면 SQL 편집기에서 `select purpose, recipient, created_at from location_access_log where user_id = '<id>' order by created_at desc;`로 뽑아 메일로 보낸다.
 - Sentry 행(개인정보처리방침 4조): Sentry 조직의 데이터 리전이 EU면 국가를 독일로, 요금제 보관 기간이 90일과 다르면 기간을 고친다.
 - `[서버 리전 국가]`: Supabase 대시보드 › Project Settings › General의 Region으로 채운다.
 - 이 문서는 앱 코드와 설정에서 확인한 사실로 쓴 초안이다. 출시 전에 법률 전문가 검토를 권한다.

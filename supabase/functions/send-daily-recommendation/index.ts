@@ -197,6 +197,7 @@ Deno.serve(async (req) => {
   const messages: { to: string; title: string; body: string; sound: "default"; data: { foodId: string; url: string } }[] = [];
   const sentTo: { user_id: string; date: string }[] = [];
   const sentAt = now.toISOString();
+  const locationRows: { user_id: string; purpose: "daily_pick"; recipient: "openweather" }[] = [];
 
   for (const r of due) {
     // Rounded coordinates, or the chosen city when location is off.
@@ -205,6 +206,8 @@ Deno.serve(async (req) => {
     if (where) {
       if (!weatherCache.has(where)) weatherCache.set(where, weatherAt(where));
       w = await weatherCache.get(where)!;
+      // Location record: this user's saved rounded position went to OpenWeather for the push.
+      if (r.lat != null && r.lon != null) locationRows.push({ user_id: r.user_id, purpose: "daily_pick", recipient: "openweather" });
     }
     const dish = pick(pool, w?.mood ?? null, r.local.hour, r.user_id, blockedBy.get(r.user_id) ?? new Set());
     if (!dish) continue;
@@ -231,6 +234,12 @@ Deno.serve(async (req) => {
   }
   for (const s of sentTo) {
     await supabase.from("push_tokens").update({ last_sent_on: s.date, last_sent_at: sentAt }).eq("user_id", s.user_id);
+  }
+  // 위치정보 이용 · 제공사실 확인자료 (migration 20261206000000) — one row per user whose position went to OpenWeather.
+  const logged = [...new Map(locationRows.map((x) => [x.user_id, x])).values()];
+  if (logged.length) {
+    const { error } = await supabase.from("location_access_log").insert(logged);
+    if (error) console.error("[location-log]", error.message);
   }
 
   return new Response(JSON.stringify({ sent: messages.length }), { status: 200 });

@@ -1,6 +1,7 @@
 // Device location for weather — city level only (moved from _reference/services/location.ts).
 import * as Location from 'expo-location';
 import i18n, { SUPPORTED_LANGUAGES } from '../i18n';
+import { supabase } from '../lib/supabase';
 
 export type Coordinates = { latitude: number; longitude: number };
 
@@ -60,11 +61,22 @@ export async function reverseGeocodeCity(coordinates: Coordinates): Promise<Plac
 
 type Admin = { name: string; adminLevel?: number; order?: number };
 const BDC = 'https://api.bigdatacloud.net/data/reverse-geocode-client';
+
+/** 위치정보 이용 · 제공사실 확인자료: the rounded position goes to BigDataCloud from the device, so record it (signed in only). */
+async function logReverseGeocode() {
+  try {
+    const { data } = await supabase.auth.getSession();
+    if (data.session) await supabase.rpc('log_location_use', { p_purpose: 'reverse_geocode', p_recipient: 'bigdatacloud' });
+  } catch {
+    // never blocks the place name
+  }
+}
 /** OSM admin levels: 2 country · 4 state/특별시 · 5–6 city/county/구 · 7–8 ward/구/区 · 9–10 dong/neighbourhood. */
 async function adminLevels({ latitude, longitude }: Coordinates, lang = i18n.language.split('-')[0]): Promise<Place | null> {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), 4000);
   try {
+    void logReverseGeocode();
     const res = await fetch(`${BDC}?latitude=${roundCoord(latitude)}&longitude=${roundCoord(longitude)}&localityLanguage=${lang}`, { signal: ctl.signal });
     if (!res.ok) return null;
     const j = (await res.json()) as { city?: string; principalSubdivision?: string; countryName?: string; countryCode?: string; localityInfo?: { administrative?: Admin[] } };
