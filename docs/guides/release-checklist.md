@@ -19,7 +19,7 @@
 
 | | 할 일 |
 |---|---|
-| ✅ / ☐ | ✅ 원격 DB에 `supabase/migrations/` 전부 적용(마지막 `20261206000000_location_access_log.sql` — 테이블 · `log_location_use` 확인, 2026-12-03). ✅ Edge Function 재배포 확인(2026-12-03 `location_access_log` 25건 — weather · reverse_geocode · post_area 기록됨) · ✅ `places_cache` 삭제(20261207000000) · ☐ 함수 비밀 값(OpenWeather · Resend · Apple) · ✅ Cron `purge-location-access-log` 있음(2026-12-03) |
+| ✅ / ☐ | ✅ 원격 DB에 `supabase/migrations/` 전부 적용(마지막 `20261206000000_location_access_log.sql` — 테이블 · `log_location_use` 확인, 2026-12-03). ✅ Edge Function 재배포 확인(2026-12-03 `location_access_log` 25건 — weather · reverse_geocode · post_area 기록됨) · ✅ `places_cache` 삭제(20261207000000) · ✅ 함수 비밀 값 OpenWeather · Resend · REPORT_EMAIL_TO 있음 · Google Places 키 삭제됨(2026-12-03). ☐ **Apple 비밀 값 없음** — `APPLE_TEAM_ID` · `APPLE_KEY_ID` · `APPLE_PRIVATE_KEY`(Sign in with Apple 키 .p8) 설정해야 계정 삭제 때 Apple 토큰 취소(심사 5.1.1(v)) · ✅ Cron `purge-location-access-log` 있음(2026-12-03) |
 | ☐ | Supabase Auth › Providers: Apple(Services ID · 키) · Google(iOS · Android · Web 클라이언트 ID) — **Android는 Play 앱 서명 키의 SHA-1**을 Google Cloud OAuth 클라이언트에 등록(업로드 키 SHA-1만 있으면 스토어 설치본에서 Google 로그인이 실패) |
 | ✅ | (2026-12-03 확인: TestFlight 1.0.0(27)이 Supabase에 연결 · Sentry에 세션 70 · 릴리스 18–27 들어옴, 크래시 0) EAS › Environment variables(production): `EXPO_PUBLIC_SUPABASE_URL` · `EXPO_PUBLIC_SUPABASE_ANON_KEY` · `EXPO_PUBLIC_SENTRY_DSN` · 비밀: `SENTRY_ORG` · `SENTRY_PROJECT` · `SENTRY_AUTH_TOKEN`. `EXPO_PUBLIC_DEV_TEST_*`은 **넣지 않음** |
 | ✅ / ☐ | ✅ 신고 알림 메일(Resend) 도착 확인(2026-12-03, 보내는 주소 onboarding@resend.dev — 계정 주인 주소로만 감). ☐ 24시간 안에 처리할 수 있게 휴대폰 메일 알림 켜기 |
