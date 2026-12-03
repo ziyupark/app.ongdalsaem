@@ -4,6 +4,7 @@
 
 ## v1.8.8 — 2026-11-29
 
+- **법률 문서 Notion → docs 동기화(앱 변화 없음)**: 운영자 성명 = 박지유 / Ziyu Park(문서 10개 · Notion). 사진 촬영 위치 문구 영어 번역(en privacy 1조 · location 3조 2항, 4조 2항 지역 구역 크기). 운영자가 Notion에서 직접 고친 내용을 `docs/legal/` ko · en에 그대로 반영 — 처리 근거(개인정보보호법 제15조 · 제28조의8), 받는 자 연락처, 열람 · 삭제 제한, 위치 약관 사업자 정보 · 무료 · 무과실 면책 · 방송미디어통신위원회, 이용약관 변경 거부 의사 · 게시물 책임 · 책임 한계, 가이드라인 · 도움말 문구
 - **개인정보처리방침 서버 리전(앱 변화 없음)**: Supabase 리전 = ap-northeast-2 → 4조 표 `[서버 리전 국가]` = 대한민국(서울), 본문 "주 서버는 대한민국, 그 밖의 업체는 국외 이전"으로 고침(ko · en · Notion)
 - **1.2 Sign in 배경([1207:10884](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=1207-10884))**: 아래 풍경 이미지(Rectangle 22)와 그 위 끝 페이드 삭제. 아래 흰 글로 y 236–625 · 블러 103.3 → **y 318–640 · 블러 97.85**(1350:21202, LaunchBackdrop `GLOWS_SIGN_IN` — 같은 배경을 쓰는 1.3 · 1.3b · 1.3c · 1.5에도 적용). 버튼 · 약관 · 체크박스 위치는 그대로
 - **Android 권한 정리 · 사진 촬영 위치 문서화(보이는 변화 없음)**: `app.json` Android에서 쓰지 않는 `ACCESS_FINE_LOCATION` · `WRITE_EXTERNAL_STORAGE` · `READ_MEDIA_VIDEO` · `READ_MEDIA_AUDIO`를 `permissions`에서 빼고 `blockedPermissions`에 추가(플러그인이 다시 넣지 못하게). 개인정보처리방침 1조(ko)와 위치 약관 3조 2항(ko)에 "게시할 사진의 촬영 위치를 읽어 날씨 · 동네를 정함 · 대략적 위치로만 씀 · 업로드 파일에서 위치 정보 지움" 추가, 위치 약관 4조 2항 지역 구역 크기를 실제대로(게시물 약 1km · 질문 약 5km). en은 운영자가 따로 번역
