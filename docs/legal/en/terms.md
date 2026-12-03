@@ -40,7 +40,7 @@ These terms set out how you may use the ongdalsaem mobile app (the "Service"), r
 1. You own the content you post.
 2. You give us a free licence to show your content in the Service and to edit it as needed for display (for example resizing), to run and promote the Service. The licence ends when you delete the content or your account.
 3. Public content can be seen by other users. Private content is visible only to you.
-4. We may hide or remove content that infringes others' rights or breaks our Community Guidelines.
+4. We may hide or remove content that infringes others' rights or breaks our [Community Guidelines](https://nickel-baboon-3ba.notion.site/42874c63e82181b6af1edd23e9a1c996).
 5. You are responsible for the content you post. We have no duty to review content in advance or monitor it continuously.
 
 ## 7. What you must not do

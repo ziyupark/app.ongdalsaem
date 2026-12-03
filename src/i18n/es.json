@@ -27,7 +27,9 @@
     "dataSource": "Datos del tiempo y la calidad del aire: OpenWeather",
     "apple": "Continuar con Apple",
     "google": "Continuar con Google",
-    "error": "El inicio de sesión está echando una siesta. Toca para reintentar."
+    "error": "El inicio de sesión está echando una siesta. Toca para reintentar.",
+    "agreeAge": "[Obligatorio] Tengo 14 años o más.",
+    "agreeTerms": "[Obligatorio] Acepto los Términos de uso y la Política de privacidad."
   },
   "taste": {
     "title": "¿Qué comidas\nte gustan?",

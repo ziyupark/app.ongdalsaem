@@ -27,7 +27,9 @@
     "dataSource": "Data cuaca & kualitas udara: OpenWeather",
     "apple": "Lanjutkan dengan Apple",
     "google": "Lanjutkan dengan Google",
-    "error": "Proses masuk sedang tidur siang — ketuk untuk mencoba lagi."
+    "error": "Proses masuk sedang tidur siang — ketuk untuk mencoba lagi.",
+    "agreeAge": "[Wajib] Saya berusia 14 tahun atau lebih.",
+    "agreeTerms": "[Wajib] Saya menyetujui Ketentuan Penggunaan dan Kebijakan Privasi."
   },
   "taste": {
     "title": "Makanan seperti apa\nyang kamu suka?",

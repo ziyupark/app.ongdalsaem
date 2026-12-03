@@ -4,7 +4,7 @@
 
 **What is ongdalsaem?** An app that suggests dishes for today's weather and lets you share what you cook, together with the weather.
 
-**How do I sign up?** Sign in with Apple or Google and you're ready. Your username is created automatically; you can change it once every 14 days in Settings.
+**How do I sign up?** Sign in with Apple or Google and you're ready. You set your name during onboarding, and you can change it once every 14 days in Settings.
 
 ## Weather and location
 
@@ -14,7 +14,7 @@
 
 ## Sharing dishes
 
-**How many photos can I add?** You can add several photos to a post and crop, rotate or adjust brightness right in the app.
+**How many photos can I add?** You can add up to 10 photos to a post.
 
 **How is the weather chosen?** The weather at the time and place your first photo was taken is added automatically.
 
@@ -38,4 +38,4 @@
 
 ## Contact
 
-Send a message from Settings › Help & policies › Contact support, or email app.ongdalsaem@gmail.com. We usually reply within 3 days.
+Send a message from Settings › Help & policies › Contact support, or email app.ongdalsaem@gmail.com. We usually reply within 7 days.

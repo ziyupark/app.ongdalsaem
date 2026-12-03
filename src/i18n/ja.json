@@ -27,7 +27,9 @@
     "dataSource": "天気・大気質データ: OpenWeather",
     "apple": "Appleで続ける",
     "google": "Googleで続ける",
-    "error": "サインインがお昼寝中です — タップしてもう一度。"
+    "error": "サインインがお昼寝中です — タップしてもう一度。",
+    "agreeAge": "[必須] 14歳以上です。",
+    "agreeTerms": "[必須] 利用規約とプライバシーポリシーに同意します。"
   },
   "taste": {
     "title": "どんなごはんが\n好きですか？",

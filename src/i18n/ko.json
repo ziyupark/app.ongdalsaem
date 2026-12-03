@@ -27,7 +27,9 @@
     "dataSource": "날씨 · 대기질 정보 출처: OpenWeather",
     "apple": "Apple로 계속하기",
     "google": "Google로 계속하기",
-    "error": "로그인이 잠시 쉬고 있어요 — 다시 눌러 주세요."
+    "error": "로그인이 잠시 쉬고 있어요 — 다시 눌러 주세요.",
+    "agreeAge": "[필수] 만 14세 이상입니다.",
+    "agreeTerms": "[필수] 이용약관과 개인정보처리방침에 동의합니다."
   },
   "taste": {
     "title": "어떤 한 끼를\n좋아하세요?",
