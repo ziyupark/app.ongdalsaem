@@ -35,11 +35,11 @@ For users in Korea, the Korean version (한국어) is the official one.
 We don't give your personal information to third parties, except when the law requires it (for example a lawful request from investigators).
 
 ## 4. Service providers and transfers abroad
-We use the providers below to run the Service. Their servers are outside Korea, so your information is transferred abroad over the network whenever you use the Service.
+We use the providers below to run the Service. Our main server (Supabase) is in South Korea (Seoul). The other providers' servers are outside Korea, so your information is transferred abroad over the network whenever you use the Service.
 
 | Provider | Country | What | Why | Kept |
 |---|---|---|---|---|
-| Supabase, Inc. | [Server region country] | Everything stored on our servers in section 1 | Database, sign-in, photo storage | Until account deletion |
+| Supabase, Inc. | South Korea (Seoul) | Everything stored on our servers in section 1 | Database, sign-in, photo storage | Until account deletion |
 | OpenWeather Ltd. | United Kingdom | Approximate coordinates or city name | Weather data | Not stored |
 | Google LLC (Places API) | United States | Approximate coordinates | Finding nearby places | Not stored |
 | BigDataCloud Pty Ltd | Australia | Approximate coordinates (sent from your device) | Finding neighbourhood and city names | Not stored |
