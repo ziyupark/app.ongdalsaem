@@ -14,7 +14,7 @@ Components 페이지는 섹션 9개로 나뉜다(세로로 01 → 09). 각 컴�
 |---|---|---|---|
 | **Logo** | 4:18 | Tone V[Default/Inverse] · Lockup V[Type/Acorn/Compact] | Type = "ongdalsaem" 워드마크(+태그라인), Compact = 헤더용 작은 워드마크(Outfit Medium 24/26, −0.8), Acorn = Acorn Symbol 36×46 + 워드마크 + 태그라인(gap 10, 1.1). 워드마크 글자 칠 = Gradient/Ink metal(위→아래) |
 | Acorn Symbol | 52:525 | — (20×24) | 커스텀 SVG. 도토리 수(앱의 유일한 반응) 표시에 사용 |
-| **App Icon** | [1065:22998](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=1065-22998) | — | 앱 아이콘: 3D 도토리(Brand 3D / acorn) + 부드러운 유리 그라데이션 배경. iOS = `assets/icon.png` 1024(불투명, 바깥 그림자 없음) · Android adaptive = 배경 그라데이션 + 안전 영역 안 도토리 전경 + 도토리 실루엣 단색. 스플래시 이미지는 별도 |
+| **App Icon** | [1390:11022](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=1390-11022) | — | 앱 아이콘: 옹달샘(Brand 3D / spring — 돌과 이끼로 둘러싼 샘 · 떨어지는 물방울) + 민트 그라데이션 배경. iOS = `assets/icon.png` 1024(불투명, Figma 4× 내보내기 760 → 1024) · `favicon.png` 48. Android adaptive는 아직 예전 도토리(Android 출시 때 교체). 스플래시 이미지는 별도 |
 | logo/apple · logo/google | 201:781 · 201:788 | — (20×20) | 브랜드 로고(01 Brand 섹션). Lucide 아이콘이 아니다. 색·비율 변경 금지 |
 
 

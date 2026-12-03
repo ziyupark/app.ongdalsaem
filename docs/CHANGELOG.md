@@ -4,6 +4,7 @@
 
 ## v1.8.8 — 2026-11-29
 
+- **앱 아이콘 교체: 도토리 → 옹달샘(Figma 1390:11022)**: `assets/icon.png`(iOS 1024) · `favicon.png`. Android adaptive 아이콘 · 스플래시 이미지는 그대로
 - **법률 문서 시행일 2026.12.31 → 2026.12.07(앱 변화 없음)**: 위치기반서비스사업 신고 수리 예정일(월)에 맞춰 출시를 앞당김 — 이용약관 · 개인정보처리방침 · 위치 약관 · 가이드라인 시행일 · 최종 수정일(ko · en · Notion 8쪽), legal README · 출시 체크리스트
 - **영문 이름 Ziyu Park → Jiyu Park(앱 변화 없음)**: en 개인정보처리방침(보호책임자 · GDPR 관리자) · en 위치 약관(운영자 줄 · 관리책임자) · legal README — docs · Notion
 - **법률 문서 운영자 표기 = 상호 펠릭스고(Felixgo)(앱 변화 없음)**: 이용약관 · 개인정보처리방침 · 위치 약관 첫 문단(ko · en · Notion) 박지유/Ziyu Park → 펠릭스고(Felixgo). 위치 약관 1조 운영자 줄 · GDPR 관리자 줄은 "대표 박지유 / Representative: Ziyu Park" 함께 표기. 개인정보 보호책임자 · 위치정보 관리책임자 성명은 박지유 그대로(법정 기재). 스토어 저작권 = 2026 Felixgo
