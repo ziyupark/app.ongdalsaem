@@ -14,8 +14,7 @@ These terms explain how Ziyu Park ("we") provides location-based features in ong
 
 1. Showing the weather where you are and dishes that suit it
 2. Showing dishes and questions from neighbours nearby
-3. Finding restaurants and places nearby
-4. Showing the area of your posts (neighbourhood, city or country, as you set)
+3. Showing the area of your posts (neighbourhood, city or country, as you set)
 
 Location-based features are free.
 
@@ -27,13 +26,13 @@ Location-based features are free.
 
 ## 4. How long we keep it
 
-1. Coordinates used to look up the weather, nearby places or area names aren't stored on our servers after the lookup. If you turn on the "Today's pick" notification, we keep your position rounded to about 1 km with your notification settings so we can tell you the weather at that time, and delete it as soon as you turn the notification or location off.
+1. Coordinates used to look up the weather or area names aren't stored on our servers after the lookup. If you turn on the "Today's pick" notification, we keep your position rounded to about 1 km with your notification settings so we can tell you the weather at that time, and delete it as soon as you turn the notification or location off.
 2. Posts and questions store a neighbourhood or city name and an area cell (about 1 km across for posts, about 5 km for questions), never coordinates, and are deleted with the post or your account.
 3. Records of how location information was used or provided (when, what for and to whom — never coordinates) are made automatically, kept for 6 months as the law requires, and deleted automatically every day after that.
 
 ## 5. Sharing
 
-We don't share your location without your consent. To look up weather, places and area names, we send approximate coordinates to OpenWeather Ltd. (UK), Google LLC (US) and BigDataCloud Pty Ltd (Australia), which return results and don't keep the coordinates.
+We don't share your location without your consent. To look up weather and area names, we send approximate coordinates to OpenWeather Ltd. (UK) and BigDataCloud Pty Ltd (Australia), which return results and don't keep the coordinates.
 
 ## 6. Your rights
 

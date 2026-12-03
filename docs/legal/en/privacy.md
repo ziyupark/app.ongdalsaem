@@ -14,7 +14,7 @@ We process the information below to the extent needed to enter into and carry ou
 |---|---|---|
 | Sign-up · sign-in | Apple or Google account ID, email, name (if shared) | Creating your account, signing in, replying to support requests |
 | Profile | Username (@handle), profile photo, bio, chosen city, temperature unit and language | Showing your profile, your settings |
-| Location | Approximate device location (only if you allow it), the location saved in a photo you post (only if you allow photo access), neighbourhood and city names | Showing the weather where you are, nearby dishes, places and questions, setting the weather and neighbourhood of a post |
+| Location | Approximate device location (only if you allow it), the location saved in a photo you post (only if you allow photo access), neighbourhood and city names | Showing the weather where you are, nearby dishes and questions, setting the weather and neighbourhood of a post |
 | Posts · activity | Dish photos, text, ingredients and steps, when the photo was taken and the weather then, the area of the post (neighbourhood, city or country, as you set), acorns, comments, questions and answers, messages, saves and collections, follows | Sharing dishes, talking with others, recommendations |
 | Notifications | Push token, notification times | Sending daily picks and activity alerts |
 | Support · reports | Your message, an optional screenshot, app version, OS and language, report details | Answering you, handling reports |
@@ -47,7 +47,6 @@ We use the providers below to run the Service. Our main server (Supabase) is in 
 |---|---|---|---|---|
 | Supabase, Inc. | South Korea (Seoul) | Everything stored on our servers in section 1 | Database, sign-in, photo storage | Until account deletion |
 | OpenWeather Ltd. | United Kingdom | Approximate coordinates or city name | Weather data | Not stored |
-| Google LLC (Places API) | United States | Approximate coordinates | Finding nearby places | Not stored |
 | BigDataCloud Pty Ltd | Australia | Approximate coordinates (sent from your device) | Finding neighbourhood and city names | Not stored |
 | Google LLC (Google Sign-In) · Apple Inc. (Sign in with Apple) | United States | Account ID, email, name | Signing in | Under their own policies |
 | 650 Industries, Inc. (Expo push notifications) | United States | Push token, notification text | Sending push notifications | Deleted after delivery |

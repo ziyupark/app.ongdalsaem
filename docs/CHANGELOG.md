@@ -4,6 +4,7 @@
 
 ## v1.8.8 — 2026-11-29
 
+- **법률 문서에서 Google Places 제거(앱 변화 없음)**: v1에 근처 식당 찾기(2.4)를 여는 버튼이 없어 Places API를 부르지 않음 — 개인정보처리방침 1조 위치 목적 · 4조 받는 자 표의 Google Places 행, 위치 약관 2조 3호(근처 식당 · 장소 찾기) · 4조 1항 · 5조의 장소 조회 · Google LLC 삭제(ko · en · Notion). Google 로그인 행과 Google 연락처는 그대로. 스토어 문구에서도 근처 식당 삭제
 - **App Store 스토어 정보 한국어 · 영어(앱 변화 없음)**: `docs/guides/store-listing-ko.md` · `store-listing-en.md` 추가 — 이름 · 부제 · 프로모션 텍스트 · 설명 · 키워드
 - 법률 문서: 사업자등록 없이 출시하기로 해 위치 약관 1조(ko · en · Notion)의 신고 번호 · 사업장 주소 · 대표 연락처 자리를 빼고 운영자 이메일만 남김. 체크리스트의 위치기반서비스사업 신고는 보류(⚠️)로 바꿈
 - **v1 출시 언어 English → English · 한국어**: `LAUNCHED_LANGUAGES = [en, ko]` — 기기 언어가 한국어면 한국어, 9.6에서 한국어 선택 가능(나머지 7개는 Coming soon 그대로). 한국어 번역은 1,210개 키 모두 있음. `app.json` `locales`(iOS 권한 문구 · 스토어 언어)를 en · ko만 남김(`locales/*.json` 파일은 유지)
