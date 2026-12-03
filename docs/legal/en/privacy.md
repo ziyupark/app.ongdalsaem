@@ -92,3 +92,18 @@ The Service isn't for children under 14. If we learn we've collected a child's i
 ## 9. Changes
 
 We'll tell you in the app at least 7 days before this policy changes (30 days for important changes).
+
+## 10. Users in the EEA, UK and Switzerland
+
+If you use the Service from the European Economic Area, the United Kingdom or Switzerland, the GDPR (and the UK GDPR or Swiss data protection law) also applies, and this section applies to you.
+
+- **Controller**: Ziyu Park (Felixgo), Republic of Korea · app.ongdalsaem@gmail.com
+- **Legal bases**:
+  - Performance of our contract with you (Art. 6(1)(b)): your account, profile, posts, comments, messages, weather and area features, daily-pick notifications and support.
+  - Your consent (Art. 6(1)(a)): device location, photo access and push notifications. You can withdraw it at any time in your device settings or in the app; this doesn't affect what we did before.
+  - Our legitimate interests (Art. 6(1)(f)): keeping the Service secure, handling reports and preventing abuse, and fixing crashes. You can object to this.
+  - Legal obligations (Art. 6(1)(c)): records we must keep by law, such as the location-use records required by Korean law.
+- **International transfers**: Our main server is in South Korea, which the European Commission and the UK recognise as providing adequate protection. Providers in other countries (section 4) receive data under the safeguards they offer, such as the EU Standard Contractual Clauses or the EU-U.S. Data Privacy Framework.
+- **Your rights**: You can ask to access, correct, delete, restrict or move (portability) your data, and object to processing based on legitimate interests. Email app.ongdalsaem@gmail.com — we'll reply within one month.
+- **Complaints**: You can complain to the data protection authority in the country where you live or work.
+- **Automated decisions**: Dish recommendations are personalised by weather, time and your taste, but we make no automated decisions with legal or similarly significant effects on you.

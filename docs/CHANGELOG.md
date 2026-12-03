@@ -4,6 +4,7 @@
 
 ## v1.8.8 — 2026-11-29
 
+- **개인정보처리방침(en)에 10조 EEA · UK · 스위스 이용자(GDPR) 추가(앱 변화 없음)**: 관리자 · 처리 근거(계약 · 동의 · 정당한 이익 · 법적 의무) · 국외 이전(한국 적정성 결정 · SCC/DPF) · 권리 · 감독기관 민원 · 자동화된 결정 없음 — docs · Notion. EU 배포함 · 판매 국가에서 중국 본토 · 러시아 · 벨라루스 · 인도네시아 제외 권장
 - **1.2 Sign in 동의에 위치기반서비스 이용약관 추가**: `signIn.agreeTerms` = "[Required] I agree to the Terms of Use, Privacy Policy and Location-Based Service Terms." / "[필수] 이용약관, 개인정보처리방침, 위치기반서비스 이용약관에 동의합니다."(9개 언어 · i18n-src). 법적 줄에 **Location Terms** 링크 추가(새 키 `signIn.comma` · `signIn.location`, `and` 문구 조정). 동의 기록 문구 버전 `CONSENT_VERSION` 2026-11-29 → 2026-12-03(`terms_privacy` 칸이 위치 약관 동의까지 포함). 위치기반서비스 사업계획서 5번 동의 항목도 맞춤
 - **위치기반서비스 사업계획서(앱 변화 없음)**: `docs/guides/location-business-plan.pdf`(원본 `.html`) — 상호 펠릭스고(Felixgo) · 실제 위치 수집 방식(대략적 위치 · 사진 촬영 위치) · 보유 기간 · Supabase 서울 · OpenWeather · BigDataCloud · 보호조치 · v1 무료 광고 없음
 - **iOS 개인정보 매니페스트에서 건강(Health) 삭제**: 식단 · 알레르기는 기기에만 저장(마이그레이션 20261204000000)이라 수집 항목이 아님 — `app.json` `NSPrivacyCollectedDataTypes` 12 → 11개. App Store Connect 앱 개인정보 입력값 `docs/guides/app-privacy-labels.md` 추가
