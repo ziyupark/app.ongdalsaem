@@ -34,7 +34,8 @@ async function post(path: string, fields: Record<string, string>) {
 export async function exchangeCode(code: string): Promise<string | null> {
   const r = await post("/auth/token", { code, grant_type: "authorization_code" });
   if (!r.ok) {
-    console.error("[apple] token", r.status);
+    // Apple's body is only an error code (invalid_client · invalid_grant …) — no secrets.
+    console.error("[apple] token", r.status, (await r.text().catch(() => "")).slice(0, 200));
     return null;
   }
   const j = (await r.json()) as { refresh_token?: string };
@@ -43,6 +44,6 @@ export async function exchangeCode(code: string): Promise<string | null> {
 
 export async function revoke(refreshToken: string): Promise<boolean> {
   const r = await post("/auth/revoke", { token: refreshToken, token_type_hint: "refresh_token" });
-  if (!r.ok) console.error("[apple] revoke", r.status);
+  if (!r.ok) console.error("[apple] revoke", r.status, (await r.text().catch(() => "")).slice(0, 200));
   return r.ok;
 }
