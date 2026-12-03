@@ -44,7 +44,7 @@
 | ☐ 연령 | 연령 등급 설문: 사용자 생성 콘텐츠 · 메시지 있음 | 콘텐츠 등급(IARC) · 대상 연령 14세 이상 |
 | ☐ 스크린샷 | iPhone 6.9″(필수) · 9개 언어 이름 · 부제 · 설명 · 키워드 | 휴대전화 스크린샷 · 512 아이콘 · 1024×500 그래픽 |
 | ☐ 심사 메모 | "Sign in with Apple로 바로 이용 가능", 신고 · 차단 위치 설명 | 로그인 필요 앱 → 테스트 계정 안내 |
-| 🛠 권한 | — | `READ_MEDIA_VIDEO` · `READ_MEDIA_AUDIO` · `WRITE_EXTERNAL_STORAGE` · `ACCESS_FINE_LOCATION`은 쓰지 않음 → 빼기. `READ_MEDIA_IMAGES`는 Play 사진 권한 정책 선언이 필요(시스템 사진 선택기만 쓰면 빼기) |
+| ✅ / ☐ 권한 | — | 2026-12-03 `app.json`에서 뺌(`blockedPermissions`): `ACCESS_FINE_LOCATION` · `WRITE_EXTERNAL_STORAGE` · `READ_MEDIA_VIDEO` · `READ_MEDIA_AUDIO`. 남김: `READ_EXTERNAL_STORAGE`(Android 12 이하 사진 목록에 필요) · `READ_MEDIA_IMAGES`(공유 화면의 앱 자체 사진 목록) · `ACCESS_MEDIA_LOCATION`(사진 촬영 위치로 날씨 · 동네). ☐ Play Console › 앱 콘텐츠 › **사진 · 동영상 권한 신고**에 사용 이유 적기(또는 시스템 사진 선택기로 바꾸면 신고 불필요 — 🛠 코드 수정) |
 
 ## 5. 빌드 · 제출 순서
 
