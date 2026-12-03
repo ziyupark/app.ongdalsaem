@@ -39,7 +39,7 @@
 
 | | App Store Connect | Google Play Console |
 |---|---|---|
-| ☐ 개인정보 | "앱 개인정보" = `app.json` `NSPrivacyCollectedDataTypes`와 같게(크래시 데이터 = 사용자와 연결 안 됨) | 데이터 보안(Data safety) 양식 — 같은 항목 · 전송 암호화 예 · 계정 삭제 가능 예 |
+| ✅ 개인정보 | ✅ 2026-12-03 입력 완료(`docs/guides/app-privacy-labels.md`) · 개인정보처리방침 URL 입력. "앱 개인정보" = `app.json` `NSPrivacyCollectedDataTypes`와 같게(크래시 데이터 = 사용자와 연결 안 됨) | 데이터 보안(Data safety) 양식 — 같은 항목 · 전송 암호화 예 · 계정 삭제 가능 예 |
 | ✅ / ☐ 연령 | ✅ 연령 등급 설문 완료(2026-12-03): 16+(173개 국가) · 브라질 A16 · 대한민국 15+. 앱 가입 기준 만 14세 이상보다 높아서 문제없음 | 콘텐츠 등급(IARC) · 대상 연령 14세 이상 |
 | ☐ 스크린샷 | iPhone 6.9″(필수) · 영어 · 한국어 이름 · 부제 · 설명 · 키워드 | 휴대전화 스크린샷 · 512 아이콘 · 1024×500 그래픽 |
 | ☐ 심사 메모 | "Sign in with Apple로 바로 이용 가능", 신고 · 차단 위치 설명 | 로그인 필요 앱 → 테스트 계정 안내 |
