@@ -4,7 +4,7 @@ Effective: December 31, 2026 · Last updated: December 31, 2026
 
 For users in Korea, the Korean version (한국어) is the official one.
 
-Ziyu Park ("we") handles personal information of ongdalsaem (the "Service") users as described here.
+Felixgo ("we") handles personal information of ongdalsaem (the "Service") users as described here.
 
 ## 1. What we collect and why
 
@@ -97,7 +97,7 @@ We'll tell you in the app at least 7 days before this policy changes (30 days fo
 
 If you use the Service from the European Economic Area, the United Kingdom or Switzerland, the GDPR (and the UK GDPR or Swiss data protection law) also applies, and this section applies to you.
 
-- **Controller**: Ziyu Park (Felixgo), Republic of Korea · app.ongdalsaem@gmail.com
+- **Controller**: Felixgo (representative: Ziyu Park), Republic of Korea · app.ongdalsaem@gmail.com
 - **Legal bases**:
   - Performance of our contract with you (Art. 6(1)(b)): your account, profile, posts, comments, messages, weather and area features, daily-pick notifications and support.
   - Your consent (Art. 6(1)(a)): device location, photo access and push notifications. You can withdraw it at any time in your device settings or in the app; this doesn't affect what we did before.

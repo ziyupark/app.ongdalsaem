@@ -49,4 +49,4 @@ ongdalsaem 옹달샘
 
 ## 기타
 - 지원 URL · 개인정보처리방침 URL: 영어와 같은 Notion 페이지(한국어 페이지를 써도 됨)
-- 저작권: 2026 Ziyu Park
+- 저작권: 2026 Felixgo

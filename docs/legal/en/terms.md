@@ -6,7 +6,7 @@ For users in Korea, the Korean version (한국어) is the official one.
 
 ## 1. About these terms
 
-These terms set out how you may use the ongdalsaem mobile app (the "Service"), run by Ziyu Park ("we", "us").
+These terms set out how you may use the ongdalsaem mobile app (the "Service"), run by Felixgo ("we", "us").
 
 ## 2. Definitions
 

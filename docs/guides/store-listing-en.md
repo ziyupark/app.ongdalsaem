@@ -49,4 +49,4 @@ dinner,lunch,recipe,meal,menu,food diary,cooking,neighborhood,cook,timer,home co
 
 ## Other
 - Support URL: Help (en) Notion page · Privacy Policy URL: Privacy (en) Notion page
-- Copyright: 2026 Ziyu Park
+- Copyright: 2026 Felixgo

@@ -6,9 +6,9 @@ For users in Korea, the Korean version (한국어) is the official one.
 
 ## 1. About these terms
 
-These terms explain how Ziyu Park ("we") provides location-based features in ongdalsaem (the "Service"), under Korea's Act on the Protection and Use of Location Information.
+These terms explain how Felixgo ("we") provides location-based features in ongdalsaem (the "Service"), under Korea's Act on the Protection and Use of Location Information.
 
-- Operator: Ziyu Park · Email app.ongdalsaem@gmail.com
+- Operator: Felixgo · Representative: Ziyu Park · Email app.ongdalsaem@gmail.com
 
 ## 2. What we use your location for
 
