@@ -22,8 +22,8 @@ A clear morning, a rainy afternoon, a snowy night — get dishes that fit the we
 ■ Your daily pick, on time
 Choose a time, and we'll send you a dish that suits that day's weather.
 
-■ Find places nearby
-Find restaurants near you that serve the dish you picked, and get directions in your maps app. You can also ask your neighbors: "Where's good around here?"
+■ Ask your neighborhood
+"Where's good around here?" — ask the people nearby and get answers from locals.
 
 ■ Share today's meal
 Home cooking, a bowl shared with a friend, your first try at a new recipe — post photos with your mood, the recipe, and cooking times. The weather and neighborhood where the photo was taken are added for you.
@@ -45,7 +45,7 @@ ongdalsaem is free, with no ads.
 Questions: app.ongdalsaem@gmail.com
 
 ## Keywords (100 · comma-separated, no spaces after commas)
-dinner,lunch,recipe,meal,menu,food diary,cooking,restaurants,nearby,cook,timer,home cooking,local
+dinner,lunch,recipe,meal,menu,food diary,cooking,neighborhood,cook,timer,home cooking,local
 
 ## Other
 - Support URL: Help (en) Notion page · Privacy Policy URL: Privacy (en) Notion page
