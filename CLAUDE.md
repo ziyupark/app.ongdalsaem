@@ -22,5 +22,15 @@
 10. **작업이 끝나면 `npx tsc --noEmit`(= `npm run typecheck`)으로 확인**하고, 오류가 있으면 고친 뒤 결과를 그대로 알린다.
 11. **작업 보고는 짧게** — 바뀐 값, 확인이 필요한 것, 고친 문서 위치, 타입 검사 결과만 한 줄씩 적는다.
 
+## 보안
+1. **권한은 서버에서 지킨다.** 앱 코드는 누구나 뜯어볼 수 있으니 "본인만 · 차단 · 공개 범위" 같은 규칙은 RLS · DB 트리거 · Edge Function에 두고, 앱 쪽 확인은 화면 표시용으로만 쓴다.
+2. **새 테이블은 같은 마이그레이션에서 `enable row level security` + 정책을 만든다.** 정책 없이 두면 서버(service role) 전용이라는 뜻이니 그 의도를 주석으로 남긴다. `using (true)`는 정말 모두에게 공개할 데이터에만 쓰고, 공개해도 되는 열만 `grant select (열…)`로 연다.
+3. **`security definer` 함수는 `set search_path = public`을 붙이고, 사용자 id는 인자로 받지 않고 `auth.uid()`를 쓴다.** `public · anon`에서 실행 권한을 빼고 필요한 역할에만 `grant execute`한다.
+4. **Edge Function은 맨 앞에서 로그인 확인(`callerId`) → 사용량 제한(`takeQuotas`) → 입력 검사(`inRange` 등) 순서로 막는다.** service role 키는 함수 안에서만 쓰고 앱에 넣지 않는다. 오류 응답에 내부 메시지 · 스택 · 키를 담지 않는다.
+5. **사용자 입력(글 · 사진 URL · 숫자)은 서버에서 길이 · 형식 · 범위를 검사한다.** 사진 URL은 본인 Storage 폴더만 허용한다(`is_own_storage_url`).
+6. **다른 사람에게 정확한 좌표를 주지 않는다.** 공개되는 위치는 동네 · 도시 · geohash6까지이고, 좌표를 서버로 보내는 새 기능은 `location_access_log`에 기록하고 docs/06-data-model.md와 개인정보처리방침 · 위치 약관을 함께 고친다.
+7. **새 라이브러리는 꼭 필요할 때만, 많이 쓰이고 관리되는 것으로 추가한다.** 비밀 값 · 토큰 · 개인정보를 로그(console · Sentry)에 남기지 않는다.
+8. **DB 권한 · 함수 · 인증을 바꾼 작업 끝에는 무엇을 누구에게 열었는지 보고에 한 줄로 적고**, 사용자에게 Supabase › Advisors › Security Advisor 확인을 요청한다.
+
 ## 플랫폼
 React Native(Expo SDK 58, expo-router), iOS 우선 + Android. 소셜 로그인(Apple · Google)과 위젯 때문에 **Dev Build**(expo-dev-client)로 실행한다 — Expo Go 아님.
