@@ -221,14 +221,7 @@
     ],
     "locales": {
       "en": "./locales/en.json",
-      "ko": "./locales/ko.json",
-      "es": "./locales/es.json",
-      "pt-BR": "./locales/pt-BR.json",
-      "id": "./locales/id.json",
-      "ja": "./locales/ja.json",
-      "th": "./locales/th.json",
-      "vi": "./locales/vi.json",
-      "zh-Hant": "./locales/zh-Hant.json"
+      "ko": "./locales/ko.json"
     },
     "experiments": {
       "typedRoutes": true
