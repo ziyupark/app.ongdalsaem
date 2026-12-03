@@ -43,7 +43,7 @@
 | ✅ / ☐ 연령 | ✅ 연령 등급 설문 완료(2026-12-03): 16+(173개 국가) · 브라질 A16 · 대한민국 15+. 앱 가입 기준 만 14세 이상보다 높아서 문제없음 | 콘텐츠 등급(IARC) · 대상 연령 14세 이상 |
 | ✅ 스크린샷(2026-12-03) | iPhone 6.9″(필수) · 영어 · 한국어 이름 · 부제 · 설명 · 키워드 | 휴대전화 스크린샷 · 512 아이콘 · 1024×500 그래픽 |
 | ✅ 심사 메모(2026-12-03) · 스토어 문구 ko · en 입력(2026-12-03, `docs/guides/store-listing-ko.md` · `-en.md`) | "Sign in with Apple로 바로 이용 가능", 신고 · 차단 위치 설명 | 로그인 필요 앱 → 테스트 계정 안내 |
-| ✅ 보안(2026-12-03) | 비밀 값 · RLS(41개 테이블) · Edge Function 인증 점검 · CLAUDE.md 보안 규칙 · GitHub Dependabot · Secret Protection · CodeQL 켬. ☐ Supabase Security Advisor 결과 확인 | — |
+| ✅ 보안(2026-12-03) | 비밀 값 · RLS(41개 테이블) · Edge Function 인증 점검 · CLAUDE.md 보안 규칙 · GitHub Dependabot · Secret Protection · CodeQL 켬. ✅ Supabase Security Advisor(2026-12-03): 경고 1건 `food_eaten_counts` Security Definer View — 의도된 것(공개 · 본인 음식의 개수만 내보냄, invoker로 바꾸면 남의 기록을 못 세어 개수가 깨짐). 1.0.1에서 함수로 바꿔 경고 없앨 수 있음 | — |
 | ✅ / ☐ 권한 | — | 2026-12-03 `app.json`에서 뺌(`blockedPermissions`): `ACCESS_FINE_LOCATION` · `WRITE_EXTERNAL_STORAGE` · `READ_MEDIA_VIDEO` · `READ_MEDIA_AUDIO`. 남김: `READ_EXTERNAL_STORAGE`(Android 12 이하 사진 목록에 필요) · `READ_MEDIA_IMAGES`(공유 화면의 앱 자체 사진 목록) · `ACCESS_MEDIA_LOCATION`(사진 촬영 위치로 날씨 · 동네). ☐ Play Console › 앱 콘텐츠 › **사진 · 동영상 권한 신고**에 사용 이유 적기(또는 시스템 사진 선택기로 바꾸면 신고 불필요 — 🛠 코드 수정) |
 
 ## 5. 빌드 · 제출 순서
