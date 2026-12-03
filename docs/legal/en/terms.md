@@ -1,6 +1,6 @@
 # ongdalsaem Terms of Service
 
-Effective: [Effective date] · Last updated: [Effective date]
+Effective: December 31, 2026 · Last updated: December 31, 2026
 
 For users in Korea, the Korean version (한국어) is the official one.
 
