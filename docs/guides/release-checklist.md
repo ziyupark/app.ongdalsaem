@@ -22,7 +22,7 @@
 | ☐ | **Supabase를 Pro 요금제로** — 무료 요금제는 7일 동안 요청이 없으면 프로젝트가 일시 정지되고 자동 백업이 없음 |
 | ☐ | Supabase 원격 DB에 `supabase/migrations/` 전부 적용됐는지 확인(마지막: `20261205000000_sign_in_consent_log.sql`) · Edge Function 배포 · 함수 비밀 값(OpenWeather · Google Places · Resend · Apple) 설정 |
 | ☐ | Supabase Auth › Providers: Apple(Services ID · 키) · Google(iOS · Android · Web 클라이언트 ID) — **Android는 Play 앱 서명 키의 SHA-1**을 Google Cloud OAuth 클라이언트에 등록(업로드 키 SHA-1만 있으면 스토어 설치본에서 Google 로그인이 실패) |
-| ☐ | EAS › Environment variables(production): `EXPO_PUBLIC_SUPABASE_URL` · `EXPO_PUBLIC_SUPABASE_ANON_KEY` · `EXPO_PUBLIC_SENTRY_DSN` · 비밀: `SENTRY_ORG` · `SENTRY_PROJECT` · `SENTRY_AUTH_TOKEN`. `EXPO_PUBLIC_DEV_TEST_*`은 **넣지 않음** |
+| ✅ | (2026-12-03 확인: TestFlight 1.0.0(27)이 Supabase에 연결 · Sentry에 세션 70 · 릴리스 18–27 들어옴, 크래시 0) EAS › Environment variables(production): `EXPO_PUBLIC_SUPABASE_URL` · `EXPO_PUBLIC_SUPABASE_ANON_KEY` · `EXPO_PUBLIC_SENTRY_DSN` · 비밀: `SENTRY_ORG` · `SENTRY_PROJECT` · `SENTRY_AUTH_TOKEN`. `EXPO_PUBLIC_DEV_TEST_*`은 **넣지 않음** |
 | ☐ | `app.ongdalsaem@gmail.com` 받은편지함 확인 · 신고 알림 메일(Resend)이 실제로 오는지 신고 1건으로 테스트 · 24시간 안에 처리할 수 있게 알림 켜기 |
 | ☐ | `banned_terms`(금칙어)에 9개 언어 기본 단어 넣기 · Tables 등 빈 화면에 첫 콘텐츠 올려 두기(심사 때 미완성으로 보이지 않게) |
 | ☐ | Apple Developer Program(연 $99) · Google Play Console(1회 $25) 가입 · EU에 배포하면 App Store Connect에서 **DSA 거래자(trader) 여부** 신고(거래자면 주소 · 전화 · 이메일이 스토어에 공개됨) |
