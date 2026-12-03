@@ -86,7 +86,7 @@ The Service isn't for children under 14. If we learn we've collected a child's i
 
 ## 8. Privacy officer
 
-- Name: Ziyu Park
+- Name: Jiyu Park
 - Email: app.ongdalsaem@gmail.com
 
 ## 9. Changes
@@ -97,7 +97,7 @@ We'll tell you in the app at least 7 days before this policy changes (30 days fo
 
 If you use the Service from the European Economic Area, the United Kingdom or Switzerland, the GDPR (and the UK GDPR or Swiss data protection law) also applies, and this section applies to you.
 
-- **Controller**: Felixgo (representative: Ziyu Park), Republic of Korea · app.ongdalsaem@gmail.com
+- **Controller**: Felixgo (representative: Jiyu Park), Republic of Korea · app.ongdalsaem@gmail.com
 - **Legal bases**:
   - Performance of our contract with you (Art. 6(1)(b)): your account, profile, posts, comments, messages, weather and area features, daily-pick notifications and support.
   - Your consent (Art. 6(1)(a)): device location, photo access and push notifications. You can withdraw it at any time in your device settings or in the app; this doesn't affect what we did before.

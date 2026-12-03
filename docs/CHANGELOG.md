@@ -4,6 +4,7 @@
 
 ## v1.8.8 — 2026-11-29
 
+- **영문 이름 Ziyu Park → Jiyu Park(앱 변화 없음)**: en 개인정보처리방침(보호책임자 · GDPR 관리자) · en 위치 약관(운영자 줄 · 관리책임자) · legal README — docs · Notion
 - **법률 문서 운영자 표기 = 상호 펠릭스고(Felixgo)(앱 변화 없음)**: 이용약관 · 개인정보처리방침 · 위치 약관 첫 문단(ko · en · Notion) 박지유/Ziyu Park → 펠릭스고(Felixgo). 위치 약관 1조 운영자 줄 · GDPR 관리자 줄은 "대표 박지유 / Representative: Ziyu Park" 함께 표기. 개인정보 보호책임자 · 위치정보 관리책임자 성명은 박지유 그대로(법정 기재). 스토어 저작권 = 2026 Felixgo
 - **개인정보처리방침(en)에 10조 EEA · UK · 스위스 이용자(GDPR) 추가(앱 변화 없음)**: 관리자 · 처리 근거(계약 · 동의 · 정당한 이익 · 법적 의무) · 국외 이전(한국 적정성 결정 · SCC/DPF) · 권리 · 감독기관 민원 · 자동화된 결정 없음 — docs · Notion. EU 배포함 · 판매 국가에서 중국 본토 · 러시아 · 벨라루스 · 인도네시아 제외 권장
 - **1.2 Sign in 동의에 위치기반서비스 이용약관 추가**: `signIn.agreeTerms` = "[Required] I agree to the Terms of Use, Privacy Policy and Location-Based Service Terms." / "[필수] 이용약관, 개인정보처리방침, 위치기반서비스 이용약관에 동의합니다."(9개 언어 · i18n-src). 법적 줄에 **Location Terms** 링크 추가(새 키 `signIn.comma` · `signIn.location`, `and` 문구 조정). 동의 기록 문구 버전 `CONSENT_VERSION` 2026-11-29 → 2026-12-03(`terms_privacy` 칸이 위치 약관 동의까지 포함). 위치기반서비스 사업계획서 5번 동의 항목도 맞춤

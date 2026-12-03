@@ -8,7 +8,7 @@ For users in Korea, the Korean version (한국어) is the official one.
 
 These terms explain how Felixgo ("we") provides location-based features in ongdalsaem (the "Service"), under Korea's Act on the Protection and Use of Location Information.
 
-- Operator: Felixgo · Representative: Ziyu Park · Email app.ongdalsaem@gmail.com
+- Operator: Felixgo · Representative: Jiyu Park · Email app.ongdalsaem@gmail.com
 
 ## 2. What we use your location for
 
@@ -46,7 +46,7 @@ The Service isn't for children under 14, so we don't collect children's location
 
 ## 8. Location information manager
 
-- Name: Ziyu Park
+- Name: Jiyu Park
 - Email: app.ongdalsaem@gmail.com
 
 ## 9. Compensation and disputes
