@@ -1,6 +1,6 @@
 # ongdalsaem Privacy Policy
 
-Effective: December 31, 2026 · Last updated: December 31, 2026
+Effective: December 7, 2026 · Last updated: December 7, 2026
 
 For users in Korea, the Korean version (한국어) is the official one.
 

@@ -1,6 +1,6 @@
 # ongdalsaem Community Guidelines
 
-Effective: December 31, 2026
+Effective: December 7, 2026
 
 ongdalsaem is a warm table where people share dishes with the weather. Please help keep it comfortable for everyone.
 
