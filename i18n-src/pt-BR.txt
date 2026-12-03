@@ -639,7 +639,6 @@ deleteConfirmTitle=Excluir para sempre?
 deleteConfirmBody=Sua conta e tudo nela serão removidos. Isso não pode ser desfeito.
 deleteFailed=Não foi possível excluir sua conta. Tente de novo ou fale com o suporte.
 nNightAds=Anúncios à noite (21h–8h)
-mapApp=App de rotas
 [support]
 about=Sobre o que é?
 topics.bug=Erro
@@ -678,11 +677,6 @@ note=Só o seu bairro aparece no prato — nunca o seu endereço exato.
 areaNote=Só o seu bairro aparece no prato — nunca o seu endereço exato.
 use=Usar {{place}}
 pick=Escolher um lugar
-directions=Iniciar rota
-viewInApp=Ver em um app de mapas
-ateHere=Comi aqui
-source=Informações do lugar do Google
-walkLine={{n}} min a pé · {{distance}}
 [saved]
 collections=Coleções
 new=+ Nova
@@ -1028,54 +1022,6 @@ simmer=Ensopado
 steam=No vapor
 boil=Cozido
 quick=Rápido e fácil
-[nearbyPlaces]
-nearby=por perto
-openNow=Aberto agora
-walkable=A pé
-cheap=Barato
-walk={{n}} min a pé
-openTill=Aberto até {{time}}
-closed=Fechado agora
-locationTitle=Ative a localização para encontrar lugares
-locationBody=Usamos onde você está agora para encontrar lugares próximos. Ou busque no Mapas.
-errorTitle=Não foi possível carregar os lugares
-errorBody=Verifique sua conexão e tente de novo — ou busque no Mapas.
-setupBody=Os lugares próximos ainda não estão configurados. Por enquanto, busque no Mapas.
-emptyTitle=Nenhum {{dish}} por perto
-emptyBody=Tente desligar um filtro ou buscar uma área maior no Mapas.
-attribution=Dados de lugares © Google
-cardMeta=Lugares perto de você que servem isso
-openMaps=Buscar no Mapas
-eyebrow=Comer por perto
-summaryWalk_one={{count}} a até 15 min a pé
-summaryWalk_other={{count}} a até 15 min a pé
-summaryNear_one={{count}} lugar por perto
-summaryNear_other={{count}} lugares por perto
-summaryOpen_one={{count}} aberto agora
-summaryOpen_other={{count}} abertos agora
-sortedCount_one={{count}} lugar · mais perto primeiro
-sortedCount_other={{count}} lugares · mais perto primeiro
-nearest=📍 Mais perto
-similarTab={{kind}} semelhantes
-seeSimilar=Ver {{kind}} semelhantes
-map=Mapa
-list=Lista
-tip.rain=☔ Com chuva, quanto mais perto, melhor
-tip.snow=❄️ Tem neve: comece pelo mais perto
-tip.cold=🧣 Está frio: algo quentinho está perto
-tip.heat=☀️ Está calor: melhor uma caminhada curta
-tip.clear=🌤 Dia bom para caminhar um pouco
-tip.cloudy=☁️ Dia nublado: um bom lugar perto cai bem
-title=Por perto
-similarDishes=Pratos parecidos
-affordable=Em conta
-emptyBothTitle=Nada de {{dish}} ou parecido por perto
-emptyBothBody=Procure numa área maior em um app de mapas
-searchInMapApp=Buscar em um app de mapas
-tabPick=Escolha do dia
-tabOr=ou
-tabSimilar=Pratos parecidos
-dishes=pratos
 [settings]
 searchLanguages=Buscar idiomas
 [home]
@@ -1200,15 +1146,6 @@ emptyTitle=Ainda não há publicações
 emptyBody=Faça você mesmo e compartilhe a primeira publicação.
 firstPost=Compartilhar a primeira
 shareThis=Compartilhar este prato
-[mapApps]
-title=Abrir com
-remember=Usar este app da próxima vez
-ask=Perguntar sempre
-naver=Naver Map
-kakao=KakaoMap
-google=Google Maps
-apple=Mapas da Apple
-
 [moderation]
 objectionable=Tem palavras que não são permitidas no ongdalsaem. Edite e tente de novo.
 [search]

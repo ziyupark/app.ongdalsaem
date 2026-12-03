@@ -91,7 +91,7 @@ Lucide + 커스텀 `acorn` · `acorn-color` · `heart-filled`(v1 미사용). 목
 | Meal Slot | 131:4280 | State V[Filled/Empty] · 라벨·기온 T | 홈 끼니 타임라인 칸(390 화면에서 82 폭). 세로(131:4278 — 높이 hug, padding 8 0 10, 가운데 정렬): [라벨(Caption Strong, 대문자 아님, **가운데 정렬, 칸 폭 채움**) → 7 → 썸네일 원 74] → 3 → Weather Tag(배경 없음, 높이 hug 32, padding 5 12 5 9, gap 5, 아이콘 18 + 기온 Body/L). Filled = 썸네일 사진, Now 칸은 bg/muted 배경 + **글로우 링**(사진이 있을 때만: 썸네일 바깥 2에 Gradient/Dusk 링 선 2 + 아래 글로우 선 5 · 40 %, 밝은 머리 → 옅은 꼬리(15 %)가 **6초에 한 바퀴** 등속으로 돈다. 홈 탭을 보고 있을 때만 · Reduce Motion = 멈춘 링). Empty = 점선 원 + `+` 36 |
 | **Weather Now** | [363:8179](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=363-8179) | Now T · Place T · Range T | 350: glass/surface, radius 16, padding 10 16, gap 12 — 현재 날씨 **3D 아이콘 52** · Now Body/M Strong / (2) Place Caption fg/muted · Range Caption Strong fg/muted. 3.1–3.6 |
 | Nearby Card | 131:4542 | 3줄 텍스트 T, 사진 fill | 홈 "Eat this nearby" 카드(홈 전용 — 7.1 상세에는 두지 않음) |
-| Place Card | 131:4620 | 거리·이름·메뉴·도토리 수·메모 T | 2.4 식당 카드 |
+| Place Card | 131:4620 | 거리·이름·메뉴·도토리 수·메모 T | 2.4 식당 카드(v1에서 뺌 — 앱에서 쓰지 않음) |
 | Timer Card | 12:406 | Label T | 350×88 |
 | Diary Day | 132:4501 | State V[Blank/Plain/Logged] · 날짜 T | 6.3 Month view 팝업의 달력 칸(이번 주 한 줄은 이 컴포넌트를 쓰지 않음) |
 | Weather Mood | 72:787 | Mood V[18종] | [§2.4](01-foundations.md) |

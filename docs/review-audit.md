@@ -78,7 +78,7 @@
 
 | 점검 | 결과 | 근거 |
 |---|---|---|
-| 결제 · 구독 코드 | StoreKit · RevenueCat · Stripe · 구독 화면 없음. 코드의 "subscription"은 Supabase 인증 이벤트 구독, "PRICE_LEVEL"은 장소의 가격대 표시 | `package.json` · `src/lib/push.ts:110` · `supabase/functions/places-nearby/` |
+| 결제 · 구독 코드 | StoreKit · RevenueCat · Stripe · 구독 화면 없음. 코드의 "subscription"은 Supabase 인증 이벤트 구독 | `package.json` · `src/lib/push.ts:110` |
 | 외부 결제 링크 | 없음 | — |
 | 구매 복원 · 약관 · 가격 표시 | 판매 상품이 없어 해당없음 | — |
 

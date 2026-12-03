@@ -40,7 +40,7 @@
 ### 2.1 Home · Rainy evening — [19:191](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=19-191)
 - 데이터: "Tue, Oct 27 · Mapo, Seoul" / "Rainy evening" / 12° Light rain / H 14° · L 8° · until 9 PM.
 - 슬롯: Lunch 13° · **Now** 10° · Late 8° · Dawn 7°(빈 슬롯).
-- 이동: Lunch/Now/Late → 7.1 · Dawn(빈) → 8.1 · Story card → 7.1(Acorn Tag = 도토리 토글) · Similar Bites → 2.4 · 피드 사진 → 7.1 · 피드 댓글 → 7.2 · 피드 ⋯(남의 게시물만 보임) → 7.3 신고 · 차단 시트(Community와 같음, 차단하면 그 사람 게시물 빼고 다시 불러옴) · 탭바 Community 4.1 / Timer 5.1 / Profile 6.1 · FAB → 8.1.
+- 이동: Lunch/Now/Late → 7.1 · Dawn(빈) → 8.1 · Story card → 7.1(Acorn Tag = 도토리 토글) · 피드 사진 → 7.1 · 피드 댓글 → 7.2 · 피드 ⋯(남의 게시물만 보임) → 7.3 신고 · 차단 시트(Community와 같음, 차단하면 그 사람 게시물 빼고 다시 불러옴) · 탭바 Community 4.1 / Timer 5.1 / Profile 6.1 · FAB → 8.1.
 - 스크롤: 세로(피드 무한). 아래로 스크롤하면 TabBar(+CreateFAB)가 아래로 숨고, 위로 조금만 올려도 다시 나타난다([§3.1](../02-components.md)). Home 탭을 다시 누르면 맨 위로. 별도 화면 없음.
 - **피드**(예시 데이터):
 
@@ -79,16 +79,6 @@
   | 3 | yuki.home | Asahikawa · 2h | Heavy snow −7° (`snowflake`) | misoSoup | 1 / 1 | 5 | Just miso soup and rice tonight. That’s enough. |
 
   사진 위 태그: Weather Tag = Weather 열의 아이콘 + 기온, Acorn Tag = 108 · 60 · 32.
-
-### 2.4 Eat this nearby — [99:3302](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=99-3302)
-- 목적: 오늘의 픽 요리를 파는 **주변 식당 리스트**(지도 아님). 스크롤.
-- 블록: StatusBar → 헤더 행 IconButton(Soft, M) 뒤로 → 제목 "Kimchi jjigae nearby" → 필터 칩: **Open now**(Selected) · Walkable · Under ₩10,000 → 장소 카드 리스트(각 카드: 사진, 메타 "350 m · 5 min walk · open till 22:00", 식당명 Title/M, "Kimchi jjigae · ₩9,000", 도토리 수 212, 메모 "Aged kimchi, pork belly").
-  - Mapo Jjigae House — 350 m · 5 min · till 22:00 · ₩9,000 · 212 · Aged kimchi, pork belly
-  - Seogyo Kitchen — 700 m · 9 min · till 23:00 · Kimchi jjigae set ₩10,000 · 96 · Tuna, extra tofu
-  - Hapjeong Sikdang — 950 m · 12 min · till 21:30 · ₩8,500 · 74 · Comes with rice refill
-- 화면 위 **날씨 카드**는 2.1 Weather card의 Now 줄과 같은 규칙(기온 · 상태 · H/L · until · 오른쪽 3D 날씨 아이콘 56).
-- 정렬: 거리 오름차순. 필터 기본값 Open now.
-- 이동: 뒤로 → 2.1 · 카드 탭 → 기기의 지도 앱으로 길찾기(카카오맵 · Apple 지도 · Google 지도 중 설치된 것, 목적지 = 식당 좌표). 앱 안 지도 화면은 없다.
 
 ### 2.5 State · Location off — [76:2923](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=76-2923)
 - 노트: *Home still works. Defaults to the last chosen city and invites a manual pick — never blocks the feed.*

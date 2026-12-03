@@ -4,6 +4,7 @@
 
 ## v1.8.8 — 2026-11-29
 
+- **근처 식당(2.4 · 2.4b · 장소 상세) 코드 삭제**: `app/nearby.tsx` · `app/place.tsx` · `src/services/places.ts` · `src/lib/mapApps.ts` · Edge Function `supabase/functions/places-nearby` · `react-native-maps` 패키지 · `app.config.ts`의 지도 앱 URL 스킴(nmap · kakaomap · comgooglemaps) 삭제. 설정 9.1의 **지도 앱(Directions app) 항목 삭제**(이 화면들에서만 썼음). 문구 키 `nearbyPlaces.*` · `mapApps.*` · `settings.mapApp` · `place.ateHere/copied/copy/directions/source/viewInApp/walkLine` 삭제(9개 언어 · i18n-src). 문서: 02-home 2.4 삭제 · 99-removed 표 · 05-behavior 6.3 · 03-ia 이동 표 · 06-data-model 위치 기록 · 02-components Place Card. 원격 DB의 `places_cache` 테이블은 그대로(쓰지 않음)
 - **법률 문서에서 Google Places 제거(앱 변화 없음)**: v1에 근처 식당 찾기(2.4)를 여는 버튼이 없어 Places API를 부르지 않음 — 개인정보처리방침 1조 위치 목적 · 4조 받는 자 표의 Google Places 행, 위치 약관 2조 3호(근처 식당 · 장소 찾기) · 4조 1항 · 5조의 장소 조회 · Google LLC 삭제(ko · en · Notion). Google 로그인 행과 Google 연락처는 그대로. 스토어 문구에서도 근처 식당 삭제
 - **App Store 스토어 정보 한국어 · 영어(앱 변화 없음)**: `docs/guides/store-listing-ko.md` · `store-listing-en.md` 추가 — 이름 · 부제 · 프로모션 텍스트 · 설명 · 키워드
 - 법률 문서: 사업자등록 없이 출시하기로 해 위치 약관 1조(ko · en · Notion)의 신고 번호 · 사업장 주소 · 대표 연락처 자리를 빼고 운영자 이메일만 남김. 체크리스트의 위치기반서비스사업 신고는 보류(⚠️)로 바꿈

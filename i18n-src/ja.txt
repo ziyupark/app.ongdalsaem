@@ -633,7 +633,6 @@ deleteConfirmTitle=完全に削除しますか？
 deleteConfirmBody=アカウントとその中のすべてが削除されます。元に戻せません。
 deleteFailed=アカウントを削除できませんでした。もう一度お試しいただくか、サポートにお問い合わせください。
 nNightAds=夜間の広告（21時〜8時）
-mapApp=道案内アプリ
 [support]
 about=どんな内容ですか？
 topics.bug=不具合
@@ -672,11 +671,6 @@ note=料理に表示されるのは地域名だけ — 正確な住所は表示�
 areaNote=料理に表示されるのは地域名だけ — 正確な住所は表示されません。
 use={{place}}を使う
 pick=場所を選ぶ
-directions=道案内を開始
-viewInApp=マップアプリで見る
-ateHere=ここで食べました
-source=場所の情報: Google
-walkLine=徒歩{{n}}分 · {{distance}}
 [saved]
 collections=コレクション
 new=+ 新規
@@ -1015,50 +1009,6 @@ simmer=煮る
 steam=蒸す
 boil=ゆでる
 quick=かんたん料理
-[nearbyPlaces]
-nearby=近く
-openNow=営業中
-walkable=徒歩圏内
-cheap=お手頃
-walk=徒歩{{n}}分
-openTill={{time}}まで営業
-closed=営業時間外
-locationTitle=位置情報をオンにしてお店を探そう
-locationBody=いまいる場所をもとに近くのお店を探します。マップで検索することもできます。
-errorTitle=お店を読み込めませんでした
-errorBody=接続を確認してもう一度お試しください — またはマップで検索してください。
-setupBody=近くのお店はまだ設定されていません。今はマップで検索できます。
-emptyTitle=近くに{{dish}}はありません
-emptyBody=フィルターをオフにするか、マップで広い範囲を検索してみてください。
-attribution=Places data © Google
-cardMeta=近くでこの料理を出しているお店
-openMaps=マップで検索
-eyebrow=近くで食べる
-summaryWalk_other=徒歩15分以内に{{count}}軒
-summaryNear_other=近くに{{count}}軒
-summaryOpen_other=いま{{count}}軒営業中
-sortedCount_other={{count}}軒 · 近い順
-nearest=📍 いちばん近い
-similarTab=似た{{kind}}
-seeSimilar=似た{{kind}}を見る
-map=地図
-list=リスト
-tip.rain=☔ 雨の日は近いお店がいちばん
-tip.snow=❄️ 雪道です、近いお店から行きましょう
-tip.cold=🧣 肌寒い日、温かいごはんがすぐ近くに
-tip.heat=☀️ 暑い日は短い距離で
-tip.clear=🌤 少し歩くのにちょうどいい日です
-tip.cloudy=☁️ くもりの日は近くのお店がぴったり
-title=近くで
-similarDishes=似た料理
-affordable=お手頃
-emptyBothTitle=近くに{{dish}}や似た料理のお店がありません
-emptyBothBody=地図アプリでもっと広く探せます
-searchInMapApp=地図アプリで探す
-tabPick=今日のピック
-tabOr=または
-tabSimilar=似た料理
-dishes=の料理
 [settings]
 searchLanguages=言語を検索
 [home]
@@ -1179,15 +1129,6 @@ emptyTitle=まだ投稿がありません
 emptyBody=作ってみて、最初の投稿をしてみましょう。
 firstPost=最初の投稿をする
 shareThis=この料理を投稿
-[mapApps]
-title=どのアプリで開きますか？
-remember=次回もこのアプリで
-ask=毎回確認する
-naver=NAVER Map
-kakao=KakaoMap
-google=Google マップ
-apple=Apple マップ
-
 [moderation]
 objectionable=ongdalsaem では使えない言葉が含まれています。直してからもう一度お試しください。
 [search]

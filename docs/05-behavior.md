@@ -32,9 +32,7 @@
 - 기분 입력(Mood Prompt)으로 다시 고르는 기능은 없다.
 
 ### 6.3 Eat this nearby
-- 오늘의 픽 요리명으로 주변 식당 검색 — 서버 함수 `places-nearby`(Google Places Text Search, 키는 서버에만). 반경 기본 1.5 km(200 m–5 km). 검색 범위를 반경을 감싼 사각형으로 **제한**하고, 결과 중 내 위치에서 반경보다 먼 곳은 버린다. 같은 검색 · 같은 약 1 km 칸은 24시간(Open now는 30분) 캐시. 기본 필터 Open now, 거리순.
-- 홈의 Nearby card(Similar Bites)는 없앴다(2.1) — 지금은 홈에서 2.4로 들어가는 길이 없다.
-- 카드 문구: "{N} places serve {dish}" / "Closest {m} m · open now". 홈(2.x)에서만 보여 준다(게시물 상세 7.1에는 두지 않음).
+- v1에서 뺐다([99-removed-in-v1](04-screens/99-removed-in-v1.md)). 근처 식당 검색 · 서버 함수 `places-nearby` · 지도 앱 연결이 앱에 없다.
 
 ### 6.4 TabBar 숨김 · 탭 전환
 - 탭 4개(Home · Community · Timer · Profile) + 오른쪽 끝 FAB = 한 묶음.

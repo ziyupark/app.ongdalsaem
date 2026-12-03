@@ -76,9 +76,8 @@ Figma 페이지 구성:
 | 1.3c | Continue / Skip | 1.5(위치 권한 없으면 → Home은 2.5 상태) |
 | 1.5 | Turn on notifications / Skip | 2.1(위치 꺼짐이면 2.5) |
 | 2.1·2.2·2.3·2.6 헤더 | bell / 대제목 줄 search | 2.8 / 2.9 |
-| 2.1·2.2·2.3·2.6 | 채워진 슬롯 · Story card / 빈 슬롯 · FAB / Similar Bites / Refresh 아이콘 · Story card Acorn Tag | 7.1 / 8.1 / 2.4 / (같은 화면에서 추천 갱신 · 도토리 토글) |
+| 2.1·2.2·2.3·2.6 | 채워진 슬롯 · Story card / 빈 슬롯 · FAB / Refresh 아이콘 · Story card Acorn Tag | 7.1 / 8.1 / (같은 화면에서 추천 갱신 · 도토리 토글) |
 | 2.1·2.2·2.3·2.6 피드 | 게시물 사진 / 댓글 아이콘 | 7.1 / 7.2 |
-| 2.4 | 식당 카드 | 기기 지도 앱(길찾기) |
 | 2.5 | Choose city / Allow location | 9.7 / 2.1 |
 | 2.6 | 날씨 카드 탭(재시도) | 2.1 |
 | 2.7 | 1.2초 자동 | 2.1 |
