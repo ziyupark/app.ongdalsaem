@@ -53,7 +53,15 @@
 | Functional Software, Inc. (Sentry) | 미국 | 앱 오류 · 크래시 정보(기기 모델 · OS · 앱 버전, 사용자와 연결하지 않음) | 오류 확인 · 수정 | 최대 90일 후 자동 삭제 |
 
 - 이전 근거: 「개인정보 보호법」 제28조의8 제1항 제3호(이용자와의 계약 체결 · 이행에 필요한 처리위탁 · 보관으로서 이 방침에 공개한 경우)
-- 받는 자의 연락처: [업체별 개인정보 문의 연락처]
+- 받는 자의 연락처(개인정보 문의):
+  - Supabase, Inc.: privacy@supabase.com
+  - OpenWeather Ltd.: info@openweathermap.org
+  - Google LLC: support.google.com/policies?p=privpol_privts
+  - BigDataCloud Pty Ltd: support@bigdatacloud.com
+  - Apple Inc.: apple.com/legal/privacy/contact
+  - 650 Industries, Inc. (Expo): expo.dev/contact
+  - Resend, Inc.: support@resend.com
+  - Functional Software, Inc. (Sentry): compliance@sentry.io
 
 국외 이전을 원하지 않으면 서비스를 이용하지 않거나 계정을 삭제할 수 있습니다. 이 경우 서비스를 이용할 수 없습니다.
 

@@ -55,7 +55,15 @@ We use the providers below to run the Service. Our main server (Supabase) is in 
 | Functional Software, Inc. (Sentry) | United States | App error and crash details (device model, OS, app version; not linked to you) | Finding and fixing bugs | Deleted automatically within 90 days |
 
 - Legal basis: Article 28-8(1)3 of Korea's Personal Information Protection Act (outsourcing and storage needed to enter into and carry out our agreement with you, disclosed in this policy)
-- Recipients' contact details: [Provider privacy contacts]
+- Recipients' privacy contacts:
+  - Supabase, Inc.: privacy@supabase.com
+  - OpenWeather Ltd.: info@openweathermap.org
+  - Google LLC: support.google.com/policies?p=privpol_privts
+  - BigDataCloud Pty Ltd: support@bigdatacloud.com
+  - Apple Inc.: apple.com/legal/privacy/contact
+  - 650 Industries, Inc. (Expo): expo.dev/contact
+  - Resend, Inc.: support@resend.com
+  - Functional Software, Inc. (Sentry): compliance@sentry.io
 
 If you don't want your information transferred abroad, you can stop using the Service or delete your account.
 
