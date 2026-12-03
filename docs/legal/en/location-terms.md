@@ -8,8 +8,7 @@ For users in Korea, the Korean version (한국어) is the official one.
 
 These terms explain how Ziyu Park ("we") provides location-based features in ongdalsaem (the "Service"), under Korea's Act on the Protection and Use of Location Information.
 
-- Location-based service registration: [Registration number · date]
-- Operator: Ziyu Park · Address [Business address] · Phone [Contact number]
+- Operator: Ziyu Park · Email app.ongdalsaem@gmail.com
 
 ## 2. What we use your location for
 
