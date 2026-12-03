@@ -4,6 +4,7 @@
 
 ## v1.8.8 — 2026-11-29
 
+- **App Store 한국어 스토어 정보(앱 변화 없음)**: `docs/guides/store-listing-ko.md` 추가 — 이름 · 부제 · 프로모션 텍스트 · 설명 · 키워드
 - 법률 문서: 사업자등록 없이 출시하기로 해 위치 약관 1조(ko · en · Notion)의 신고 번호 · 사업장 주소 · 대표 연락처 자리를 빼고 운영자 이메일만 남김. 체크리스트의 위치기반서비스사업 신고는 보류(⚠️)로 바꿈
 - **v1 출시 언어 English → English · 한국어**: `LAUNCHED_LANGUAGES = [en, ko]` — 기기 언어가 한국어면 한국어, 9.6에서 한국어 선택 가능(나머지 7개는 Coming soon 그대로). 한국어 번역은 1,210개 키 모두 있음. `app.json` `locales`(iOS 권한 문구 · 스토어 언어)를 en · ko만 남김(`locales/*.json` 파일은 유지)
 - **1.2 Sign in 동의 문구 9개 언어 · 법률 문서 정리**: `signIn.agreeAge · agreeTerms`를 ko · es · pt-BR · id · ja · th · vi · zh-TW에 추가(전: 영어만, 다른 언어는 en 대체). 이용약관 6조 4항에 가이드라인 페이지 링크(ko · en). 도움말 en을 ko에 맞춤 — 이름은 온보딩에서 정함 · 사진 최대 10장 · 답장 7일 안에. 출시 체크리스트를 사업자등록 전 · 후로 나눔
