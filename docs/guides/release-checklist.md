@@ -19,7 +19,6 @@
 
 | | 할 일 |
 |---|---|
-| ☐ | **Supabase를 Pro 요금제로** — 무료 요금제는 7일 동안 요청이 없으면 프로젝트가 일시 정지되고 자동 백업이 없음 |
 | ☐ | Supabase 원격 DB에 `supabase/migrations/` 전부 적용됐는지 확인(마지막: `20261205000000_sign_in_consent_log.sql`) · Edge Function 배포 · 함수 비밀 값(OpenWeather · Google Places · Resend · Apple) 설정 |
 | ☐ | Supabase Auth › Providers: Apple(Services ID · 키) · Google(iOS · Android · Web 클라이언트 ID) — **Android는 Play 앱 서명 키의 SHA-1**을 Google Cloud OAuth 클라이언트에 등록(업로드 키 SHA-1만 있으면 스토어 설치본에서 Google 로그인이 실패) |
 | ✅ | (2026-12-03 확인: TestFlight 1.0.0(27)이 Supabase에 연결 · Sentry에 세션 70 · 릴리스 18–27 들어옴, 크래시 0) EAS › Environment variables(production): `EXPO_PUBLIC_SUPABASE_URL` · `EXPO_PUBLIC_SUPABASE_ANON_KEY` · `EXPO_PUBLIC_SENTRY_DSN` · 비밀: `SENTRY_ORG` · `SENTRY_PROJECT` · `SENTRY_AUTH_TOKEN`. `EXPO_PUBLIC_DEV_TEST_*`은 **넣지 않음** |
@@ -62,5 +61,6 @@ Android
 ## 6. 출시 후
 
 - Sentry에서 첫 며칠 크래시 확인 · 신고 큐 매일 확인
+- **Supabase Pro 요금제(월 $25)로 변경** — 출시 후로 미룸(2026-12-03). 그때까지 무료 요금제: 1주일 요청 없으면 일시 정지 · 자동 백업 없음 · 사진 저장 1GB · 전송량 월 5GB. Supabase › Usage에서 Storage · Egress를 매주 보고 70~80%가 되기 전에 바꿈
 - 법률 문서를 바꾸면 시행 7일 전(중요 변경 30일 전) 앱 안에 알림 · `CONSENT_VERSION`(`src/lib/signInConsent.ts`) 갱신
 - 남은 낮은 위험(review-audit 11번): 375pt iPhone에서 일본어 탭 라벨 1pt 넘침 — 일본어는 v1에 열리지 않아 해당 없음(일본어를 열 때 확인)
