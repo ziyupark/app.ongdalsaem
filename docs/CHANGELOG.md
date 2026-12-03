@@ -4,6 +4,7 @@
 
 ## v1.8.8 — 2026-11-29
 
+- **1.2 Sign in 배경([1207:10884](https://www.figma.com/design/GL8f8wHgzzK4GDUffY4NPW/ONGDALSAEM-1.0-%E2%80%94-Design-System---UI?node-id=1207-10884))**: 아래 풍경 이미지(Rectangle 22)와 그 위 끝 페이드 삭제. 아래 흰 글로 y 236–625 · 블러 103.3 → **y 318–640 · 블러 97.85**(1350:21202, LaunchBackdrop `GLOWS_SIGN_IN` — 같은 배경을 쓰는 1.3 · 1.3b · 1.3c · 1.5에도 적용). 버튼 · 약관 · 체크박스 위치는 그대로
 - **Android 권한 정리 · 사진 촬영 위치 문서화(보이는 변화 없음)**: `app.json` Android에서 쓰지 않는 `ACCESS_FINE_LOCATION` · `WRITE_EXTERNAL_STORAGE` · `READ_MEDIA_VIDEO` · `READ_MEDIA_AUDIO`를 `permissions`에서 빼고 `blockedPermissions`에 추가(플러그인이 다시 넣지 못하게). 개인정보처리방침 1조(ko)와 위치 약관 3조 2항(ko)에 "게시할 사진의 촬영 위치를 읽어 날씨 · 동네를 정함 · 대략적 위치로만 씀 · 업로드 파일에서 위치 정보 지움" 추가, 위치 약관 4조 2항 지역 구역 크기를 실제대로(게시물 약 1km · 질문 약 5km). en은 운영자가 따로 번역
 - **위치정보 이용 · 제공사실 확인자료 자동 기록(보이는 변화 없음)**: `location_access_log`(마이그레이션 20261206000000) — 누가 · 무엇에 · 누구에게 · 언제(좌표 없음). 날씨 · 대기질 · 근처 장소 Edge Function, 오늘의 추천 푸시, 게시물 · 질문 · 투표 지역 칸 · 푸시 좌표 저장(트리거), 앱의 BigDataCloud 지역 이름 조회(RPC `log_location_use`)에서 기록. 6개월 지나면 매일 삭제(pg_cron), 위치 사용을 끄면 기록과 푸시 좌표 바로 삭제, 계정 삭제 시 같이 삭제. 위치 약관 4조 1 · 3항 · 5조와 개인정보처리방침 4조(BigDataCloud · 호주 추가)를 실제 동작에 맞춤 — 기기에서 BigDataCloud로 보내는 지역 이름 조회와 푸시용 반올림 좌표 보관이 문서에 빠져 있었음
 - **법률 문서 링크 연결**: 9.8 Help & policies · 1.2 Sign in 약관 링크가 Notion 공개 페이지를 엶(`LEGAL_URLS` ko · en 10개) — "Coming before launch" 시트가 더 이상 안 뜸

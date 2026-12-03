@@ -25,24 +25,29 @@ function phi(x: number) {
  * Φ((y − y0)/σ) − Φ((y − y1)/σ). Each band = one vertical gradient over y0 − 2.5σ … y1 + 2.5σ with 13 stops of that
  * curve — an SVG Gaussian blur this large got cut off in a straight line on iOS.
  */
-/** Lower glow band (990 wide, 389 tall): 1.1 Splash at y 228, 1.2 Sign in at y 236. */
-const glowsFor = (lowTop: number) => ([[302, 543], [lowTop, lowTop + 389]] as const).map(([y0, y1]) => {
-  const top = y0 - 2.5 * GLOW_SIGMA;
-  const h = y1 - y0 + 5 * GLOW_SIGMA;
+type Band = { y0: number; y1: number; sigma: number };
+const glows = (bands: Band[]) => bands.map(({ y0, y1, sigma }) => {
+  const top = y0 - 2.5 * sigma;
+  const h = y1 - y0 + 5 * sigma;
   const locations = Array.from({ length: 13 }, (_, i) => i / 12);
   const alphas = locations.map((l) => {
     const y = top + l * h;
-    return phi((y - y0) / GLOW_SIGMA) - phi((y - y1) / GLOW_SIGMA);
+    return phi((y - y0) / sigma) - phi((y - y1) / sigma);
   });
   return { top, h, locations, alphas };
 });
-const GLOWS_SPLASH = glowsFor(228);
-const GLOWS_SIGN_IN = glowsFor(236);
+/** Upper band y 302–543 (blur 103.3), same on both. */
+const UPPER: Band = { y0: 302, y1: 543, sigma: GLOW_SIGMA };
+/** 1.1 Splash: lower band 990 wide, y 228–617, blur 103.3. */
+const GLOWS_SPLASH = glows([UPPER, { y0: 228, y1: 617, sigma: GLOW_SIGMA }]);
+/** 1.2 Sign in (1350:21202): lower band 990 wide, y 318–640, blur 97.85. */
+const GLOWS_SIGN_IN = glows([UPPER, { y0: 318, y1: 640, sigma: 97.85 / 2 }]);
 
 /**
  * Launch backdrop shared by 1.1 Splash (1157:10518) and 1.2 Sign in (1207:10884), bottom → top:
  * - sky `photo:welcome` 390×420 = Mood/clear (LAUNCH_SKY) fading to bg/default, + Scrim top 0–120 (ink 18 % → 0);
- * - two soft white glows (layer blur 103.3): a full-width band y 302–543 and a 990-wide band y 228–617 on 1.1 / 236–625 on 1.2 (x −300),
+ * - two soft white glows: a full-width band y 302–543 (blur 103.3) and a 990-wide band (x −300) — y 228–617, blur 103.3 on 1.1 /
+ *   y 318–640, blur 97.85 on 1.2,
  *   drawn as their vertical blur profile (glowsFor).
  * Design px from the top, full width (the 390 frame stretches). The Fade layer of the frames sits under the sky
  * and is fully covered by it, so it isn't drawn.

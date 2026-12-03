@@ -1,6 +1,5 @@
 import Constants from 'expo-constants';
 import { Image } from 'expo-image';
-import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useMemo, useState } from 'react';
@@ -24,7 +23,7 @@ import { useTemp } from '../src/lib/prefs';
 import { placeLabel } from '../src/lib/useHere';
 import { requestDeviceLocation, reverseGeocodeCity, type Place } from '../src/services/location';
 import { fetchForecast, type Forecast } from '../src/services/weather';
-import { conditionKey, radius, space, useTheme, WEATHER_3D, withAlpha } from '../src/theme';
+import { conditionKey, radius, space, useTheme, WEATHER_3D } from '../src/theme';
 
 const FREE_TEAM = !!Constants.expoConfig?.extra?.freeTeam;
 
@@ -36,7 +35,6 @@ type Provider = 'Apple' | 'Google' | 'Dev';
  * condition Title/M · H/L · until Body/S)] → −4 → Weather 3D 156 (y 212 → 346–502).
  * Block · Button: Apple → 10 → Google at y 544 (42 under the 3D), 168 above the Home Indicator. Legal block (1343:20957)
  * on its own, bottom 14 above the Home Indicator: legal line → 2 → data credit → 2 + 8 → Agreements (2 Checkbox rows, gap 8).
- * Landscape (Rectangle 22) = the splash image in a 390×650 box at y 194, cropped lower than on 1.1.
  */
 const HEADER_TOP = 54;
 const LOGO_ROW = 40;
@@ -45,7 +43,6 @@ const LOGO_GAP = { max: 118, min: 12 };
 const HERO = { size: 156, overlap: 4, below: 42 };
 const ACTIONS_ABOVE_INDICATOR = 168;
 const LEGAL_ABOVE_INDICATOR = 14;
-const LANDSCAPE = require('../assets/launch/splash-landscape.png');
 const ACTIONS_H = 98;
 /** Date 14 + 8 + place 14 + 7 + Weather card · small 95. */
 const BLOCK_H = 138;
@@ -86,7 +83,7 @@ function useWeatherHere(): WeatherHere {
   return state;
 }
 
-/** 1.2 Sign in — 1207:10884. Weather sky + motion + glows (LaunchBackdrop) · landscape · weather header (Logo · date · place · temp card) · Weather 3D of now · Apple · Google · legal caption. */
+/** 1.2 Sign in — 1207:10884. Weather sky + motion + glows (LaunchBackdrop) · weather header (Logo · date · place · temp card) · Weather 3D of now · Apple · Google · legal caption. */
 export default function SignIn() {
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
@@ -157,13 +154,6 @@ export default function SignIn() {
   return (
     <View style={[styles.root, { backgroundColor: color('bg/default') }]}>
       <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
-      {/* Rectangle 22 (1268:17810): landscape at the bottom, under the sky and the glows (as on 1.1). */}
-      <View pointerEvents="none" style={styles.landscape}>
-        <Image source={LANDSCAPE} style={styles.landscapeImage} contentFit="fill" />
-        {/* The image's top edge sits under the white glow on 844; on taller phones the landscape (bottom-anchored)
-            drops below the glow — this 120 fade keeps its edge soft there. */}
-        <LinearGradient colors={[color('bg/subtle'), withAlpha(color('bg/subtle'), 0)]} style={styles.landscapeFade} />
-      </View>
       <LaunchBackdrop weather={weather} />
 
       {/* weather header 1268:17791: Logo row 40 (centred) → 118 → Overline date → 8 → Overline place → 7 → Weather card · small. */}
@@ -254,10 +244,6 @@ export default function SignIn() {
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
- // Box 390×650 whose bottom meets the frame bottom (844); image 188.64 % × 67.27 % at 0.01 % / 43.2 % of it.
-  landscape: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 650, overflow: 'hidden' },
-  landscapeImage: { position: 'absolute', left: '0.01%', top: '43.2%', width: '188.64%', height: '67.27%' },
-  landscapeFade: { position: 'absolute', left: 0, right: 0, top: '43.2%', height: 120 },
   header: { position: 'absolute', left: space[20], right: space[20] },
   logoRow: { position: 'absolute', left: space[20], right: space[20], height: space[40], flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
   center: { alignItems: 'center', gap: 7 },
