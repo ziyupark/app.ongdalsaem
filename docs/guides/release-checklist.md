@@ -51,7 +51,7 @@
 iOS
 1. `eas build --platform ios --profile production` (빌드 번호 자동 증가)
 2. `eas submit --platform ios --profile production` → TestFlight 내부 테스트로 실제 기기 확인(비행기 모드 · 위치 거부 · 계정 삭제 · 신고 · 푸시) — ✅ 2026-12-03 완료(한국어 · 언어 전환 · 지도 앱 항목 없음 · 위치 거부 · 비행기 모드 · 신고 · 차단 · 푸시 · 계정 삭제)
-3. App Store Connect에서 빌드 선택 → 심사 제출, 출시 방식 = **수동 출시**(승인 후 원하는 때 공개)
+3. App Store Connect에서 빌드 선택 → 심사 제출, 출시 방식 = **수동 출시**(승인 후 원하는 때 공개) — ✅ 2026-12-03 제출(새 빌드: 위치 약관 동의 · 옹달샘 아이콘)
 
 Android
 1. `eas build --platform android --profile production` (.aab)
