@@ -18,7 +18,9 @@ note=Surat ini hanya muncul sekali · Baca lagi di Pengaturan\n› Bantuan & keb
 [signIn]
 legalPrefix=Dengan melanjutkan, kamu menyetujui
 terms=Ketentuan
-and= dan
+and=, dan 
+comma=, 
+location=Ketentuan Lokasi
 privacy=Kebijakan Privasi
 legalSuffix= kami.
 dataSource=Data cuaca & kualitas udara: OpenWeather
@@ -26,7 +28,7 @@ apple=Lanjutkan dengan Apple
 google=Lanjutkan dengan Google
 error=Proses masuk sedang tidur siang — ketuk untuk mencoba lagi.
 agreeAge=[Wajib] Saya berusia 14 tahun atau lebih.
-agreeTerms=[Wajib] Saya menyetujui Ketentuan Penggunaan dan Kebijakan Privasi.
+agreeTerms=[Wajib] Saya menyetujui Ketentuan Penggunaan, Kebijakan Privasi, dan Ketentuan Layanan Berbasis Lokasi.
 [weather]
 clear=Cerah
 clear-night=Malam cerah

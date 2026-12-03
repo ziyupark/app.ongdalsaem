@@ -22,6 +22,8 @@
     "legalPrefix": "By continuing, you agree to our ",
     "terms": "Terms",
     "and": " and ",
+    "comma": ", ",
+    "location": "Location Terms",
     "privacy": "Privacy Policy",
     "legalSuffix": ".",
     "dataSource": "Weather & air quality data: OpenWeather",
@@ -29,7 +31,7 @@
     "google": "Continue with Google",
     "error": "Sign-in is napping — tap to try again.",
     "agreeAge": "[Required] I am 14 years of age or older.",
-    "agreeTerms": "[Required] I agree to the Terms of Use and Privacy Policy."
+    "agreeTerms": "[Required] I agree to the Terms of Use, Privacy Policy and Location-Based Service Terms."
   },
   "taste": {
     "title": "What kind of meal\ndo you love?",

@@ -2,8 +2,8 @@
 import i18n from 'i18next';
 import { myUserId, supabase } from './supabase';
 
-/** Date the agreement wording (signIn.agreeAge · signIn.agreeTerms) or the Terms / Privacy text last changed — bump it then. */
-export const CONSENT_VERSION = '2026-11-29';
+/** Date the agreement wording (signIn.agreeAge · signIn.agreeTerms) or the Terms / Privacy / Location terms text last changed — bump it then. */
+export const CONSENT_VERSION = '2026-12-03';
 
 export async function recordSignInConsent() {
   const uid = await myUserId();

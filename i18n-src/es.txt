@@ -18,7 +18,9 @@ note=Verás esta carta una sola vez · Vuelve a leerla en Ajustes\n› Ayuda y p
 [signIn]
 legalPrefix=Al continuar, aceptas nuestros
 terms=Términos
-and= y la
+and= y los 
+comma=, la 
+location=Términos de ubicación
 privacy=Política de privacidad
 legalSuffix=.
 dataSource=Datos del tiempo y la calidad del aire: OpenWeather
@@ -26,7 +28,7 @@ apple=Continuar con Apple
 google=Continuar con Google
 error=El inicio de sesión está echando una siesta. Toca para reintentar.
 agreeAge=[Obligatorio] Tengo 14 años o más.
-agreeTerms=[Obligatorio] Acepto los Términos de uso y la Política de privacidad.
+agreeTerms=[Obligatorio] Acepto los Términos de uso, la Política de privacidad y los Términos del servicio de ubicación.
 [weather]
 clear=Despejado
 clear-night=Noche despejada

@@ -22,6 +22,8 @@
     "legalPrefix": "Khi tiếp tục, bạn đồng ý với ",
     "terms": "Điều khoản",
     "and": " và ",
+    "comma": ", ",
+    "location": "Điều khoản vị trí",
     "privacy": "Chính sách quyền riêng tư",
     "legalSuffix": " của chúng mình.",
     "dataSource": "Dữ liệu thời tiết & chất lượng không khí: OpenWeather",
@@ -29,7 +31,7 @@
     "google": "Tiếp tục với Google",
     "error": "Đăng nhập đang ngủ trưa — chạm để thử lại.",
     "agreeAge": "[Bắt buộc] Tôi từ 14 tuổi trở lên.",
-    "agreeTerms": "[Bắt buộc] Tôi đồng ý với Điều khoản sử dụng và Chính sách quyền riêng tư."
+    "agreeTerms": "[Bắt buộc] Tôi đồng ý với Điều khoản sử dụng, Chính sách quyền riêng tư và Điều khoản dịch vụ dựa trên vị trí."
   },
   "taste": {
     "title": "Bạn thích\nbữa ăn kiểu nào?",

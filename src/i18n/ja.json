@@ -21,7 +21,9 @@
   "signIn": {
     "legalPrefix": "続行すると、",
     "terms": "利用規約",
-    "and": "と",
+    "and": "、",
+    "comma": "、",
+    "location": "位置情報サービス利用規約",
     "privacy": "プライバシーポリシー",
     "legalSuffix": "に同意したことになります。",
     "dataSource": "天気・大気質データ: OpenWeather",
@@ -29,7 +31,7 @@
     "google": "Googleで続ける",
     "error": "サインインがお昼寝中です — タップしてもう一度。",
     "agreeAge": "[必須] 14歳以上です。",
-    "agreeTerms": "[必須] 利用規約とプライバシーポリシーに同意します。"
+    "agreeTerms": "[必須] 利用規約、プライバシーポリシー、位置情報サービス利用規約に同意します。"
   },
   "taste": {
     "title": "どんなごはんが\n好きですか？",

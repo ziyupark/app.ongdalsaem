@@ -91,7 +91,7 @@ export default function SignIn() {
   const { t, i18n } = useTranslation();
   const [busy, setBusy] = useState<Provider | null>(null);
   const [failed, setFailed] = useState(false);
-  // 1.2 Agreements — both required before Apple / Google; recorded in sign_in_consent_log after sign-in.
+  // 1.2 Agreements — both required before Apple / Google (the terms box covers Terms · Privacy · Location terms); recorded in sign_in_consent_log after sign-in.
   const [age, setAge] = useState(false);
   const [terms, setTerms] = useState(false);
   const agreed = age && terms;
@@ -217,8 +217,10 @@ export default function SignIn() {
               {t('signIn.legalPrefix')}
               {/* Terms / Privacy open the published documents (src/lib/legal.ts) — accepting them is the EULA (1.2). */}
               <Text variant="Caption Strong" color="fg/secondary" accessibilityRole="link" onPress={() => openLegal('terms')} suppressHighlighting>{t('signIn.terms')}</Text>
-              {t('signIn.and')}
+              {t('signIn.comma')}
               <Text variant="Caption Strong" color="fg/secondary" accessibilityRole="link" onPress={() => openLegal('privacy')} suppressHighlighting>{t('signIn.privacy')}</Text>
+              {t('signIn.and')}
+              <Text variant="Caption Strong" color="fg/secondary" accessibilityRole="link" onPress={() => openLegal('location')} suppressHighlighting>{t('signIn.location')}</Text>
               {t('signIn.legalSuffix')}
             </>
           )}

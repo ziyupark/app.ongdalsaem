@@ -22,6 +22,8 @@
     "legalPrefix": "繼續即表示你同意我們的",
     "terms": "服務條款",
     "and": "和",
+    "comma": "、",
+    "location": "定位服務條款",
     "privacy": "隱私權政策",
     "legalSuffix": "。",
     "dataSource": "天氣與空氣品質資料來源：OpenWeather",
@@ -29,7 +31,7 @@
     "google": "使用 Google 繼續",
     "error": "登入正在打盹——點一下再試一次。",
     "agreeAge": "[必填] 我已年滿 14 歲。",
-    "agreeTerms": "[必填] 我同意服務條款與隱私權政策。"
+    "agreeTerms": "[必填] 我同意服務條款、隱私權政策與定位服務條款。"
   },
   "taste": {
     "title": "你喜歡\n什麼樣的一餐？",
